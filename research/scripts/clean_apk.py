@@ -2,10 +2,11 @@
 
 Usage: python -I clean_apk.py <original.apk> <unsigned-out.apk> <changes.json> [profile-dir]
 profile-dir holds the regenerated baseline.prof and baseline.profm (see build_profile.py).
-Every edit keeps its original byte length, and the script stops if any target is missing.
+Every bytecode edit keeps its original byte length, and the script stops if any target is missing.
 """
 import hashlib
 import json
+import os
 import re
 import struct
 import sys
@@ -174,6 +175,66 @@ CACHED = {  # methods whose single getIdentifier(name, type, own package) call g
 for (c, n), (unit, old, new) in CACHED.items():
     SITES[(c, n, "(Ljava/lang/String;Ljava/lang/String;)")] = [
         (unit, old, new.replace("{V2}", "{Lcom/whatsapp/yo/yo;->getResID_V2}"), PERF_CACHE)]
+OPEN_HOME = "work repeated or thrown away each time the home screen opens"
+OPEN_CHAT = "work thrown away each time a chat opens"
+BOOT = "start-up work whose result nothing uses"
+SITES |= {
+    # The only opener of "server_prop_preferences" is this pair: written at every start (once with a blocking commit), never read.
+    ("Lcom/whatsapp/yo/yo;", "yo", "("): [
+        (0x66, "1a0090737110385500000a006204e3221a0566517230b01954000c001a04e172130500047230b01940050c001a04a33d7230b01940050c007210ab19"
+               "00001a00254512127120375520000a001a04117238000e006200e3221305100e7230b01940050c007210ad190000280a6200e3227220b31940000c00"
+               "7210ab190000", "0000" * 63, BOOT)],
+    # Both fonts are loaded and cached by the same method when a text first needs them.
+    ("Lcom/whatsapp/yo/shp;", "c", "()V"): [(0x10, "6200fa22711032550000" "6200fb22711032550000", "0000" * 10, BOOT)],
+    # Five calls to the notification service become one; createNotificationChannel itself wraps its argument in a list.
+    ("Lcom/whatsapp/yo/yo;", "createYoNotificationChannel", "("): [
+        (-8, "0700", "0b00", BOOT),  # registers: one per channel
+        (0x23, "6e20611751001a0352781a04452912352206ad0370403a1736546e203f1726006e20611761001a036e781a04cc3212352206ad0370403a1736546e203f"
+               "1726006e20611761001a0351781a04022c12352206ad0370403a1736546e203f1726006e20611761001a034f781a04d62a12352206ad0370403a173654"
+               "6e203f1726006e2061176100",
+         "1230"
+         "1a0352781a0445292206ad0370403a1736046e203f172600" "1a036e781a04cc322207ad0370403a1737046e203f172700"
+         "1a0351781a04022c2208ad0370403a1738046e203f172800" "1a034f781a04d62a2209ad0370403a1739046e203f172900"
+         "24599f1265870c00" "7110{Ljava/util/Arrays;->asList([Ljava/lang/Object;)}00000c00"
+         "6e20{Landroid/app/NotificationManager;->createNotificationChannels(Ljava/util/List;)}0100" + "0000" * 7, BOOT)],
+    # The app told its own widget to redraw even with no widget on the phone; same Intent, sent only when there is one.
+    ("Lcom/whatsapp/yo/WidgetProvider;", "updateYoWAWidget", "("): [
+        (-6, "0300", "0500", OPEN_HOME),  # argument area for the five-register constructor call
+        (0x00, "2200f2031c01340c70306a1940011a02e83a6e20981920007110c11704000c022203e1037030041943016e20bf1732000c011a02e63b6e3090192001"
+               "6e20591904000e00",
+         "2200f2031c01340c1a02e83a12037051"
+         "{Landroid/content/Intent;-><init>(Ljava/lang/String;Landroid/net/Uri;Landroid/content/Context;Ljava/lang/Class;)}2043"
+         "7110c11704000c026e10{Landroid/content/Intent;->getComponent()}00000c036e20bf1732000c01211238020a001a02e63b6e3090192001"
+         "6e20591904000e00", OPEN_HOME)],
+    # H3T(chat) is H3T(getJID_t(chat)), so the id is computed once and used by both tests.
+    ("Lcom/whatsapp/yo/yo;", "H3G", "(LX/0CL;)Z"): [
+        (0x00, "7110fb5501000a0039000e0071109c5301000c01", "71109c5301000c017110005601000a0039000a00", OPEN_HOME)],
+    ("Lcom/whatsapp/yo/yo;", "H3P", "(LX/0CL;)Z"): [
+        (0x00, "7110fb5503000a007100685600000a0112123801110039000d0071109c5303000c03",
+         "71109c5303000c037110005603000a007100685600000a01121238010d0039000900", OPEN_HOME)],
+    # YTranslate.g creates the client when it is missing, so the first translation still finds one.
+    ("Lcom/whatsapp/youbasha/task/YTranslate;", "init", "()V"): [
+        (0x1E, "7100595800000c0069002a24", "0e00" + "0000" * 5, OPEN_CHAT)],
+    # Same preference test, now before the inflate. Conversation.AQC reads the same key before it touches these views.
+    ("Labu9aleh/mas/SideBar/quick/QuickView;", "init", "("): [
+        (0x00, "7110313a05000c0022014b0e7010135f01001a0272436e201e5f21001a026e571a03b6747120475532000c026e201e5f21006e10285f01000c01"
+               "1a02395871204b5621000a016e30343a100412001a0170577110365501000a01380106006e20070304002806130008006e20070304000e00",
+         "1a0170577110365501000a0138012d00"
+         "7110313a05000c0022014b0e7010135f01001a0272436e201e5f21001a026e571a03b6747120475532000c026e201e5f21006e10285f01000c01"
+         "1a02395871204b5621000a016e30343a100412006e20070304000e00130008006e20070304000e00", OPEN_CHAT)],
+    # The next call paints the same emoji button again and replaces this colour.
+    ("Lcom/whatsapp/yo/Conversation;", "after_onStart", "("): [(0xB8, "71200a514000", "00" * 6, OPEN_CHAT)],
+}
+SITES[("Lcom/whatsapp/yo/shp;", "init", "(")].append(
+    (0x46, "1a00fd6a6e30481903010c007210b51900000c006900e322", "0000" * 12, BOOT))
+# yo.getID("name", "type") calls with constant arguments -> the id this APK gives them (fixed_ids.json, checked by
+# verify_ids.py). Android compares the name with every one of the 93,546 names in resources.arsc.
+FIXED_IDS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "fixed_ids.json"), encoding="utf-8"))
+HOME = "res/layout-v1/home_stock.xml"  # inflated only for the "stock" home style
+HOME_DROP = {  # views no reader needs: a bar of another home style, and placeholders of 0 x 0 whose readers accept null
+    0x7F0B5C5B: "bgLisBg", 0x7F0B5C57: "aux_statubar", 0x7F0B5C58: "bgCurveContent", 0x7F0B5A9F: "holder, titulo_anim, mIconT",
+    0x7F0B5AE6: "second mSubtitle", "include": "rc_tab_oneui"}
+INCLUDE_TAB = 0x7F0E1B49  # layout/rc_tab_oneui
 # The scheduler screen turns this receiver on when it is opened, so it can ship turned off.
 DISABLE = {"com.whatsapp.yo.autoschedreply.Receiver"}
 ACTIONS = {  # ProfileInstallReceiver: benchmark-only action -> action the app or Android really sends
@@ -239,7 +300,7 @@ def patch_dex(name, original):
         names = [type_name(u16(params + 4 + 2 * i)) for i in range(u32(params))] if params else []
         return "(" + "".join(names) + ")" + type_name(u32(base + 4))
 
-    owners, found, sites = {}, [], []
+    owners, found, sites, fixed = {}, [], [], []
 
     def reference(match):
         if match[1].startswith('"'):
@@ -254,6 +315,7 @@ def patch_dex(name, original):
         assert len(ids) == 1, f"ambiguous reference {match[1]}: {ids}"
         return struct.pack("<H", ids[0]).hex()
 
+    fixed_owners = {k.split("->")[0] for k in FIXED_IDS} if name == "classes17.dex" else ()
     for i in range(u32(96)):
         base = u32(100) + 32 * i
         cls, data = type_name(u32(base)), u32(base + 24)
@@ -280,6 +342,9 @@ def patch_dex(name, original):
                 for (c, n, prefix), edits in SITES.items():
                     if (c, n) == key and descriptor(u16(entry + 2)).startswith(prefix):
                         sites.append((code, c, n, prefix, edits))
+                rows = FIXED_IDS.get(f"{key[0]}->{key[1]}{descriptor(u16(entry + 2))}") if key[0] in fixed_owners else None
+                if rows:
+                    fixed.append((code, f"{key[0]}->{key[1]}{descriptor(u16(entry + 2))}", rows))
                 for (c, n, prefix), (new, why) in METHODS.items():
                     desc = descriptor(u16(entry + 2)) if (c, n) == key else ""
                     if (c, n) == key and desc.startswith(prefix):
@@ -304,6 +369,18 @@ def patch_dex(name, original):
             d[at:at + len(new)] = new
             changes.append({"file": name, "target": f"{c}->{n}", "offset": at,
                             "old": old.hex(), "new": new.hex(), "reason": why})
+    if fixed:
+        get_id = bytes.fromhex("7120" + reference(re.match("(.+)", "Lcom/whatsapp/yo/yo;->getID")))
+        assert {f[1] for f in fixed} == set(FIXED_IDS), set(FIXED_IDS) - {f[1] for f in fixed}
+    for code, method, rows in fixed:
+        assert len(owners[code]) == 1, f"shared code item: {owners[code]}"
+        for unit, label, kind, value in rows:
+            at = code + 16 + 2 * unit
+            old = bytes(d[at:at + 8])
+            assert old[:4] == get_id and old[6] == 0x0A, f"no getID call in {method} at {unit:#x}"
+            d[at:at + 8] = new = bytes([0x14, old[7]]) + struct.pack("<I", value) + bytes(2)  # const vX, #id ; nop
+            changes.append({"file": name, "target": method, "offset": at, "old": old.hex(), "new": new.hex(),
+                            "reason": f"{kind}/{label}: {PERF_CACHE}"})
     if found or sites:
         d[12:32] = hashlib.sha1(d[32:]).digest()
         struct.pack_into("<I", d, 8, zlib.adler32(d[12:]))
@@ -364,6 +441,38 @@ def patch_layout(name, original):
         o += size
     assert done == set(HIDDEN_ROWS.values()), f"rows not found: {done}"
     return bytes(d)
+
+
+def patch_home(name, original):
+    """Remove whole elements, children included. String and resource pools keep their size."""
+    d, o, keep, skip, depth, seen = original, 8, [original[:8]], None, 0, {}
+    while o < len(d):
+        kind, header, size = struct.unpack_from("<HHI", d, o)
+        if kind == 0x0102:
+            depth += 1
+            ext = o + header
+            attr, count = ext + struct.unpack_from("<H", d, ext + 8)[0], struct.unpack_from("<H", d, ext + 12)[0]
+            values = {struct.unpack_from("<I", d, a + 4)[0]: struct.unpack_from("<I", d, a + 16)[0]
+                      for a in range(attr, attr + 20 * count, 20)}
+            found = next((k for k in HOME_DROP if k in values.values()), None)
+            if INCLUDE_TAB in values.values():
+                found = "include"
+            seen[found] = seen.get(found, 0) + 1
+            if skip is None and found and (found != 0x7F0B5AE6 or seen[found] == 2):
+                skip = depth
+                changes.append({"file": name, "target": HOME_DROP[found], "old": "inflated and never shown", "new": "",
+                                "reason": OPEN_HOME})
+        if skip is None:
+            keep.append(d[o:o + size])
+        if kind == 0x0103:
+            if skip == depth:
+                skip = None
+            depth -= 1
+        o += size
+    assert depth == 0 and {k: v for k, v in seen.items() if k} == {**dict.fromkeys(HOME_DROP, 1), 0x7F0B5AE6: 2}, seen
+    out = bytearray(b"".join(keep))
+    struct.pack_into("<I", out, 4, len(out))
+    return bytes(out)
 
 
 def patch_title(name, original):
@@ -493,6 +602,8 @@ with zipfile.ZipFile(source) as zin, zipfile.ZipFile(target, "w") as zout:
             body = patch_resources(body)
         elif name == "res/layout-v1/yo_settings.xml":
             body = patch_layout(name, body)
+        elif name == HOME:
+            body = patch_home(name, body)
         elif name == "res/xml/Abo_Saleh_Clear.xml":
             body = patch_title(name, body)
         elif name in PROMO_HTML:

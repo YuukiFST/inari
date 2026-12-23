@@ -199,6 +199,11 @@ class Method:
         elif op == 0x23:
             read(b, "I")
             put(a, "L", self.dex.types[self.u16(o + 2)])
+        elif op == 0x24:
+            array, g = self.dex.types[self.u16(o + 2)], self.u16(o + 4)
+            for r in [g & 15, g >> 4 & 15, g >> 8 & 15, g >> 12, a][:b]:
+                read(r, kind(array[1:]))
+            nxt = [(after, s, array)]
         elif op in (0x28, 0x29, 0x2A):
             delta = signed(aa, 8) if op == 0x28 else signed(self.u16(o + 2), 16) if op == 0x29 else signed(self.u32(o + 2), 32)
             return [(pc + delta, s, None)]

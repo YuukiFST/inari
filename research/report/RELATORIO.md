@@ -9,7 +9,7 @@ Isso não a torna segura.
 Ela abre páginas web ocultas a partir de um botão da conversa, tem botões que enviam propaganda do mod em nome do usuário, copia diariamente a área privada do app para uma pasta compartilhada, mantém canais remotos do modder e usa uma assinatura que qualquer pessoa pode reproduzir.
 
 O APK original não foi executado.
-A v3 foi usada em um celular por cerca de 2 minutos; a v4 e depois a v5 foram instaladas por cima e abriram na tela principal sem falhas.
+A v3 foi usada em um celular por cerca de 2 minutos; a v4, a v5 e a v6 foram instaladas por cima e abriram na tela principal sem falhas.
 O que depende de comportamento em execução está em "Limites".
 
 ## Amostra
@@ -201,6 +201,31 @@ Não está provado que `yo.L` seja a única causa.
 Não alterado: o mod desliga a limpeza diária do WhatsApp (`DAILY_CRON`), e o outro agendador do app não a substitui.
 Religá-la traria de volta 68 tarefas da Meta, algumas de estatísticas.
 
+### v6: abertura
+
+Gerada em 2026-12-23, SHA-256 `917bc07239a1712fff300fee89404b416426a727bf66496c44dabdaf7d56d6af`, 312 edições em 19 arquivos (`build/changes-v6.json`).
+Foi instalada por cima da v5 no moto g54, com os dados mantidos, e abriu na tela principal sem falhas.
+
+| Abertura com o processo encerrado, até a tela inicial | v5 | v6 |
+|---|---|---|
+| Mediana | 697 ms (8 aberturas) | 662 ms (12 aberturas) |
+| Menor e maior | 670 e 722 ms | 641 e 692 ms |
+
+A primeira abertura da v5 (975 ms) ficou fora da mediana; com ela, a mediana é 705 ms.
+As duas versões foram medidas em sequência, no mesmo aparelho, com `.perf/measure/launch_phone.sh` e o código compilado do mesmo modo (`speed-profile`).
+A ordem não foi invertida, então parte da diferença pode vir do estado do aparelho.
+
+| Onde | O que mudou |
+|---|---|
+| Perfil de compilação | 610 métodos e 206 classes da abertura que faltavam, porque os métodos inseridos pelo mod deslocaram as marcas |
+| Layout da tela inicial | Saem a barra de outro estilo e 7 elementos de tamanho zero, que eram montados sem aparecer |
+| Partida | Sai um arquivo de preferências gravado e nunca lido; fontes carregadas só quando usadas; 5 chamadas de canais de notificação viram 1 |
+| Recursos | 120 buscas por nome, entre 93.546 nomes, viram códigos fixos (`fixed_ids.json`, conferido por `verify_ids.py`) |
+| Tela inicial | O widget só é avisado quando existe um; o identificador de cada conversa é calculado uma vez |
+| Conversa | O cliente de rede da tradução é criado só ao traduzir; a visualização rápida é montada só quando ligada; o botão de emoji é pintado uma vez |
+
+O ganho ao abrir conversas não foi medido.
+
 ## Verificado e não encontrado
 
 - Domínios, caminhos e comandos do CanesSpy e do Triada publicados pela Kaspersky.
@@ -232,10 +257,10 @@ O critério foi exigir coleta e envio no mesmo fluxo.
 
 ## Versão limpa
 
-Arquivo atual: `build/GBWhatsApp_v27.21_limpo-v5.apk`, SHA-256 `c598fb929f8dff1b40036d89fa3d02a36324a360312b4bc3dcd0bf241959e972`.
-São 174 edições em 18 dos 20.004 arquivos, além da nova assinatura, que é a mesma da v3.
-Quase metade são textos de propaganda, apagados em todos os idiomas.
-A lista exata, com o conteúdo antes e depois, está em `build/changes-v5.json`.
+Arquivo atual: `build/GBWhatsApp_v27.21_limpo-v6.apk`, SHA-256 `917bc07239a1712fff300fee89404b416426a727bf66496c44dabdaf7d56d6af`.
+São 312 edições em 19 dos 20.004 arquivos, além da nova assinatura, que é a mesma da v3.
+Cerca de um quarto são textos de propaganda, apagados em todos os idiomas.
+A lista exata, com o conteúdo antes e depois, está em `build/changes-v6.json`.
 A v3 (SHA-256 `6e7b2eb8a49dcd3112113795aa9310c64799ea51c02d0152fbc92e7c74b7646e`) fica guardada para permitir retorno; a v1 e a v2, só como histórico.
 
 Neutralizado: páginas ocultas, backup automático, atualização e avisos remotos, envio de falhas do mod, funções sem uso de SMS e instalação com root, e cinco componentes abertos a outros apps.
@@ -286,6 +311,7 @@ Mudanças que dependem do usuário: retirar o acesso amplo a arquivos (quebra re
 - Nenhum tráfego real foi observado.
 - A v3 foi testada em um moto g54 com Android 15, como aparelho conectado: abriu e navegou por cerca de 2 minutos sem travar. A v4 foi instalada por cima da v3 no mesmo aparelho: os dados foram mantidos e o app abriu na tela principal sem falhas e sem pedir nova conexão. As telas e funções alteradas na v4 e o uso prolongado ainda não foram testados.
 - A v5 foi instalada por cima da v4 no mesmo aparelho: os dados foram mantidos e o app abriu na tela principal sem falhas e sem pedir nova conexão. O ganho de desempenho, o botão de limpeza e o uso prolongado ainda não foram testados.
+- A v6 foi instalada por cima da v5 no mesmo aparelho, com os dados mantidos e sem falhas na abertura. A abertura de conversas e o uso prolongado ainda não foram testados.
 - O perfil e o verificador de registradores não substituem o verificador do Android, que só roda no aparelho.
 - A ausência de chamadores foi verificada de forma estática; reflexão poderia escapar.
 - O código misturado às classes da Meta foi verificado só nos pontos de chamada ao mod.
