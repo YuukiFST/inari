@@ -9,7 +9,7 @@ Isso não a torna segura.
 Ela abre páginas web ocultas a partir de um botão da conversa, tem botões que enviam propaganda do mod em nome do usuário, copia diariamente a área privada do app para uma pasta compartilhada, mantém canais remotos do modder e usa uma assinatura que qualquer pessoa pode reproduzir.
 
 O APK original não foi executado.
-A v3 foi usada em um celular por cerca de 2 minutos; a v4 foi instalada por cima dela e abriu na tela principal sem falhas.
+A v3 foi usada em um celular por cerca de 2 minutos; a v4 e depois a v5 foram instaladas por cima e abriram na tela principal sem falhas.
 O que depende de comportamento em execução está em "Limites".
 
 ## Amostra
@@ -179,7 +179,7 @@ As métricas e o controle de regressão estão em `.perf/`.
 ### v5: rolagem, memória e limpeza
 
 Gerada em 2026-12-23, SHA-256 `c598fb929f8dff1b40036d89fa3d02a36324a360312b4bc3dcd0bf241959e972`, 174 edições em 18 arquivos (`build/changes-v5.json`).
-Ainda não foi testada em aparelho; o ganho abaixo é esperado pela leitura do código, não medido.
+Foi instalada por cima da v4 no moto g54 e abriu na tela principal sem falhas; o ganho abaixo é esperado pela leitura do código, não medido.
 
 | Causa | v4 | v5 |
 |---|---|---|
@@ -232,10 +232,10 @@ O critério foi exigir coleta e envio no mesmo fluxo.
 
 ## Versão limpa
 
-Arquivo atual: `build/GBWhatsApp_v27.21_limpo-v4.apk`, SHA-256 `4624b8875812eba389c049d9535e0ff38e7da2922ae290b3dd004ba571f95dc7`.
-São 167 edições em 17 dos 20.004 arquivos, além da nova assinatura, que é a mesma da v3.
+Arquivo atual: `build/GBWhatsApp_v27.21_limpo-v5.apk`, SHA-256 `c598fb929f8dff1b40036d89fa3d02a36324a360312b4bc3dcd0bf241959e972`.
+São 174 edições em 18 dos 20.004 arquivos, além da nova assinatura, que é a mesma da v3.
 Quase metade são textos de propaganda, apagados em todos os idiomas.
-A lista exata, com o conteúdo antes e depois, está em `build/changes-v4.json`.
+A lista exata, com o conteúdo antes e depois, está em `build/changes-v5.json`.
 A v3 (SHA-256 `6e7b2eb8a49dcd3112113795aa9310c64799ea51c02d0152fbc92e7c74b7646e`) fica guardada para permitir retorno; a v1 e a v2, só como histórico.
 
 Neutralizado: páginas ocultas, backup automático, atualização e avisos remotos, envio de falhas do mod, funções sem uso de SMS e instalação com root, e cinco componentes abertos a outros apps.
@@ -285,7 +285,7 @@ Mudanças que dependem do usuário: retirar o acesso amplo a arquivos (quebra re
 
 - Nenhum tráfego real foi observado.
 - A v3 foi testada em um moto g54 com Android 15, como aparelho conectado: abriu e navegou por cerca de 2 minutos sem travar. A v4 foi instalada por cima da v3 no mesmo aparelho: os dados foram mantidos e o app abriu na tela principal sem falhas e sem pedir nova conexão. As telas e funções alteradas na v4 e o uso prolongado ainda não foram testados.
-- A v5 ainda não foi testada em aparelho.
+- A v5 foi instalada por cima da v4 no mesmo aparelho: os dados foram mantidos e o app abriu na tela principal sem falhas e sem pedir nova conexão. O ganho de desempenho, o botão de limpeza e o uso prolongado ainda não foram testados.
 - O perfil e o verificador de registradores não substituem o verificador do Android, que só roda no aparelho.
 - A ausência de chamadores foi verificada de forma estática; reflexão poderia escapar.
 - O código misturado às classes da Meta foi verificado só nos pontos de chamada ao mod.

@@ -5,7 +5,7 @@
 Os dois ficam no mesmo celular, com o mesmo número: o **oficial é o principal** e o **GB entra como aparelho conectado**, como o WhatsApp Web.
 
 1. Deixe o WhatsApp oficial instalado e funcionando com o seu número.
-2. Baixe o APK da v4 na aba [**Releases**](https://github.com/YuukiFST/gbwhatsapp-exposed/releases/latest) e instale. Se já usa a v3, instale por cima, sem desinstalar.
+2. Baixe o APK da v5 na aba [**Releases**](https://github.com/YuukiFST/gbwhatsapp-exposed/releases/latest) e instale. Se já usa a v3 ou a v4, instale por cima, sem desinstalar.
 3. Abra o GB e aceite os termos. **Não digite seu número**: isso registraria o GB como principal e tiraria a conta do oficial.
 4. No GB, toque nos três pontos e em **Conectar como dispositivo adicional** (o nome pode variar, como "dispositivo complementar"). Aparece um código QR.
 5. No oficial, toque nos três pontos > **Dispositivos conectados** > **Conectar dispositivo** e escaneie o código. Como os dois apps estão no mesmo celular, fotografe a tela do GB com outro aparelho e escaneie a foto logo, porque o código expira.
@@ -142,11 +142,11 @@ Ela não era acionada na v3, e na v4 foi desativada.
 
 | Versão | SHA-256 | Edições | Testada em aparelho |
 |---|---|---|---|
-| v5 (nova) | `c598fb929f8dff1b40036d89fa3d02a36324a360312b4bc3dcd0bf241959e972` | 174 em 18 dos 20.004 arquivos ([lista](build/changes-v5.json)) | **Ainda não** |
-| **v4** (publicada) | `4624b8875812eba389c049d9535e0ff38e7da2922ae290b3dd004ba571f95dc7` | 167 em 17 dos 20.004 arquivos ([lista](build/changes-v4.json)) | Sim, em um moto g54 com Android 15: instalada por cima da v3, abriu na tela principal sem falhas e sem pedir nova conexão; uso prolongado não testado |
+| **v5** (atual) | `c598fb929f8dff1b40036d89fa3d02a36324a360312b4bc3dcd0bf241959e972` | 174 em 18 dos 20.004 arquivos ([lista](build/changes-v5.json)) | Sim, em um moto g54 com Android 15: instalada por cima da v4, abriu na tela principal sem falhas e sem pedir nova conexão; ganho de desempenho, botão de limpeza e uso prolongado não testados |
+| v4 | `4624b8875812eba389c049d9535e0ff38e7da2922ae290b3dd004ba571f95dc7` | 167 em 17 dos 20.004 arquivos ([lista](build/changes-v4.json)) | Sim, em um moto g54 com Android 15: instalada por cima da v3, abriu na tela principal sem falhas e sem pedir nova conexão; uso prolongado não testado |
 | v3 | `6e7b2eb8a49dcd3112113795aa9310c64799ea51c02d0152fbc92e7c74b7646e` | 116 em 13 arquivos ([lista](build/changes-v3.json)) | Sim: moto g54, Android 15, cerca de 2 minutos de uso sem travar |
 
-A v4 e a v3 estão na aba **Releases**; a v5 ainda não foi publicada.
+A v5, a v4 e a v3 estão na aba **Releases**.
 
 O que a v5 muda:
 
@@ -155,7 +155,7 @@ O que a v5 muda:
 - **Botão "Limpar cache"** (configurações do GB > Limpeza de resíduos): apaga o cache e os logs, sem tocar em conversas, mídias, backups ou conexão. Antes se chamava "Limpar registros" e apagava só os logs.
 
 - **A v3 tem um defeito, corrigido na v4:** opções do GB por contato, como papel de parede e privacidade por conversa, podiam não reconhecer a conversa aberta.
-- A v4 tem a mesma assinatura da v3: instala por cima, sem perder dados, e permite voltar.
+- A v3, a v4 e a v5 têm a mesma assinatura: uma instala por cima da outra, sem perder dados, e isso permite voltar.
 - Não instala por cima do GB original, porque a assinatura mudou. Salve suas conversas antes de desinstalar.
 - O risco de banimento continua.
 - O backup manual continua sem senha.
