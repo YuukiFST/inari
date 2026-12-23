@@ -130,6 +130,86 @@
       "stable": true
     },
     {
+      "id": "chat_open.menu_includes",
+      "command": "python -I .perf/measure/apk.py",
+      "pick": "chat_menu_includes",
+      "unit": "menus",
+      "better": "lower",
+      "stable": true
+    },
+    {
+      "id": "idle.effect_overlays",
+      "command": "python -I .perf/measure/apk.py",
+      "pick": "effect_overlays",
+      "unit": "overlays",
+      "better": "lower",
+      "stable": true
+    },
+    {
+      "id": "startup.network_clients",
+      "command": "python -I .perf/measure/apk.py",
+      "pick": "boot_network_clients",
+      "unit": "clients",
+      "better": "lower",
+      "stable": true
+    },
+    {
+      "id": "home.nav_repaints_per_layout",
+      "command": "python -I .perf/measure/apk.py",
+      "pick": "nav_repaints_per_layout",
+      "unit": "repaints",
+      "better": "lower",
+      "stable": true
+    },
+    {
+      "id": "list_scroll.native_resets_per_row",
+      "command": "python -I .perf/measure/apk.py",
+      "pick": "native_resets_per_row",
+      "unit": "calls",
+      "better": "lower",
+      "stable": true
+    },
+    {
+      "id": "screen_open.failed_calls",
+      "command": "python -I .perf/measure/apk.py",
+      "pick": "failed_calls_per_screen",
+      "unit": "calls",
+      "better": "lower",
+      "stable": true
+    },
+    {
+      "id": "list.native_id_lookups",
+      "command": "python -I .perf/measure/apk.py",
+      "pick": "native_id_lookups",
+      "unit": "sites",
+      "better": "lower",
+      "stable": true
+    },
+    {
+      "id": "screen_open.commits",
+      "command": "python -I .perf/measure/apk.py",
+      "pick": "screen_open_commits",
+      "unit": "writes",
+      "better": "lower",
+      "stable": true
+    },
+    {
+      "id": "typing.text_copies_per_key",
+      "command": "python -I .perf/measure/apk.py",
+      "pick": "text_copies_per_key",
+      "unit": "copies",
+      "better": "lower",
+      "stable": true
+    },
+    {
+      "id": "startup.unused_database_opens",
+      "command": "python -I .perf/measure/apk.py",
+      "pick": "unused_database_opens",
+      "unit": "databases",
+      "better": "lower",
+      "stable": true
+    },
+    {
       "id": "apk.size_kb",
       "command": "python -I .perf/measure/apk.py",
       "pick": "apk_kb",

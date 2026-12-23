@@ -13,6 +13,9 @@ import sys
 import zipfile
 import zlib
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from ui_edits import MENU, UI_SITES  # noqa: E402
+
 source, target, log_path = sys.argv[1:4]
 profile_dir = sys.argv[4] if len(sys.argv) > 4 else None
 VOID = bytes.fromhex("0e00")              # return-void
@@ -227,14 +230,17 @@ SITES |= {
 }
 SITES[("Lcom/whatsapp/yo/shp;", "init", "(")].append(
     (0x46, "1a00fd6a6e30481903010c007210b51900000c006900e322", "0000" * 12, BOOT))
+for key, edits in UI_SITES.items():
+    SITES.setdefault(key, []).extend(edits)
 # yo.getID("name", "type") calls with constant arguments -> the id this APK gives them (fixed_ids.json, checked by
 # verify_ids.py). Android compares the name with every one of the 93,546 names in resources.arsc.
 FIXED_IDS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "fixed_ids.json"), encoding="utf-8"))
 HOME = "res/layout-v1/home_stock.xml"  # inflated only for the "stock" home style
 HOME_DROP = {  # views no reader needs: a bar of another home style, and placeholders of 0 x 0 whose readers accept null
     0x7F0B5C5B: "bgLisBg", 0x7F0B5C57: "aux_statubar", 0x7F0B5C58: "bgCurveContent", 0x7F0B5A9F: "holder, titulo_anim, mIconT",
-    0x7F0B5AE6: "second mSubtitle", "include": "rc_tab_oneui"}
-INCLUDE_TAB = 0x7F0E1B49  # layout/rc_tab_oneui
+    0x7F0B5AE6: "second mSubtitle", 0x7F0E1B49: "rc_tab_oneui"}
+CHAT = "res/layout/layout057a.xml"
+CHAT_DROP = {0x7F0E1ADE: "abu_saleh_fab_menu"}  # the official layout has no such include, and no code reads its views
 # The scheduler screen turns this receiver on when it is opened, so it can ship turned off.
 DISABLE = {"com.whatsapp.yo.autoschedreply.Receiver"}
 ACTIONS = {  # ProfileInstallReceiver: benchmark-only action -> action the app or Android really sends
@@ -303,6 +309,8 @@ def patch_dex(name, original):
     owners, found, sites, fixed = {}, [], [], []
 
     def reference(match):
+        if match[1].startswith("idx:"):  # const-string with a 16-bit index
+            return reference(re.match("(.+)", match[1][4:]))[:4]
         if match[1].startswith('"'):
             ids = [i for i in range(u32(56)) if string(i) == match[1][1:-1]]
             assert len(ids) == 1, f"string not in pool: {match[1]}"
@@ -443,7 +451,7 @@ def patch_layout(name, original):
     return bytes(d)
 
 
-def patch_home(name, original):
+def drop_elements(name, original, drop, old, reason, expected):
     """Remove whole elements, children included. String and resource pools keep their size."""
     d, o, keep, skip, depth, seen = original, 8, [original[:8]], None, 0, {}
     while o < len(d):
@@ -454,14 +462,11 @@ def patch_home(name, original):
             attr, count = ext + struct.unpack_from("<H", d, ext + 8)[0], struct.unpack_from("<H", d, ext + 12)[0]
             values = {struct.unpack_from("<I", d, a + 4)[0]: struct.unpack_from("<I", d, a + 16)[0]
                       for a in range(attr, attr + 20 * count, 20)}
-            found = next((k for k in HOME_DROP if k in values.values()), None)
-            if INCLUDE_TAB in values.values():
-                found = "include"
+            found = next((k for k in drop if k in values.values()), None)
             seen[found] = seen.get(found, 0) + 1
             if skip is None and found and (found != 0x7F0B5AE6 or seen[found] == 2):
                 skip = depth
-                changes.append({"file": name, "target": HOME_DROP[found], "old": "inflated and never shown", "new": "",
-                                "reason": OPEN_HOME})
+                changes.append({"file": name, "target": drop[found], "old": old, "new": "", "reason": reason})
         if skip is None:
             keep.append(d[o:o + size])
         if kind == 0x0103:
@@ -469,7 +474,7 @@ def patch_home(name, original):
                 skip = None
             depth -= 1
         o += size
-    assert depth == 0 and {k: v for k, v in seen.items() if k} == {**dict.fromkeys(HOME_DROP, 1), 0x7F0B5AE6: 2}, seen
+    assert depth == 0 and {k: v for k, v in seen.items() if k} == expected, seen
     out = bytearray(b"".join(keep))
     struct.pack_into("<I", out, 4, len(out))
     return bytes(out)
@@ -603,7 +608,10 @@ with zipfile.ZipFile(source) as zin, zipfile.ZipFile(target, "w") as zout:
         elif name == "res/layout-v1/yo_settings.xml":
             body = patch_layout(name, body)
         elif name == HOME:
-            body = patch_home(name, body)
+            body = drop_elements(name, body, HOME_DROP, "inflated and never shown", OPEN_HOME,
+                                 {**dict.fromkeys(HOME_DROP, 1), 0x7F0B5AE6: 2})
+        elif name == CHAT:
+            body = drop_elements(name, body, CHAT_DROP, "inflated on every chat", MENU, dict.fromkeys(CHAT_DROP, 1))
         elif name == "res/xml/Abo_Saleh_Clear.xml":
             body = patch_title(name, body)
         elif name in PROMO_HTML:

@@ -142,12 +142,21 @@ Ela não era acionada na v3, e na v4 foi desativada.
 
 | Versão | SHA-256 | Edições | Testada em aparelho |
 |---|---|---|---|
+| **v7** (em teste) | `ed5f27c6cfaf9cfcea9a89fa6cb3b8a01015915b01a27f117b621e88801be238` | 341 em 20 dos 20.004 arquivos ([lista](build/changes-v7.json)) | Sim, em um moto g54 com Android 15: instalada por cima da v6, abriu na tela principal dezenas de vezes sem falhas e sem perder dados; conversas, configurações e uso prolongado não testados |
 | **v6** (atual) | `917bc07239a1712fff300fee89404b416426a727bf66496c44dabdaf7d56d6af` | 312 em 19 dos 20.004 arquivos ([lista](build/changes-v6.json)) | Sim, em um moto g54 com Android 15: instalada por cima da v5, abriu na tela principal sem falhas e sem pedir nova conexão; abertura medida; conversas e uso prolongado não testados |
 | v5 | `c598fb929f8dff1b40036d89fa3d02a36324a360312b4bc3dcd0bf241959e972` | 174 em 18 dos 20.004 arquivos ([lista](build/changes-v5.json)) | Sim, em um moto g54 com Android 15: instalada por cima da v4, abriu na tela principal sem falhas e sem pedir nova conexão; ganho de desempenho, botão de limpeza e uso prolongado não testados |
 | v4 | `4624b8875812eba389c049d9535e0ff38e7da2922ae290b3dd004ba571f95dc7` | 167 em 17 dos 20.004 arquivos ([lista](build/changes-v4.json)) | Sim, em um moto g54 com Android 15: instalada por cima da v3, abriu na tela principal sem falhas e sem pedir nova conexão; uso prolongado não testado |
 | v3 | `6e7b2eb8a49dcd3112113795aa9310c64799ea51c02d0152fbc92e7c74b7646e` | 116 em 13 arquivos ([lista](build/changes-v3.json)) | Sim: moto g54, Android 15, cerca de 2 minutos de uso sem travar |
 
-A v6, a v5, a v4 e a v3 estão na aba **Releases**.
+A v6, a v5, a v4 e a v3 estão na aba **Releases**. A v7 ainda não foi publicada.
+
+O que a v7 muda:
+
+- **Retirado a pedido do dono:** o menu flutuante das conversas (bomba de mensagens, coração, "obrigado" e texto grande) e os efeitos de emoji caindo e ao tocar. As opções desses efeitos continuam nas configurações, mas não fazem nada.
+- **Bateria:** mesmo desligados, os efeitos de emoji redesenhavam uma camada invisível a cada 50 ms. O ganho não foi medido.
+- **Conversas e listas:** saiu trabalho repetido a cada tecla, a cada linha que sai da lista e a cada redesenho da barra inferior. O ganho não foi medido.
+- **Abertura do app:** a conexão da loja de temas e um banco de dados sem uso não são mais criados na partida. O tempo de abertura não mudou além da margem de erro: mediana de 675 ms na v6 e 646 ms na v7.
+- **Loja de temas:** passa a se identificar de outra forma e pode ser recusada pelo servidor.
 
 O que a v6 muda:
 
@@ -161,7 +170,7 @@ O que a v5 muda:
 - **Botão "Limpar cache"** (configurações do GB > Limpeza de resíduos): apaga o cache e os logs, sem tocar em conversas, mídias, backups ou conexão. Antes se chamava "Limpar registros" e apagava só os logs.
 
 - **A v3 tem um defeito, corrigido na v4:** opções do GB por contato, como papel de parede e privacidade por conversa, podiam não reconhecer a conversa aberta.
-- A v3, a v4, a v5 e a v6 têm a mesma assinatura: uma instala por cima da outra, sem perder dados, e isso permite voltar.
+- A v3, a v4, a v5, a v6 e a v7 têm a mesma assinatura: uma instala por cima da outra, sem perder dados, e isso permite voltar.
 - Não instala por cima do GB original, porque a assinatura mudou. Salve suas conversas antes de desinstalar.
 - O risco de banimento continua.
 - O backup manual continua sem senha.

@@ -15696,6 +15696,7 @@ HPLX/5pz;-><init>(Ljava/lang/Object;)V
 HPLX/5pz;->A00()Ljava/lang/Object;
 HPLX/5q1;-><init>(LX/00J;Lkotlin/jvm/functions/Function1;)V
 HPLX/5q2;-><init>()V
+HPLX/5q2;->A0h(Lcom/whatsapp/Conversation;Ljava/lang/Object;)LX/7c3;
 HPLX/5q2;->CR8()V
 HPLX/5q2;->getListView()Landroid/widget/ListView;
 HPLX/5q2;->onContentChanged()V
@@ -19483,6 +19484,11 @@ HSPLabu9aleh/mas/Bubble/BubbleTick;->getBubbleTick(I)I
 HSPLabu9aleh/mas/Bubble/BubbleTick;->getBubbleTickDefault()Z
 HPLabu9aleh/mas/Bubble/BubbleTick;->getBubbleTickDefault(I)I
 HPLabu9aleh/mas/Bubble/BubbleTick;->getBubbleTickRead(I)I
+HPLabu9aleh/mas/SideBar/quick/Edge$1;-><init>(Labu9aleh/mas/SideBar/quick/Edge;[ZLjava/lang/String;Landroid/widget/ImageView;Landroid/view/View;)V
+HPLabu9aleh/mas/SideBar/quick/Edge;-><init>(Lcom/whatsapp/Conversation;)V
+HPLabu9aleh/mas/SideBar/quick/Edge;->initFragment()V
+HPLabu9aleh/mas/SideBar/quick/Edge;->initView()V
+HPLabu9aleh/mas/SideBar/quick/QuickFragment;-><init>()V
 HSPLabu9aleh/mas/block/Base;-><clinit>()V
 HSPLabu9aleh/mas/block/Base;->A21()LX/0Fe;
 HPLabu9aleh/mas/block/Base;->A21()LX/0uI;
@@ -19508,6 +19514,7 @@ HPLabu9aleh/mas/utils/ActivityUtils;->isActivity(Ljava/lang/String;)Z
 HSPLabu9aleh/mas/utils/ColorManager;-><clinit>()V
 HSPLabu9aleh/mas/utils/ColorManager;->getAbusalehColorV2()I
 HSPLabu9aleh/mas/utils/ColorManager;->getAlphaColor(II)I
+HPLabu9aleh/mas/utils/ContactHelper;->getJID(Lcom/whatsapp/infra/core/jid/Jid;)Ljava/lang/String;
 HSPLabu9aleh/mas/utils/Prefs;->getBoolean(Ljava/lang/String;)Z
 HSPLabu9aleh/mas/utils/Prefs;->getBoolean(Ljava/lang/String;Z)Z
 HSPLabu9aleh/mas/utils/Prefs;->getInt(Ljava/lang/String;I)I
@@ -19566,7 +19573,11 @@ HSPLabu9aleh/saleh/theme/ColorIconClick;-><init>()V
 HSPLabu9aleh/saleh/theme/ColorMas;-><clinit>()V
 HSPLabu9aleh/saleh/theme/MasColorGen;-><clinit>()V
 HPLabu9aleh/snowfalling/conversation;-><clinit>()V
+HPLabu9aleh/snowfalling/conversation;->getAnimatDrawable(Landroid/content/Context;)I
+HPLabu9aleh/snowfalling/conversation;->setAnimationImage(Landroid/content/Context;)I
+HPLabu9aleh/snowfalling/conversation;->setRotation(Landroid/content/Context;)I
 HPLabu9aleh/snowfalling/conversation;->snow_conversation(Landroid/app/Activity;)V
+HPLabu9aleh/snowfalling/conversation;->start(Landroid/app/Activity;IF)V
 HSPLabu9aleh/snowfalling/home;-><clinit>()V
 HSPLabu9aleh/snowfalling/home;->getAnimatDrawable(Landroid/content/Context;)I
 HSPLabu9aleh/snowfalling/home;->setAnimationImage(Landroid/content/Context;)I
@@ -20778,6 +20789,7 @@ HPLcom/whatsapp/Conversation;->A2q()I
 HPLcom/whatsapp/Conversation;->A2r()LX/0AM;
 HPLcom/whatsapp/Conversation;->A2y()V
 HPLcom/whatsapp/Conversation;->A31()V
+HPLcom/whatsapp/Conversation;->AQC()V
 HPLcom/whatsapp/Conversation;->Abo_Saleh_Heart_Impress_Icon(Landroid/view/View;)V
 HPLcom/whatsapp/Conversation;->Abo_Saleh_Thenk_U_Icon(Landroid/view/View;)V
 HPLcom/whatsapp/Conversation;->Ahj(Ljava/lang/Class;)Ljava/lang/Object;
@@ -20819,6 +20831,7 @@ HPLcom/whatsapp/Conversation;->onWindowFocusChanged(Z)V
 HPLcom/whatsapp/Conversation;->setContentView(I)V
 HPLcom/whatsapp/Conversation;->setQplAnrEnabled(Z)V
 HPLcom/whatsapp/Conversation;->setTaskDescription(Landroid/app/ActivityManager$TaskDescription;)V
+HPLcom/whatsapp/Conversation;->yowaDTEX(Landroid/view/MotionEvent;)Z
 HSPLcom/whatsapp/Main;-><init>()V
 HSPLcom/whatsapp/Main;->A04(Lcom/whatsapp/Main;)V
 HSPLcom/whatsapp/Main;->A05(Lcom/whatsapp/Main;)V
@@ -22035,9 +22048,12 @@ HSPLcom/whatsapp/yo/ColorStore;->getPrimaryTextColor()I
 HSPLcom/whatsapp/yo/Conversation;-><clinit>()V
 HPLcom/whatsapp/yo/Conversation;->BGClip(Landroid/widget/FrameLayout;)V
 HPLcom/whatsapp/yo/Conversation;->ModChatColor(LX/1Ho;)V
+HPLcom/whatsapp/yo/Conversation;->after_onActivityResult(IILandroid/content/Intent;)V
 HPLcom/whatsapp/yo/Conversation;->after_onCreateOptionsMenu(Landroid/view/Menu;)V
+HPLcom/whatsapp/yo/Conversation;->after_onDestroy(Lcom/whatsapp/Conversation;)V
 HPLcom/whatsapp/yo/Conversation;->after_onResume(Lcom/whatsapp/Conversation;)V
 HPLcom/whatsapp/yo/Conversation;->after_onStart(Lcom/whatsapp/Conversation;)V
+HPLcom/whatsapp/yo/Conversation;->durationVNColor(Landroid/widget/TextView;)V
 HPLcom/whatsapp/yo/Conversation;->eswitch()I
 HPLcom/whatsapp/yo/Conversation;->getConvoEntryLayout(I)I
 HSPLcom/whatsapp/yo/Conversation;->getConvoEntryStyle()I
@@ -22052,8 +22068,10 @@ HPLcom/whatsapp/yo/Conversation;->m()V
 HPLcom/whatsapp/yo/Conversation;->mWallConv(Landroid/app/Activity;)V
 HPLcom/whatsapp/yo/Conversation;->o()V
 HPLcom/whatsapp/yo/Conversation;->p(Ljava/lang/String;Ljava/lang/String;)V
+HPLcom/whatsapp/yo/Conversation;->seekBarVNColor(I)I
 HPLcom/whatsapp/yo/Conversation;->setCInPicResize(Landroid/view/ViewGroup;)V
 HPLcom/whatsapp/yo/Conversation;->whichEntry()Ljava/lang/String;
+HPLcom/whatsapp/yo/Conversation;->yowaEntryActions(Landroid/view/View;)V
 HSPLcom/whatsapp/yo/CustomTypefaceSpan;-><init>()V
 HSPLcom/whatsapp/yo/FMBackupReceiver;->a(Landroid/content/Context;)V
 HSPLcom/whatsapp/yo/HomeUI;-><clinit>()V
@@ -22117,6 +22135,7 @@ HSPLcom/whatsapp/yo/f2;->unreadCh(LX/0CL;I)V
 HSPLcom/whatsapp/yo/f2;->xor([B[B)[B
 HPLcom/whatsapp/yo/f;-><init>(Ljava/lang/Object;I)V
 HSPLcom/whatsapp/yo/freqObfStringMapping$1;-><init>()V
+HPLcom/whatsapp/yo/freqObfStringMapping$2;-><init>()V
 HSPLcom/whatsapp/yo/freqObfStringMapping;-><clinit>()V
 HSPLcom/whatsapp/yo/freqObfStringMapping;->getStringObfName(Ljava/lang/String;)Ljava/lang/String;
 HSPLcom/whatsapp/yo/freqObfStringMapping;->isFMString(I)Z
@@ -32474,6 +32493,9 @@ Labu9aleh/araclar/Tools$CurrentApplicationHolder;
 Labu9aleh/araclar/Tools;
 Labu9aleh/mas/Bubble/BubbleStyle;
 Labu9aleh/mas/Bubble/BubbleTick;
+Labu9aleh/mas/SideBar/quick/Edge$1;
+Labu9aleh/mas/SideBar/quick/Edge;
+Labu9aleh/mas/SideBar/quick/QuickFragment;
 Labu9aleh/mas/block/Base;
 Labu9aleh/mas/extra/Bubble;
 Labu9aleh/mas/extra/db;
@@ -32486,6 +32508,7 @@ Labu9aleh/mas/home/stories/StoryAdapter;
 Labu9aleh/mas/home/views/IGStatusesView;
 Labu9aleh/mas/utils/ActivityUtils;
 Labu9aleh/mas/utils/ColorManager;
+Labu9aleh/mas/utils/ContactHelper;
 Labu9aleh/mas/utils/Prefs;
 Labu9aleh/mas/utils/StatusBar;
 Labu9aleh/mas/utils/Tools;

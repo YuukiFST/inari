@@ -25,18 +25,26 @@ with zipfile.ZipFile(path) as apk:
         if apk.getinfo(name).CRC == d["crc"]:
             valid += 1
             compiled += len(hot & set(Dex(apk.read(name)).code))
-    dex = Dex(apk.read("classes17.dex"))
-code = {}
-for i, at in dex.code.items():
-    size = struct.unpack_from("<I", dex.d, at + 12)[0]
-    code.setdefault(dex.methods[i][:2], []).append(dex.d[at + 16:at + 16 + 2 * size])
-    code[dex.methods[i]] = code[dex.methods[i][:2]][-1:]
-index = lambda cls, name: [i for i, m in enumerate(dex.methods) if m[:2] == (cls, name)]
+    dex, main = Dex(apk.read("classes17.dex")), Dex(apk.read("classes.dex"))
+    chat_layout = apk.read("res/layout/layout057a.xml")
 
 
-def calls(owner, cls, name):
+def bodies(dex):
+    found = {}
+    for i, at in dex.code.items():
+        size = struct.unpack_from("<I", dex.d, at + 12)[0]
+        found.setdefault(dex.methods[i][:2], []).append(dex.d[at + 16:at + 16 + 2 * size])
+        found[dex.methods[i]] = found[dex.methods[i][:2]][-1:]
+    return found
+
+
+code, main_code = bodies(dex), bodies(main)
+index = lambda cls, name, dex=dex: [i for i, m in enumerate(dex.methods) if m[:2] == (cls, name)]
+
+
+def calls(owner, cls, name, dex=dex, code=code):
     """Count invoke instructions in owner that target cls->name (35c format)."""
-    ids, total = index(cls, name), 0
+    ids, total = index(cls, name, dex), 0
     for insns in code[owner]:
         for o in range(0, len(insns) - 5, 2):
             total += insns[o] in range(0x6E, 0x73) and struct.unpack_from("<H", insns, o + 2)[0] in ids
@@ -84,6 +92,28 @@ out["empty_row_animations"] = int(any(
 # The selection menu's "hide chat" item, kept in a static field, keeps its closed home screen alive.
 MENU = code[(YO, "addHiOpt")][0]
 out["retained_home_menus"] = int(MENU[0x73 * 2] == 0x69)
+# Message bomb menu inflated on top of every chat (layout/abu_saleh_fab_menu).
+out["chat_menu_includes"] = chat_layout.count(struct.pack("<I", 0x7F0E1ADE))
+# HeartTapEffect.init adds a view that redraws every 50 ms even with the effect off, and keeps the screen in a static field.
+CHAT, EFFECT = "Lcom/whatsapp/yo/Conversation;", "Labu9aleh/saleh/effects/HeartTapEffect;"
+out["effect_overlays"] = calls((CHAT, "initConversationMods"), EFFECT, "init") + calls((YO, "applyFinalMods"), EFFECT, "init")
+# HTTP client and image loader built at every start.
+out["boot_network_clients"] = sum(calls(("Lcom/whatsapp/youbasha/app;", "initApp"), c, "build") for c in (
+    "Lokhttp3/OkHttpClient$Builder;", "Lcom/squareup/picasso/Picasso$Builder;"))
+OTHERS = "Lcom/whatsapp/youbasha/others;"
+out["nav_repaints_per_layout"] = calls(("Lcom/whatsapp/yo/pagerWANavBk$1;", "onGlobalLayout"), OTHERS, "pagerTabBk")
+out["native_resets_per_row"] = calls(("Lcom/whatsapp/ui/wds/components/list/WDSList;", "onViewRemoved"),
+                                     "Labu9aleh/saleh/views/RowChatsListAnimator;", "clearAnimation", main, main_code)
+out["failed_calls_per_screen"] = calls(("LX/0Id;", "onStart"), "Labu9aleh/saleh/SalehMods;", "FileMas", main, main_code)
+# JNI calls for what ContactHelper.getJID does in Java, on the chat list, notification and receipt paths.
+out["native_id_lookups"] = sum(calls(owner, "Lcom/whatsapp/yo/dep;", "getJID_t") for owner in (
+    (YO, "H3P"), (YO, "H3G"), (YO, "H3T"), (YO, "yoHideReceipt"), (CHAT, "pNotifi1"), (CHAT, "pNotifi2"), (CHAT, "m"),
+    ("Lcom/whatsapp/yo/f2;", "autoReplyHandler"), ("Lcom/whatsapp/yo/f2;", "unreadCh"), ("Lcom/whatsapp/yo/f2;", "CGUnread")))
+out["screen_open_commits"] = calls((SHP, "setFingerprintEnabled"), "Landroid/content/SharedPreferences$Editor;", "commit")
+out["text_copies_per_key"] = calls(("Lrc/whatsapp/conversation/translateWatcher;", "afterTextChanged"), "Ljava/lang/Object;", "toString")
+# 1 when start-up opens the "blue ticks after reply" database without asking whether the option is on.
+START = code[(YO, "yo", "(Landroid/content/Context;)V")][0]
+out["unused_database_opens"] = int(START[0xB6 * 2] == 0x71 and struct.unpack_from("<H", START, 0xB7 * 2)[0] in index("Lcom/whatsapp/yo/a;", "d"))
 tree = subprocess.run([os.path.join(root, "research/tools/bt/android-16/aapt2.exe"), "dump", "xmltree", "--file",
                        "AndroidManifest.xml", path], capture_output=True, text=True, encoding="utf-8", check=True).stdout
 # largeHeap doubles Runtime.maxMemory() on common phones, and WhatsApp sizes each image cache as 1/8 of it.

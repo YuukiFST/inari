@@ -2,6 +2,8 @@
 # Time cold launches of the clean GB on the phone. Usage: sh .perf/measure/launch_phone.sh <runs> <label>
 # Runs inside one adb shell: HOME, "am kill" (never force-stop: it would hold back messages), launch, read the time
 # Android reports. A run counts only if the process was really gone. Reads no screen content.
+# After an install, open the app once before "cmd package compile -m speed-profile": the profile is written on first launch.
+# Compare only rounds whose first line shows the same status.
 ADB=research/tools/pt/platform-tools/adb.exe
 mkdir -p .perf/runs/launch
 MSYS_NO_PATHCONV=1 $ADB shell "
