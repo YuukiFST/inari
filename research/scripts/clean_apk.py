@@ -41,14 +41,23 @@ METHODS = {  # (class, method, descriptor prefix) -> (replacement, reason)
     ("Lcom/whatsapp/Conversation;", "Abo_Saleh_Impress_Icon", "(Landroid/view/View;)V"): (VOID, "one tap sends a promo message to the open chat"),
     ("Lcom/abu9alehB58/B58;", "masfollow", "(Landroid/view/Menu;)V"): (VOID, "download and Telegram promo menu"),
     ("Labu9aleh/mas/dialog/TelegramDialog;", "showAlertDialog", ""): (VOID, "follow us on Telegram pop-up"),
+    ("Lcom/whatsapp/youbasha/task/utils;", "openLink", "("): (VOID, "opens only the modder's own sites and channels"),
+    ("Lcom/whatsapp/youbasha/ui/YoSettings/b;", "onClick", "("): (VOID, "share-the-mod row and modder's blog"),
+    ("Labu9aleh/clebersonjr/settings/ClebersonjrFancyActivity$3;", "onClick", "("): (VOID, "opens the modder's Telegram"),
+    (L + "TTR;", "ClearAppData", "(Landroid/content/Context;)V"): (VOID, "anti-tamper trap that wipes the app's own data"),
+    (L + "TTR;", "InitGPS", ""): (VOID, "unused location capability"),
+    ("La/b;", "loadFromAssets", ""): (VOID, "unused loader of native code from a writable folder"),
+    ("Labu9aleh/mas/acra/util/ReportUtils;", "getDeviceId", ""): (NULL, "unused IMEI reader"),
+    ("Labu9aleh/mas/acra/collector/LogCatCollector;", "collectLogCat", "(Ljava/lang/String;)"): (NULL, "unused system log reader"),
+    ("Labu9aleh/mas/block/Base;", "A0U", "("): (VOID, "writes chat ids to the system log"),
+    ("Labu9aleh/mas/block/BlockTools;", "u", "(Ljava/lang/String;Ljava/lang/String;)V"): (VOID, "writes chat ids to the system log"),
 }
 PERF_PROFILE = "compile profile was never installed outside the Play Store"
 SITES = {  # (class, method, descriptor prefix) -> (offset in code units, old bytes, new bytes, reason)
     ("Lcom/whatsapp/yo/yo;", "cup", "("): [
-        (0x51, "2209120d70206c588900", "00" * 10, "automatic changelog pop-up with promo links"),
         # Runs on home open; its once-per-version branch now broadcasts to the app's own ProfileInstallReceiver.
-        # The space comes from the pop-up's unused last_upcheck date code.
-        (0x20, "7100e46000000c0312646e20e26043000a0422054b0e1a062f587020155f650012166e20e26063000a036e20195f35006e10285f05000c037110405503000a0522037c0c7040325493686e20221638006e20da5e21000a093909210071205955200000000000000000000000",
+        # The space comes from the changelog pop-up with promo links and its unused last_upcheck date code.
+        (0x20, "7100e46000000c0312646e20e26043000a0422054b0e1a062f587020155f650012166e20e26063000a036e20195f35006e10285f05000c037110405503000a0522037c0c7040325493686e20221638006e20da5e21000a09390921007120595520002209120d70206c588900",
          "121622037c0c7040325493686e20221638006e20da5e21000a09390940007120595520002209f2031a00634070206c1909006e10461908000c006e20a11909006e20591998000000000000000000000000000000000000000000000000000000000000000000000000000000", PERF_PROFILE)],
     # The receiver installs the profile for any action, so it no longer needs the adb-only one.
     ("Landroidx/profileinstaller/ProfileInstallReceiver;", "onReceive", "("): [(0x10, "38005005", "00000000", PERF_PROFILE)],
@@ -62,6 +71,7 @@ SITES = {  # (class, method, descriptor prefix) -> (offset in code units, old by
         (0xEF, "6200d6b1", "100c0000", "Meta usage statistics (w:stats) upload")],     # return 1: treated as sent
 }
 PERF_CACHE = "slow resource lookup by name repeated on every use"
+UPDATE_LINK = "WhatsApp update link redirected to the modder's blog"
 PERF_WRITE = "disk write that blocks the screen when a chat opens"
 SITES |= {
     # Same lookup and same key as before, answered from the HashMap yo.getID already keeps.
@@ -74,14 +84,59 @@ SITES |= {
                "7110675e0100" "0c02" "62004323" "6e30b9393002" "0f01" "1200" "0f00",
          "62004523" "6e1047190000" "0c03" "6e1046190000" "0c04" "6e40361a5346" "0a00" "3d000900"
          "7110675e0000" "0c03" "6e3025611203" "0f00" + "0000" * 6, PERF_CACHE)],
-    # shp.setStringPriv (commit) -> Prefs.putStringPriv (apply): same file, memory updated at once.
+    # shp.set*Priv (commit) -> araclar Prefs.put*Priv (apply): both open "WhatsAppriv", memory updated at once.
+    # The namesake in abu9aleh/mas/utils opens "GBWhatsAppriv", which the readers of these keys never look at.
     ("Lcom/whatsapp/yo/yo;", "setCurr_sJid", "("): [
-        (0x0F, "712059551000", "7120{Labu9aleh/mas/utils/Prefs;->putStringPriv}1000", PERF_WRITE),
-        (0x14, "712059552000", "7120{Labu9aleh/mas/utils/Prefs;->putStringPriv}2000", PERF_WRITE)],
+        (0x0F, "712059551000", "7120{Labu9aleh/araclar/Prefs;->putStringPriv}1000", PERF_WRITE),
+        (0x14, "712059552000", "7120{Labu9aleh/araclar/Prefs;->putStringPriv}2000", PERF_WRITE)],
     ("Lcom/whatsapp/yo/yo;", "setCurrMas_sJid", "("): [
-        (0x0F, "712059551000", "7120{Labu9aleh/mas/utils/Prefs;->putStringPriv}1000", PERF_WRITE),
-        (0x14, "712059552000", "7120{Labu9aleh/mas/utils/Prefs;->putStringPriv}2000", PERF_WRITE)],
+        (0x0F, "712059551000", "7120{Labu9aleh/araclar/Prefs;->putStringPriv}1000", PERF_WRITE),
+        (0x14, "712059552000", "7120{Labu9aleh/araclar/Prefs;->putStringPriv}2000", PERF_WRITE)],
 }
+SITES |= {
+    ("Lcom/whatsapp/yo/yo;", "setGroupBoolean", "("): [
+        (0x02, "712054551000", "7120{Labu9aleh/araclar/Prefs;->putBooleanPriv(Ljava/lang/String;Z)}1000", PERF_WRITE)],
+    ("Lcom/whatsapp/yo/shp;", "init", "("): [
+        (0x2E, "7210b5190000", "00" * 6, "unused preference editor that waits for the whole file at start-up")],
+    ("Lcom/whatsapp/yo/mediapreviewbtn;", "updateAnim", "("): [
+        (0x12, "7210032e0000", "00" * 6, "endless animation on every received media not downloaded yet")],
+    # Same buttons and listeners, kept in registers instead of the static fields menu1 and menu2.
+    ("Lcom/mod/bomfab/bomb/AutoText;", "fabBomb", "("): [
+        (0x00, "1a00d8727110cc4900000a006e20f11502000c001f00c90a6900891c1a00d9727110cc4900000a006e20f11502000c001f00c90a69008a1c"
+               "6200891c380012002201ad0a7020bc4721006e209c4810002201ae0a7020be4721006e209d48100062008a1c38000a002201af0a7020c0472100"
+               "6e209c4810000e00",
+         "1a00d8727110cc4900000a006e20f11502000c001f00c90a380012002201ad0a7020bc4721006e209c4810002201ae0a7020be4721006e209d481000"
+         "1a00d9727110cc4900000a006e20f11502000c001f00c90a38000a002201af0a7020c04721006e209c4810000e00" + "0000" * 8,
+         "last closed chat kept in memory")],
+}
+BOOT_ALARM = "alarm every 60 s set at boot even with nothing scheduled"
+SITES |= {
+    # c() returns before it sets the field a when the list is empty; onReceive then calls c() first
+    # and sets the boot alarm only when a is present. The tick itself and ListMessages.q() are unchanged.
+    ("Lcom/whatsapp/yo/autoschedreply/Receiver;", "c", "("): [
+        (0x00, "22004a0c7020e852b0005ba0a1216e10f25200002200c80e70109d60000054a0a1216e10f15200000c0054a1a1216e10eb520100",
+         "22004a0c7020e852b0006e10f25200006e10f15200000c016e10eb5200006e10b06001000a023802c1005ba0a121071000000000", BOOT_ALARM)],
+    ("Lcom/whatsapp/yo/autoschedreply/Receiver;", "onReceive", "("): [
+        (0x00, "1a00f93a6e1072190a000c0a6e20da5ea0000a0a380a29001a0aab3a6e204c19a9000c0a07a01f008f03120171002a5f00000b02170460ea0000"
+               "220af2031c06480c70306a199a061506000a1307393071407217796a0c0674074e1600007020e35298000e007020e35298000e00",
+         "7020e35298005480a121380030001a00f93a6e1072190a000c0a6e20da5ea0000a0a380a24001a0aab3a6e204c19a9000c001f008f03120171002a5f0000"
+         "0b02170460ea0000220af2031c06480c70306a199a061506000a1307393071407217796a0c0674074e1600000e000000", BOOT_ALARM)],
+    # Meta's "update WhatsApp" link: the mod had replaced it with its blog, XOR-encoded.
+    ("LX/Nw4;", "A02", "("): [(0x13, "1b00def800007110c56300000c00", '1b00{"https://www.whatsapp.com/android/"}' + "0000" * 4, UPDATE_LINK)],
+    ("LX/Nw4;", "A03", "("): [
+        (at, "1b00def800007110c56300000c00", '1b00{"https://www.whatsapp.com/android/"}' + "0000" * 4, UPDATE_LINK) for at in (0x0D, 0x1D)],
+    # Both take the branch Meta ships for accounts whose server flag is off.
+    ("Lcom/whatsapp/infra/analytics/WAFalcoLoggerImpl;", "initFFlogger", "("): [
+        (0x16, "3801dc05", "2900dc05", "Meta event analytics (Falco) upload")],
+    ("Lcom/whatsapp/infra/analytics/WAFalcoLoggerImpl;", "logFalcoEvent", "(Ljava/lang/String;Ljava/util/Map;LX/OZJ;LX/0xe;)"): [
+        (0x1F, "38015801", "29005801", "Meta event analytics (Falco) upload")],
+    # Upload kill switch on, collection off: stops the files and jobs left behind by the cut upload.
+    ("LX/0Ax;", "A03", "("): [(0x10, "0a00", "1210", "Meta performance metrics: old files kept and job rescheduled")],
+    ("LX/0Ax;", "A04", "("): [(0x15, "1210", "1200", "Meta performance metrics: collection to disk")],
+}
+SITES[("Lcom/whatsapp/yo/yo;", "getResID_V2", "(")].append(
+    # The handler called yo.getResID_Mas, which no DEX defines; 0 is what callers get for a missing name.
+    (0x5F, "7120555665000a000f00", "12000f00" + "0000" * 3, "error handler calls a method that does not exist"))
 CACHED = {  # methods whose single getIdentifier(name, type, own package) call goes to getResID_V2
     ("Labu9aleh/mas/utils/Tools;", "getResource"): (0x13, "6e40361a5136", "7120{V2}6500"),
     ("Labu9aleh/araclar/Tools;", "getResource"): (0x10, "6e40361a2013", "7120{V2}3200"),
@@ -97,7 +152,10 @@ ACTIONS = {  # ProfileInstallReceiver: benchmark-only action -> action the app o
     "androidx.profileinstaller.action.SKIP_FILE": "com.whatsapp.Conversation",
     "androidx.profileinstaller.action.SAVE_PROFILE": "android.intent.action.MY_PACKAGE_REPLACED",
 }
-PROMO = re.compile(r"ALMBB?RMG_|almobrmg-|theocraft\.com")  # links in ready-made promo messages
+PROMO = re.compile(r"ALMBB?RMG_|almobrmg-|they?ocraft\.com|YM_whatsapp|yousefalbasha\.com")  # links in ready-made promo messages
+# Abo_Saleh_Frinds ("I use GBWhatsApp, get it here") has no link of its own: one pool index per language.
+INVITE = {29826, 66723, 83327, 92745, 94937, 102616, 107229, 110409, 115564, 124677, 132431, 138739}
+INVITE_TEXT = re.compile("WhatsApp|واتس|واٹس")
 HIDDEN_ROWS = {0x7F0B5B03: "modDon", 0x7F0B5B0C: "modShare", 0x7F0B5B0F: "modUpdate"}  # yo_settings.xml
 NATIVE = [
     (b"https://masmods.com/up\0", b"https://mas.invalid/up\0"),
@@ -108,7 +166,17 @@ NATIVE = [
 UNEXPORT = {
     "com.whatsapp.youbasha.ui.YoSettings.AllSettings", "com.acra.CrashReportActivity",
     "com.whatsapp.yo.autoschedreply.Receiver", "com.whatsapp.yo.FMBackupReceiver",
-    "com.whatsapp.settings.ui.chats.SettingsChat",
+    "com.whatsapp.settings.ui.chats.SettingsChat", "com.whatsapp.yo.WidgetProvider",
+}
+# The mod renamed these signature permissions but left the old names on the components they protect,
+# so another app decides who holds them.
+PERMISSIONS = {f"com.whatsapp.permission.{p}": f"com.gbwhatsapp.permission.{p}"
+               for p in ("IDENTITY_VERIFICATION", "REGISTRATION", "MIGRATION_CONTENT_PROVIDER")}
+UNUSED_PERMISSION = "android.permission.KILL_BACKGROUND_PROCESSES"  # no caller in any DEX or library
+PROMO_HTML = {  # promo blocks of the mod's own pages; the credits themselves stay
+    "assets/changelog.html": (r'<div class="link-container">.*?</div>\s*</div>', 1),
+    "assets/changelog-ar.html": (r'<div class="link-container">.*?</div>\s*</div>', 1),
+    "assets/credits.html": (r'<h2>(?:<font size="3">)?\s*<a href="https?://.*?</h2>', 2),
 }
 changes = []
 
@@ -144,9 +212,15 @@ def patch_dex(name, original):
     owners, found, sites = {}, [], []
 
     def reference(match):
+        if match[1].startswith('"'):
+            ids = [i for i in range(u32(56)) if string(i) == match[1][1:-1]]
+            assert len(ids) == 1, f"string not in pool: {match[1]}"
+            return struct.pack("<I", ids[0]).hex()
         cls, method = match[1].split("->")
+        method, _, params = method.partition("(")
+        params = "(" + (params or "Ljava/lang/String;Ljava/lang/String;)")
         ids = [i for i in range(u32(88)) if string(u32(u32(92) + 8 * i + 4)) == method
-               and type_name(u16(u32(92) + 8 * i)) == cls and descriptor(u16(u32(92) + 8 * i + 2)).startswith("(Ljava/lang/String;Ljava/lang/String;)")]
+               and type_name(u16(u32(92) + 8 * i)) == cls and descriptor(u16(u32(92) + 8 * i + 2)).startswith(params)]
         assert len(ids) == 1, f"ambiguous reference {match[1]}: {ids}"
         return struct.pack("<H", ids[0]).hex()
 
@@ -223,7 +297,8 @@ def patch_resources(original):
             size = (size & 0x7F) << 8 | d[o]
             o += 1
         text = d[o:o + size].decode("utf-8", "replace")
-        if PROMO.search(text):
+        assert i not in INVITE or INVITE_TEXT.search(text), f"string {i} is not the invite text"
+        if PROMO.search(text) or i in INVITE:
             d[first:o + size] = bytes(o + size - first)
             hits += 1
             changes.append({"file": "resources.arsc", "target": f"string {i}", "old": text, "new": "",
@@ -261,6 +336,14 @@ def patch_layout(name, original):
     return bytes(d)
 
 
+def patch_html(name, original):
+    pattern, count = PROMO_HTML[name]
+    text, hits = re.subn(pattern, "", original.decode("utf-8"), flags=re.S)
+    assert hits == count and "href=" not in text, f"{name}: {hits} promo blocks removed"
+    changes.append({"file": name, "target": "promo links", "count": hits, "reason": "links to the modder's sites and channels"})
+    return text.encode("utf-8")
+
+
 def patch_native(name, original):
     d = original
     for old, new in NATIVE:
@@ -294,7 +377,12 @@ def patch_manifest(original):
         return d[o + 2:o + 2 + 2 * size].decode("utf-16-le", "replace")
 
     index = {string(i): i for i in range(count)}
-    disabled, renamed, receiver = set(), set(), ""
+    disabled, renamed, receiver, guarded = set(), set(), "", []
+    o = pool + start + u32(pool + u16(pool + 2) + 4 * index[UNUSED_PERMISSION]) + 2
+    assert not flags & 0x100 and d[o:o + 16] == "android.".encode("utf-16-le"), "unexpected string pool encoding"
+    d[o:o + 16] = "removed.".encode("utf-16-le")
+    changes.append({"file": "AndroidManifest.xml", "target": "uses-permission", "old": UNUSED_PERMISSION,
+                    "new": string(index[UNUSED_PERMISSION]), "reason": "permission no code uses"})
     done, o = set(), pool + u32(pool + 4)
     while o < len(d):
         kind, size = u16(o), u32(o + 4)
@@ -310,6 +398,14 @@ def patch_manifest(original):
                 renamed.add(name)
                 changes.append({"file": "AndroidManifest.xml", "target": receiver, "old": name, "new": ACTIONS[name],
                                 "reason": PERF_PROFILE})
+            for key in ("permission", "readPermission"):
+                if key in attrs and string(u32(attrs[key] + 16)) in PERMISSIONS:
+                    old = string(u32(attrs[key] + 16))
+                    for at in (attrs[key] + 8, attrs[key] + 16):
+                        struct.pack_into("<I", d, at, index[PERMISSIONS[old]])
+                    guarded.append(name)
+                    changes.append({"file": "AndroidManifest.xml", "target": name, "old": f"{key}={old}",
+                                    "new": f"{key}={PERMISSIONS[old]}", "reason": "protected by a permission this app does not define"})
             if "name" in attrs and "enabled" in attrs and string(u32(attrs["name"] + 16)) in DISABLE:
                 at, name = attrs["enabled"] + 16, string(u32(attrs["name"] + 16))
                 assert u32(at) != 0
@@ -327,6 +423,7 @@ def patch_manifest(original):
                                     "new": "exported=false", "reason": "reachable by other apps"})
         o += size
     assert renamed == set(ACTIONS), f"not found in manifest: {set(ACTIONS) - renamed}"
+    assert len(guarded) == 6, f"components with a foreign permission: {guarded}"
     assert disabled == DISABLE, f"not found in manifest: {DISABLE - disabled}"
     assert done == UNEXPORT, f"not found in manifest: {UNEXPORT - done}"
     return bytes(d)
@@ -352,6 +449,8 @@ with zipfile.ZipFile(source) as zin, zipfile.ZipFile(target, "w") as zout:
             body = patch_resources(body)
         elif name == "res/layout-v1/yo_settings.xml":
             body = patch_layout(name, body)
+        elif name in PROMO_HTML:
+            body = patch_html(name, body)
         elif profile_dir and name in ("assets/dexopt/baseline.prof", "assets/dexopt/baseline.profm"):
             body = open(f"{profile_dir}/{name.rsplit('/', 1)[1]}", "rb").read()
             changes.append({"file": name, "target": "whole file", "reason": "compile profile rebuilt for the current DEX files"})

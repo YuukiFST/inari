@@ -1,0 +1,1225 @@
+[
+ {
+  "file": "AndroidManifest.xml",
+  "target": "uses-permission",
+  "old": "android.permission.KILL_BACKGROUND_PROCESSES",
+  "new": "removed.permission.KILL_BACKGROUND_PROCESSES",
+  "reason": "permission no code uses"
+ },
+ {
+  "file": "AndroidManifest.xml",
+  "target": "com.whatsapp.settings.ui.chats.SettingsChat",
+  "old": "exported=true",
+  "new": "exported=false",
+  "reason": "reachable by other apps"
+ },
+ {
+  "file": "AndroidManifest.xml",
+  "target": "com.whatsapp.identity.ui.IdentityVerificationActivity",
+  "old": "permission=com.whatsapp.permission.IDENTITY_VERIFICATION",
+  "new": "permission=com.gbwhatsapp.permission.IDENTITY_VERIFICATION",
+  "reason": "protected by a permission this app does not define"
+ },
+ {
+  "file": "AndroidManifest.xml",
+  "target": "com.whatsapp.registration.ui.RegistrationCompletedReceiver",
+  "old": "permission=com.whatsapp.permission.REGISTRATION",
+  "new": "permission=com.gbwhatsapp.permission.REGISTRATION",
+  "reason": "protected by a permission this app does not define"
+ },
+ {
+  "file": "AndroidManifest.xml",
+  "target": "com.whatsapp.registration.directmigration.MigrationProviderOrderedBroadcastReceiver",
+  "old": "permission=com.whatsapp.permission.REGISTRATION",
+  "new": "permission=com.gbwhatsapp.permission.REGISTRATION",
+  "reason": "protected by a permission this app does not define"
+ },
+ {
+  "file": "AndroidManifest.xml",
+  "target": "com.whatsapp.registration.directmigration.MigrationRequesterBroadcastReceiver",
+  "old": "permission=com.whatsapp.permission.REGISTRATION",
+  "new": "permission=com.gbwhatsapp.permission.REGISTRATION",
+  "reason": "protected by a permission this app does not define"
+ },
+ {
+  "file": "AndroidManifest.xml",
+  "target": "com.whatsapp.registration.directmigration.MigrationContentProvider",
+  "old": "readPermission=com.whatsapp.permission.MIGRATION_CONTENT_PROVIDER",
+  "new": "readPermission=com.gbwhatsapp.permission.MIGRATION_CONTENT_PROVIDER",
+  "reason": "protected by a permission this app does not define"
+ },
+ {
+  "file": "AndroidManifest.xml",
+  "target": "com.whatsapp.registration.directmigration.DirectMigrationContentProvider",
+  "old": "readPermission=com.whatsapp.permission.MIGRATION_CONTENT_PROVIDER",
+  "new": "readPermission=com.gbwhatsapp.permission.MIGRATION_CONTENT_PROVIDER",
+  "reason": "protected by a permission this app does not define"
+ },
+ {
+  "file": "AndroidManifest.xml",
+  "target": "androidx.profileinstaller.ProfileInstallReceiver",
+  "old": "androidx.profileinstaller.action.SKIP_FILE",
+  "new": "com.whatsapp.Conversation",
+  "reason": "compile profile was never installed outside the Play Store"
+ },
+ {
+  "file": "AndroidManifest.xml",
+  "target": "androidx.profileinstaller.ProfileInstallReceiver",
+  "old": "androidx.profileinstaller.action.SAVE_PROFILE",
+  "new": "android.intent.action.MY_PACKAGE_REPLACED",
+  "reason": "compile profile was never installed outside the Play Store"
+ },
+ {
+  "file": "AndroidManifest.xml",
+  "target": "com.whatsapp.yo.WidgetProvider",
+  "old": "exported=true",
+  "new": "exported=false",
+  "reason": "reachable by other apps"
+ },
+ {
+  "file": "AndroidManifest.xml",
+  "target": "com.whatsapp.youbasha.ui.YoSettings.AllSettings",
+  "old": "exported=true",
+  "new": "exported=false",
+  "reason": "reachable by other apps"
+ },
+ {
+  "file": "AndroidManifest.xml",
+  "target": "com.acra.CrashReportActivity",
+  "old": "exported=true",
+  "new": "exported=false",
+  "reason": "reachable by other apps"
+ },
+ {
+  "file": "AndroidManifest.xml",
+  "target": "com.whatsapp.yo.autoschedreply.Receiver",
+  "old": "enabled=true",
+  "new": "enabled=false",
+  "reason": "wakes the phone every 60 s after boot even with nothing scheduled"
+ },
+ {
+  "file": "AndroidManifest.xml",
+  "target": "com.whatsapp.yo.autoschedreply.Receiver",
+  "old": "exported=true",
+  "new": "exported=false",
+  "reason": "reachable by other apps"
+ },
+ {
+  "file": "AndroidManifest.xml",
+  "target": "com.whatsapp.yo.FMBackupReceiver",
+  "old": "exported=true",
+  "new": "exported=false",
+  "reason": "reachable by other apps"
+ },
+ {
+  "file": "assets/changelog-ar.html",
+  "target": "promo links",
+  "count": 1,
+  "reason": "links to the modder's sites and channels"
+ },
+ {
+  "file": "assets/changelog.html",
+  "target": "promo links",
+  "count": 1,
+  "reason": "links to the modder's sites and channels"
+ },
+ {
+  "file": "assets/credits.html",
+  "target": "promo links",
+  "count": 2,
+  "reason": "links to the modder's sites and channels"
+ },
+ {
+  "file": "assets/dexopt/baseline.prof",
+  "target": "whole file",
+  "reason": "compile profile rebuilt for the current DEX files"
+ },
+ {
+  "file": "assets/dexopt/baseline.profm",
+  "target": "whole file",
+  "reason": "compile profile rebuilt for the current DEX files"
+ },
+ {
+  "file": "classes.dex",
+  "target": "LX/0Ax;->A03",
+  "offset": 4836396,
+  "old": "0a00",
+  "new": "1210",
+  "reason": "Meta performance metrics: old files kept and job rescheduled"
+ },
+ {
+  "file": "classes.dex",
+  "target": "LX/0Ax;->A04",
+  "offset": 4836502,
+  "old": "1210",
+  "new": "1200",
+  "reason": "Meta performance metrics: collection to disk"
+ },
+ {
+  "file": "classes.dex",
+  "target": "Lcom/whatsapp/infra/analytics/WAFalcoLoggerImpl;->logFalcoEvent",
+  "offset": 10481402,
+  "old": "38015801",
+  "new": "29005801",
+  "reason": "Meta event analytics (Falco) upload"
+ },
+ {
+  "file": "classes.dex",
+  "target": "Lcom/whatsapp/infra/analytics/WAFalcoLoggerImpl;->initFFlogger",
+  "offset": 10483080,
+  "old": "3801dc05",
+  "new": "2900dc05",
+  "reason": "Meta event analytics (Falco) upload"
+ },
+ {
+  "file": "classes.dex",
+  "target": "Lcom/whatsapp/wamsys/JniBridge;->jnidispatchIO",
+  "offset": 10766024,
+  "old": "6200d6b1",
+  "new": "10170000",
+  "reason": "Meta private statistics credential request"
+ },
+ {
+  "file": "classes.dex",
+  "target": "Lcom/whatsapp/wamsys/JniBridge;->jnidispatchIO",
+  "offset": 10766482,
+  "old": "6200d6b1",
+  "new": "100c0000",
+  "reason": "Meta usage statistics (w:stats) upload"
+ },
+ {
+  "file": "classes12.dex",
+  "target": "LX/Nw4;->A02",
+  "offset": 5577722,
+  "old": "1b00def800007110c56300000c00",
+  "new": "1b0052ca00000000000000000000",
+  "reason": "WhatsApp update link redirected to the modder's blog"
+ },
+ {
+  "file": "classes12.dex",
+  "target": "LX/Nw4;->A03",
+  "offset": 5577806,
+  "old": "1b00def800007110c56300000c00",
+  "new": "1b0052ca00000000000000000000",
+  "reason": "WhatsApp update link redirected to the modder's blog"
+ },
+ {
+  "file": "classes12.dex",
+  "target": "LX/Nw4;->A03",
+  "offset": 5577838,
+  "old": "1b00def800007110c56300000c00",
+  "new": "1b0052ca00000000000000000000",
+  "reason": "WhatsApp update link redirected to the modder's blog"
+ },
+ {
+  "file": "classes13.dex",
+  "target": "Lcom/whatsapp/infra/qpl/quicklog/QplUploadScheduler$QPLUploadWorker;->A0E",
+  "offset": 8375276,
+  "old": "38000700",
+  "new": "00000000",
+  "reason": "Meta performance metrics upload"
+ },
+ {
+  "file": "classes14.dex",
+  "target": "Landroidx/profileinstaller/ProfileInstallReceiver;->onReceive",
+  "offset": 7767932,
+  "old": "38005005",
+  "new": "00000000",
+  "reason": "compile profile was never installed outside the Play Store"
+ },
+ {
+  "file": "classes17.dex",
+  "target": "La/b;->loadFromAssets(Ljava/lang/String;)V",
+  "offset": 1716188,
+  "old": "7100cb000000",
+  "new": "0e0000000000",
+  "reason": "unused loader of native code from a writable folder"
+ },
+ {
+  "file": "classes17.dex",
+  "target": "Labu9aleh/clebersonjr/settings/ClebersonjrFancyActivity$3;->onClick(Landroid/view/View;)V",
+  "offset": 1729744,
+  "old": "54207c00",
+  "new": "0e000000",
+  "reason": "opens the modder's Telegram"
+ },
+ {
+  "file": "classes17.dex",
+  "target": "Labu9aleh/mas/acra/collector/LogCatCollector;->collectLogCat(Ljava/lang/String;)Ljava/lang/String;",
+  "offset": 1796988,
+  "old": "7100e52f0000",
+  "new": "120011000000",
+  "reason": "unused system log reader"
+ },
+ {
+  "file": "classes17.dex",
+  "target": "Labu9aleh/mas/acra/sender/GoogleFormSender;->send(Labu9aleh/mas/acra/collector/CrashReportData;)V",
+  "offset": 1805652,
+  "old": "5495ee01",
+  "new": "0e000000",
+  "reason": "crash report upload"
+ },
+ {
+  "file": "classes17.dex",
+  "target": "Labu9aleh/mas/acra/sender/HttpSender;->send(Labu9aleh/mas/acra/collector/CrashReportData;)V",
+  "offset": 1807008,
+  "old": "1203",
+  "new": "0e00",
+  "reason": "crash report upload"
+ },
+ {
+  "file": "classes17.dex",
+  "target": "Labu9aleh/mas/acra/util/ReportUtils;->getDeviceId(Landroid/content/Context;)Ljava/lang/String;",
+  "offset": 1812184,
+  "old": "1a021a65",
+  "new": "12001100",
+  "reason": "unused IMEI reader"
+ },
+ {
+  "file": "classes17.dex",
+  "target": "Labu9aleh/mas/block/Base;->A0U(Ljava/lang/String;Ljava/lang/String;)V",
+  "offset": 1813788,
+  "old": "22004b0e",
+  "new": "0e000000",
+  "reason": "writes chat ids to the system log"
+ },
+ {
+  "file": "classes17.dex",
+  "target": "Labu9aleh/mas/block/BlockTools;->u(Ljava/lang/String;Ljava/lang/String;)V",
+  "offset": 1820200,
+  "old": "22004b0e",
+  "new": "0e000000",
+  "reason": "writes chat ids to the system log"
+ },
+ {
+  "file": "classes17.dex",
+  "target": "Labu9aleh/mas/dialog/TelegramDialog;->showAlertDialog(Landroid/content/Context;)V",
+  "offset": 1823828,
+  "old": "1a002c55",
+  "new": "0e000000",
+  "reason": "follow us on Telegram pop-up"
+ },
+ {
+  "file": "classes17.dex",
+  "target": "Labu9aleh/mas/updater/UpdateHandler;->A01()Lorg/json/JSONObject;",
+  "offset": 1965508,
+  "old": "22000612",
+  "new": "12001100",
+  "reason": "remote update banner"
+ },
+ {
+  "file": "classes17.dex",
+  "target": "Labu9aleh/mas/updater/dialogs/ChannelAlertDialog;->A01()Lorg/json/JSONObject;",
+  "offset": 1966452,
+  "old": "22000612",
+  "new": "12001100",
+  "reason": "remote channel promotion"
+ },
+ {
+  "file": "classes17.dex",
+  "target": "Lcom/abu9alehB58/B58;->masfollow(Landroid/view/Menu;)V",
+  "offset": 2545708,
+  "old": "1200",
+  "new": "0e00",
+  "reason": "download and Telegram promo menu"
+ },
+ {
+  "file": "classes17.dex",
+  "target": "Lcom/abu9alehB58/Update;->doInBackground([Ljava/lang/String;)Ljava/lang/String;",
+  "offset": 2549456,
+  "old": "2200e70d",
+  "new": "12001100",
+  "reason": "remote update page"
+ },
+ {
+  "file": "classes17.dex",
+  "target": "Lcom/abu9alehB58/Update;->onPostExecute(Ljava/lang/String;)V",
+  "offset": 2549684,
+  "old": "54607c1a",
+  "new": "0e000000",
+  "reason": "remote update page"
+ },
+ {
+  "file": "classes17.dex",
+  "target": "Lcom/mod/libs/TAd;->InitAds()V",
+  "offset": 2667272,
+  "old": "6e10144a0200",
+  "new": "0e0000000000",
+  "reason": "hidden ad/traffic WebViews"
+ },
+ {
+  "file": "classes17.dex",
+  "target": "Lcom/mod/libs/TTR$x;->InitAdInter()V",
+  "offset": 2690164,
+  "old": "5441971e",
+  "new": "0e000000",
+  "reason": "hidden ad/traffic WebViews"
+ },
+ {
+  "file": "classes17.dex",
+  "target": "Lcom/mod/libs/TTR;->ClearAppData(Landroid/content/Context;)V",
+  "offset": 2691716,
+  "old": "7100bd5e0000",
+  "new": "0e0000000000",
+  "reason": "anti-tamper trap that wipes the app's own data"
+ },
+ {
+  "file": "classes17.dex",
+  "target": "Lcom/mod/libs/TTR;->ClearCache(Landroid/content/Context;)V",
+  "offset": 2691816,
+  "old": "1208",
+  "new": "0e00",
+  "reason": "hidden ad/traffic WebViews"
+ },
+ {
+  "file": "classes17.dex",
+  "target": "Lcom/mod/libs/TTR;->FreeMem(Landroid/content/Context;)V",
+  "offset": 2693300,
+  "old": "6200a31e",
+  "new": "0e000000",
+  "reason": "hidden ad/traffic WebViews"
+ },
+ {
+  "file": "classes17.dex",
+  "target": "Lcom/mod/libs/TTR;->InitGPS(IILandroid/location/LocationListener;)V",
+  "offset": 2702040,
+  "old": "5461a81e",
+  "new": "0e000000",
+  "reason": "unused location capability"
+ },
+ {
+  "file": "classes17.dex",
+  "target": "Lcom/mod/libs/TTR;->InstallApkRooted(Ljava/lang/String;)V",
+  "offset": 2702888,
+  "old": "6e20114d8700",
+  "new": "0e0000000000",
+  "reason": "unused root install capability"
+ },
+ {
+  "file": "classes17.dex",
+  "target": "Lcom/mod/libs/TTR;->SendSMS(Ljava/lang/String;Ljava/lang/String;)V",
+  "offset": 2704340,
+  "old": "1202",
+  "new": "0e00",
+  "reason": "unused SMS capability"
+ },
+ {
+  "file": "classes17.dex",
+  "target": "Lcom/whatsapp/yo/FMBackupReceiver;->a(Landroid/content/Context;)V",
+  "offset": 2792720,
+  "old": "7100e4600000",
+  "new": "0e0000000000",
+  "reason": "automatic unencrypted backup"
+ },
+ {
+  "file": "classes17.dex",
+  "target": "Lcom/whatsapp/yo/FMBackupReceiver;->onReceive(Landroid/content/Context;Landroid/content/Intent;)V",
+  "offset": 2792828,
+  "old": "1a00f93a",
+  "new": "0e000000",
+  "reason": "automatic unencrypted backup"
+ },
+ {
+  "file": "classes17.dex",
+  "target": "Lcom/whatsapp/yo/c0;->doInBackground([Ljava/lang/Object;)Ljava/lang/Object;",
+  "offset": 2841752,
+  "old": "1f05a412",
+  "new": "12001100",
+  "reason": "remote announcements"
+ },
+ {
+  "file": "classes17.dex",
+  "target": "Lcom/whatsapp/yo/j1;->doInBackground([Ljava/lang/Object;)Ljava/lang/Object;",
+  "offset": 3004736,
+  "old": "1f07a412",
+  "new": "12001100",
+  "reason": "remote update link and forced restart"
+ },
+ {
+  "file": "classes17.dex",
+  "target": "Lcom/whatsapp/youbasha/task/devMsg;->doInBackground([Ljava/lang/Void;)Ljava/lang/Void;",
+  "offset": 3119260,
+  "old": "1a04b735",
+  "new": "12001100",
+  "reason": "remote developer messages"
+ },
+ {
+  "file": "classes17.dex",
+  "target": "Lcom/whatsapp/youbasha/task/utils;->openLink(Landroid/content/Context;Ljava/lang/String;)V",
+  "offset": 3124996,
+  "old": "2200f203",
+  "new": "0e000000",
+  "reason": "opens only the modder's own sites and channels"
+ },
+ {
+  "file": "classes17.dex",
+  "target": "Lcom/whatsapp/youbasha/ui/YoSettings/b;->onClick(Landroid/view/View;)V",
+  "offset": 3165548,
+  "old": "5256ce24",
+  "new": "0e000000",
+  "reason": "share-the-mod row and modder's blog"
+ },
+ {
+  "file": "classes17.dex",
+  "target": "Labu9aleh/araclar/Tools;->getResource",
+  "offset": 1719452,
+  "old": "6e40361a2013",
+  "new": "712056563200",
+  "reason": "slow resource lookup by name repeated on every use"
+ },
+ {
+  "file": "classes17.dex",
+  "target": "Labu9aleh/clebersonjr/tools/tools;->getResource",
+  "offset": 1756816,
+  "old": "6e40361a2013",
+  "new": "712056563200",
+  "reason": "slow resource lookup by name repeated on every use"
+ },
+ {
+  "file": "classes17.dex",
+  "target": "Labu9aleh/mas/utils/Tools;->getResource",
+  "offset": 1994330,
+  "old": "6e40361a5136",
+  "new": "712056566500",
+  "reason": "slow resource lookup by name repeated on every use"
+ },
+ {
+  "file": "classes17.dex",
+  "target": "Lcom/mod/bomfab/bomb/AutoText;->fabBomb",
+  "offset": 2638140,
+  "old": "1a00d8727110cc4900000a006e20f11502000c001f00c90a6900891c1a00d9727110cc4900000a006e20f11502000c001f00c90a69008a1c6200891c380012002201ad0a7020bc4721006e209c4810002201ae0a7020be4721006e209d48100062008a1c38000a002201af0a7020c04721006e209c4810000e00",
+  "new": "1a00d8727110cc4900000a006e20f11502000c001f00c90a380012002201ad0a7020bc4721006e209c4810002201ae0a7020be4721006e209d4810001a00d9727110cc4900000a006e20f11502000c001f00c90a38000a002201af0a7020c04721006e209c4810000e0000000000000000000000000000000000",
+  "reason": "last closed chat kept in memory"
+ },
+ {
+  "file": "classes17.dex",
+  "target": "Lcom/whatsapp/yo/autoschedreply/Receiver;->c",
+  "offset": 2831732,
+  "old": "22004a0c7020e852b0005ba0a1216e10f25200002200c80e70109d60000054a0a1216e10f15200000c0054a1a1216e10eb520100",
+  "new": "22004a0c7020e852b0006e10f25200006e10f15200000c016e10eb5200006e10b06001000a023802c1005ba0a121071000000000",
+  "reason": "alarm every 60 s set at boot even with nothing scheduled"
+ },
+ {
+  "file": "classes17.dex",
+  "target": "Lcom/whatsapp/yo/autoschedreply/Receiver;->onReceive",
+  "offset": 2832192,
+  "old": "1a00f93a6e1072190a000c0a6e20da5ea0000a0a380a29001a0aab3a6e204c19a9000c0a07a01f008f03120171002a5f00000b02170460ea0000220af2031c06480c70306a199a061506000a1307393071407217796a0c0674074e1600007020e35298000e007020e35298000e00",
+  "new": "7020e35298005480a121380030001a00f93a6e1072190a000c0a6e20da5ea0000a0a380a24001a0aab3a6e204c19a9000c001f008f03120171002a5f00000b02170460ea0000220af2031c06480c70306a199a061506000a1307393071407217796a0c0674074e1600000e000000",
+  "reason": "alarm every 60 s set at boot even with nothing scheduled"
+ },
+ {
+  "file": "classes17.dex",
+  "target": "Lcom/whatsapp/yo/mediapreviewbtn;->updateAnim",
+  "offset": 3015808,
+  "old": "7210032e0000",
+  "new": "000000000000",
+  "reason": "endless animation on every received media not downloaded yet"
+ },
+ {
+  "file": "classes17.dex",
+  "target": "Lcom/whatsapp/yo/shp;->init",
+  "offset": 3029252,
+  "old": "7210b5190000",
+  "new": "000000000000",
+  "reason": "unused preference editor that waits for the whole file at start-up"
+ },
+ {
+  "file": "classes17.dex",
+  "target": "Lcom/whatsapp/yo/yo;->cup",
+  "offset": 3058252,
+  "old": "7100e46000000c0312646e20e26043000a0422054b0e1a062f587020155f650012166e20e26063000a036e20195f35006e10285f05000c037110405503000a0522037c0c7040325493686e20221638006e20da5e21000a09390921007120595520002209120d70206c588900",
+  "new": "121622037c0c7040325493686e20221638006e20da5e21000a09390940007120595520002209f2031a00634070206c1909006e10461908000c006e20a11909006e20591998000000000000000000000000000000000000000000000000000000000000000000000000000000",
+  "reason": "compile profile was never installed outside the Play Store"
+ },
+ {
+  "file": "classes17.dex",
+  "target": "Lcom/whatsapp/yo/yo;->cupV2",
+  "offset": 3058650,
+  "old": "2209120d70206c588900",
+  "new": "00000000000000000000",
+  "reason": "automatic changelog pop-up with promo links"
+ },
+ {
+  "file": "classes17.dex",
+  "target": "Lcom/whatsapp/yo/yo;->getResID",
+  "offset": 3061112,
+  "old": "6e40361a2013",
+  "new": "712056563200",
+  "reason": "slow resource lookup by name repeated on every use"
+ },
+ {
+  "file": "classes17.dex",
+  "target": "Lcom/whatsapp/yo/yo;->getResID_V2",
+  "offset": 3061140,
+  "old": "6200432339000b0022009b08130100047020b2391000690043236e10e25e05000a016e10e25e06000a0297030102620043236e20b53930000c04380409001f042d0e6e105d5e04000a000f00",
+  "new": "7120a63965000c0162022d236e20236112000c03380309001f032d0e6e105d5e03000a000f000000000000000000000000000000000000000000000000000000000000000000000000000000",
+  "reason": "slow resource lookup by name repeated on every use"
+ },
+ {
+  "file": "classes17.dex",
+  "target": "Lcom/whatsapp/yo/yo;->getResID_V2",
+  "offset": 3061216,
+  "old": "620145236e10471901000c01620245236e10461902000c026e40361a51260a013d010c007110675e01000c02620043236e30b93930020f0112000f00",
+  "new": "620045236e10471900000c036e10461900000c046e40361a53460a003d0009007110675e00000c036e30256112030f00000000000000000000000000",
+  "reason": "slow resource lookup by name repeated on every use"
+ },
+ {
+  "file": "classes17.dex",
+  "target": "Lcom/whatsapp/yo/yo;->getResID_V2",
+  "offset": 3061330,
+  "old": "7120555665000a000f00",
+  "new": "12000f00000000000000",
+  "reason": "error handler calls a method that does not exist"
+ },
+ {
+  "file": "classes17.dex",
+  "target": "Lcom/whatsapp/yo/yo;->setCurrMas_sJid",
+  "offset": 3064034,
+  "old": "712059551000",
+  "new": "7120ec001000",
+  "reason": "disk write that blocks the screen when a chat opens"
+ },
+ {
+  "file": "classes17.dex",
+  "target": "Lcom/whatsapp/yo/yo;->setCurrMas_sJid",
+  "offset": 3064044,
+  "old": "712059552000",
+  "new": "7120ec002000",
+  "reason": "disk write that blocks the screen when a chat opens"
+ },
+ {
+  "file": "classes17.dex",
+  "target": "Lcom/whatsapp/yo/yo;->setCurr_sJid",
+  "offset": 3064098,
+  "old": "712059551000",
+  "new": "7120ec001000",
+  "reason": "disk write that blocks the screen when a chat opens"
+ },
+ {
+  "file": "classes17.dex",
+  "target": "Lcom/whatsapp/yo/yo;->setCurr_sJid",
+  "offset": 3064108,
+  "old": "712059552000",
+  "new": "7120ec002000",
+  "reason": "disk write that blocks the screen when a chat opens"
+ },
+ {
+  "file": "classes17.dex",
+  "target": "Lcom/whatsapp/yo/yo;->setGroupBoolean",
+  "offset": 3064244,
+  "old": "712054551000",
+  "new": "7120e6001000",
+  "reason": "disk write that blocks the screen when a chat opens"
+ },
+ {
+  "file": "classes4.dex",
+  "target": "LX/4Gd;->onCreate",
+  "offset": 2243484,
+  "old": "7110cc800b00",
+  "new": "000000000000",
+  "reason": "Telegram button in the expired-version dialog"
+ },
+ {
+  "file": "classes5.dex",
+  "target": "Lcom/whatsapp/Conversation;->Abo_Saleh_Impress_Icon(Landroid/view/View;)V",
+  "offset": 5191828,
+  "old": "6e10078a0600",
+  "new": "0e0000000000",
+  "reason": "one tap sends a promo message to the open chat"
+ },
+ {
+  "file": "lib/arm64-v8a/libstub.so",
+  "target": "https://masmods.com/up",
+  "new": "https://mas.invalid/up",
+  "count": 1,
+  "reason": "dormant remote channel"
+ },
+ {
+  "file": "lib/arm64-v8a/libstub.so",
+  "target": "mods.com/stop",
+  "new": ".invalid/stop",
+  "count": 1,
+  "reason": "dormant remote channel"
+ },
+ {
+  "file": "lib/arm64-v8a/libstub.so",
+  "target": "https://upfileapp.9aleh.com/",
+  "new": "https://upfileapp-9.invalid/",
+  "count": 2,
+  "reason": "dormant remote channel"
+ },
+ {
+  "file": "lib/arm64-v8a/libstub.so",
+  "target": "6D61736D6F64732E636F6D2F6D61736777",
+  "new": "6D61732E696E76616C69642F6D61736777",
+  "count": 1,
+  "reason": "dormant remote channel"
+ },
+ {
+  "file": "lib/armeabi-v7a/libstub.so",
+  "target": "https://masmods.com/up",
+  "new": "https://mas.invalid/up",
+  "count": 1,
+  "reason": "dormant remote channel"
+ },
+ {
+  "file": "lib/armeabi-v7a/libstub.so",
+  "target": "mods.com/stop",
+  "new": ".invalid/stop",
+  "count": 1,
+  "reason": "dormant remote channel"
+ },
+ {
+  "file": "lib/armeabi-v7a/libstub.so",
+  "target": "https://upfileapp.9aleh.com/",
+  "new": "https://upfileapp-9.invalid/",
+  "count": 2,
+  "reason": "dormant remote channel"
+ },
+ {
+  "file": "lib/armeabi-v7a/libstub.so",
+  "target": "6D61736D6F64732E636F6D2F6D61736777",
+  "new": "6D61732E696E76616C69642F6D61736777",
+  "count": 1,
+  "reason": "dormant remote channel"
+ },
+ {
+  "file": "res/layout-v1/yo_settings.xml",
+  "target": "modDon",
+  "old": "layout_height=wrap_content",
+  "new": "layout_height=0",
+  "reason": "share, download and update promo row"
+ },
+ {
+  "file": "res/layout-v1/yo_settings.xml",
+  "target": "modUpdate",
+  "old": "layout_height=wrap_content",
+  "new": "layout_height=0",
+  "reason": "share, download and update promo row"
+ },
+ {
+  "file": "res/layout-v1/yo_settings.xml",
+  "target": "modShare",
+  "old": "layout_height=wrap_content",
+  "new": "layout_height=0",
+  "reason": "share, download and update promo row"
+ },
+ {
+  "file": "resources.arsc",
+  "target": "string 21597",
+  "old": "(GBWhatsApp, the original version) A new update with great new additions and features, get it now with a direct download link from here ������\n\n https://almobrmg-almohtref2019.blogspot.com/2019/09/gbwhatsapp-v800-2019.html\n\n\n Or you can download from our channel on Telegram\n\n\nhttps://t.me/ALMBRMG_ALMHTRF2019",
+  "new": "",
+  "reason": "ready-made promo text"
+ },
+ {
+  "file": "resources.arsc",
+  "target": "string 28963",
+  "old": "Follow us on Telegram\n@ALMBRMG_ALMHTRF2019",
+  "new": "",
+  "reason": "ready-made promo text"
+ },
+ {
+  "file": "resources.arsc",
+  "target": "string 29826",
+  "old": "Hello :- I use GBWhatsApp, the best WhatsApp Plus against the ban, it contains mythical features and additions ������ More than 1000 features that are not found in the official WhatsApp, get it now and learn about the new features, \n\n\ndownload it from here directly\n\n",
+  "new": "",
+  "reason": "ready-made promo text"
+ },
+ {
+  "file": "resources.arsc",
+  "target": "string 29827",
+  "old": "Hello :- I use GBWhatsApp, the best WhatsApp Plus against the ban, it contains mythical features and additions ������ More than 1000 features that are not found in the official WhatsApp, get it now and learn about the new features, download it from here directly\n\n https://almobrmg-almohtref2019.blogspot.com/2019/09/gbwhatsapp-v800-2019.html\n\n\nOr you can download it from our telegram\n\n\nhttps://t.me/ALMBRMG_ALMHTRF2019",
+  "new": "",
+  "reason": "ready-made promo text"
+ },
+ {
+  "file": "resources.arsc",
+  "target": "string 29873",
+  "old": "Hey, I just sent an encrypted message. This encrypted message feature is just one of hundreds of GBWhatsApp features and you can only see this encrypted message using GBWhatsApp.\n\nOfficial download link for GBWhatsApp and other apps:\nhttps://almobrmg-almohtref2019.blogspot.com/2019/09/gbwhatsapp-v800-2019.html\n\n\n(This is an automated message and is sent once.)",
+  "new": "",
+  "reason": "ready-made promo text"
+ },
+ {
+  "file": "resources.arsc",
+  "target": "string 46067",
+  "old": "http://www.yousefalbasha.com/yr.html",
+  "new": "",
+  "reason": "ready-made promo text"
+ },
+ {
+  "file": "resources.arsc",
+  "target": "string 46075",
+  "old": "https://yousefalbasha.com/files/lastv6.txt",
+  "new": "",
+  "reason": "ready-made promo text"
+ },
+ {
+  "file": "resources.arsc",
+  "target": "string 48222",
+  "old": "Hej, jeg har lige sendt en krypteret besked. Denne krypterede beskedfunktion er blot en af ​​hundredvis af GBWhatsApp-funktioner, og du kan kun se disse krypterede beskeder ved hjælp af GBWhatsApp. Officielt downloadlink til GBWhatsApp og andre Madalah-apps: https://almobrmg-almohtref2019.blogspot.com/2019/09/gbwhatsapp-v800-2019.html (Dette er en automatisk besked og sendes én gang.)",
+  "new": "",
+  "reason": "ready-made promo text"
+ },
+ {
+  "file": "resources.arsc",
+  "target": "string 50202",
+  "old": "سلام، من به تازگی یک پیام رمزگذاری شده ارسال کردم. این ویژگی پیام رمزگذاری شده یکی از صدها ویژگی GBWhatsApp است و شما فقط می توانید این پیام رمزگذاری شده را با استفاده از GBWhatsApp مشاهده کنید. لینک رسمی دانلود برای GBWhatsApp و سایر برنامه های Madalah: https://almobrmg-almohtref2019.blogspot.com/2019/09/gbwhatsapp-v800-2019.html (این یک پیام خودکار است و یک بار ارسال می شود.)",
+  "new": "",
+  "reason": "ready-made promo text"
+ },
+ {
+  "file": "resources.arsc",
+  "target": "string 55865",
+  "old": "ਹੈਲੋ, ਮੈਂ ਹੁਣੇ ਇੱਕ ਐਨਕ੍ਰਿਪਟਡ ਸੁਨੇਹਾ ਭੇਜਿਆ ਹੈ। ਇਹ ਐਨਕ੍ਰਿਪਟਡ ਸੁਨੇਹਾ ਵਿਸ਼ੇਸ਼ਤਾ GBWhatsApp ਦੀਆਂ ਸੈਂਕੜੇ ਵਿਸ਼ੇਸ਼ਤਾਵਾਂ ਵਿੱਚੋਂ ਇੱਕ ਹੈ ਅਤੇ ਤੁਸੀਂ ਇਹਨਾਂ ਐਨਕ੍ਰਿਪਟਡ ਸੁਨੇਹਿਆਂ ਨੂੰ GBWhatsApp ਦੀ ਵਰਤੋਂ ਕਰਕੇ ਹੀ ਦੇਖ ਸਕਦੇ ਹੋ। GBWhatsApp ਅਤੇ ਹੋਰ ਮਦਾਲਾ ਐਪਾਂ ਲਈ ਅਧਿਕਾਰਤ ਡਾਊਨਲੋਡ ਲਿੰਕ: https://almobrmg-almohtref2019.blogspot.com/2019/09/gbwhatsapp-v800-2019.html (ਇਹ ਇੱਕ ਸਵੈਚਲਿਤ ਸੁਨੇਹਾ ਹੈ ਅਤੇ ਇੱਕ ਵਾਰ ਭੇਜਿਆ ਜਾਂਦਾ ਹੈ।)",
+  "new": "",
+  "reason": "ready-made promo text"
+ },
+ {
+  "file": "resources.arsc",
+  "target": "string 58681",
+  "old": "Hey, ich habe gerade eine verschlüsselte Nachricht gesendet. Diese verschlüsselte Nachrichtenfunktion ist nur eine von Hunderten von GBWhatsApp Funktionen und Sie können diese verschlüsselte Nachricht nur mit GBWhatsApp sehen.\n\nOffizieller Downloadlink für GBWhatsApp und andere Apps:\nhttps://almobrmg-almohtref2019.blogspot.com/2019/09/gbwhatsapp-v800-2019.html\n\n\n(Dies ist eine automatisierte Nachricht und wird einmal versendet.)",
+  "new": "",
+  "reason": "ready-made promo text"
+ },
+ {
+  "file": "resources.arsc",
+  "target": "string 64973",
+  "old": "(GBWhatsApp मूल संस्करण) शानदार नए अतिरिक्त और सुविधाओं के साथ नया अपडेट इसे अभी यहां से सीधे डाउनलोड लिंक के साथ प्राप्त करें\n\n https://almobrmg-almohtref2019.blogspot.com/2019/09/gbwhatsapp-v800-2019.html \n\nया आप हमारे टेलीग्राम चैनल से डाउनलोड कर सकते हैं\n\n https://t.me/ALMBBRMG_ALMHTRF2019",
+  "new": "",
+  "reason": "ready-made promo text"
+ },
+ {
+  "file": "resources.arsc",
+  "target": "string 66721",
+  "old": "नमस्ते, मैंने अभी एक एन्क्रिप्टेड संदेश भेजा है। यह एन्क्रिप्टेड संदेश सुविधा GBWhatsApp की सैकड़ों विशेषताओं में से एक है और आप केवल GBWhatsApp का उपयोग करके इस एन्क्रिप्टेड संदेश को देख सकते हैं।\n\nGBWhatsApp और अन्य Madalah ऐप्स के लिए आधिकारिक डाउनलोड लिंक:\nhttps://almobrmg-almohtref2019.blogspot.com/2019/09/gbwhatsapp-v800-2019.html\n\n\n(यह एक स्वचालित संदेश है और एक बार भेजा जाता है।)",
+  "new": "",
+  "reason": "ready-made promo text"
+ },
+ {
+  "file": "resources.arsc",
+  "target": "string 66722",
+  "old": "नमस्ते: मैं GBWhatsApp का उपयोग करता हूं, जो सबसे अच्छा प्रतिबंध-रोधी व्हाट्सएप प्लस है। इसमें अद्भुत विशेषताएं और अतिरिक्त सुविधाएं हैं। 1000 से अधिक विशेषताएं जो आधिकारिक व्हाट्सएप में नहीं मिलती हैं, इसे अभी प्राप्त करें और नई सुविधाओं के बारे में यहां से सीधे डाउनलोड करें।\n\n https://almobrmg-almohtref2019.blogspot.com/2019/09/gbwhatsapp-v800-2019.html \n\nया फिर आप इसे टेलीग्राम से डाउनलोड कर सकते हैं\n\n https://t.me/ALMBBRMG_ALMHTRF2019",
+  "new": "",
+  "reason": "ready-made promo text"
+ },
+ {
+  "file": "resources.arsc",
+  "target": "string 66723",
+  "old": "नमस्ते: मैं GBWhatsApp ������ का उपयोग करता हूं! प्रतिबंध के खिलाफ सबसे अच्छा व्हाट्सएप प्लस, इसमें लुक छिपाना, अभी ऑनलाइन छिपाना, नीली प्लेट छिपाना, बातचीत लॉक करना, व्हाट्सएप स्टेटस डाउनलोड करना और सैकड़ों अन्य सुविधाएं और बहुत कुछ शामिल है, इसे अभी प्राप्त करें और मुफ्त में नई सुविधाओं के बारे में जानें ������ \n\nयहां से सीधा डाउनलोड लिंक ������",
+  "new": "",
+  "reason": "ready-made promo text"
+ },
+ {
+  "file": "resources.arsc",
+  "target": "string 68369",
+  "old": "हमें टेलीग्राम पर फ़ॉलो करें\n@ALMBRMG_ALMHTRF2019",
+  "new": "",
+  "reason": "ready-made promo text"
+ },
+ {
+  "file": "resources.arsc",
+  "target": "string 75926",
+  "old": "Hallo, ik heb zojuist een versleuteld bericht verzonden. Deze versleutelde berichtfunctie is slechts een van de honderden functies van GBWhatsApp en je kunt dit versleutelde bericht alleen zien met GBWhatsApp.\n\nOfficiële downloadlink voor GBWhatsApp en andere Madalah-apps:\nhttps://almobrmg-almohtref2019.blogspot.com/2019/09/gbwhatsapp-v800-2019.html\n\n\n(Dit is een automatisch bericht en wordt eenmalig verzonden.)",
+  "new": "",
+  "reason": "ready-made promo text"
+ },
+ {
+  "file": "resources.arsc",
+  "target": "string 82575",
+  "old": "(versi asli GBWhatsApp) pembaruan baru dengan tambahan dan fitur hebat Dapatkan sekarang dengan tautan unduh langsung di sini ������.\n\n https://almobrmg-almohtref2019.blogspot.com/2019/09/gbwhatsapp-v800-2019.html \n\nAtau Anda dapat mengunduh dari saluran Telegram kami\n\n https://t.me/ALMBBRMG_ALMHTRF2019",
+  "new": "",
+  "reason": "ready-made promo text"
+ },
+ {
+  "file": "resources.arsc",
+  "target": "string 83321",
+  "old": "Hai, saya baru saja mengirim pesan terenkripsi. Fitur pesan terenkripsi ini hanyalah salah satu dari ratusan fitur GBWhatsApp dan Anda hanya dapat melihat pesan terenkripsi ini menggunakan GBWhatsApp.\n\nTautan unduhan resmi untuk GBWhatsApp dan aplikasi Madalah lainnya:\nhttps://almobrmg-almohtref2019.blogspot.com/2019/09/gbwhatsapp-v800-2019.html\n\n\n(Ini adalah pesan otomatis dan dikirim sekali.)",
+  "new": "",
+  "reason": "ready-made promo text"
+ },
+ {
+  "file": "resources.arsc",
+  "target": "string 83327",
+  "old": "Halo: Saya menggunakan GBWhatsApp ������! WhatsApp Plus terbaik melawan larangan, berisi sembunyikan tampilan, sembunyikan online sekarang, sembunyikan pelat biru, blokir percakapan, unduh status WhatsApp dan ratusan fitur lainnya dan masih banyak lagi, dapatkan sekarang dan ketahui fitur-fitur baru secara gratis ������ \n\nTautan unduh langsung dari sini ������",
+  "new": "",
+  "reason": "ready-made promo text"
+ },
+ {
+  "file": "resources.arsc",
+  "target": "string 83328",
+  "old": "Halo: Saya menggunakan GBWhatsApp, WhatsApp Plus anti-larangan terbaik. Ini berisi fitur dan tambahan luar biasa ������ 1000+ fitur yang tidak ditemukan di WhatsApp resmi. Unduh sekarang dan temukan fitur-fitur baru.\n\n https://almobrmg-almohtref2019.blogspot.com/2019/09/gbwhatsapp-v800-2019.html \n\nAtau Anda dapat mengunduhnya dari Telegram\n\n https://t.me/ALMBBRMG_ALMHTRF2019",
+  "new": "",
+  "reason": "ready-made promo text"
+ },
+ {
+  "file": "resources.arsc",
+  "target": "string 83433",
+  "old": "Ikuti kami di Telegram\n@ALMBRMG_ALMHTRF2019",
+  "new": "",
+  "reason": "ready-made promo text"
+ },
+ {
+  "file": "resources.arsc",
+  "target": "string 90934",
+  "old": "(جي بي واتساب النسخة الأصلية) تحديث جديد مع اضافات ومميزات جديدة رائعة، أحصل علية الآن برابط تحميل مباشر من هنا ������ https://almobrmg-almohtref2019.blogspot.com/2019/09/gbwhatsapp-v800-2019.html أو يمكنك التحميل من قناتنا على التلغرام https://t.me/ALMBRMG_ALMHTRF2019",
+  "new": "",
+  "reason": "ready-made promo text"
+ },
+ {
+  "file": "resources.arsc",
+  "target": "string 91711",
+  "old": "تابعونا على تيليجرام @ALMBRMG_ALMHTRF2019",
+  "new": "",
+  "reason": "ready-made promo text"
+ },
+ {
+  "file": "resources.arsc",
+  "target": "string 91810",
+  "old": "تطبيق WhatsApp هو نسخة مُعدَّلة من WhatsApp ، تقدم تصميم راقي ( ماتيريال ديزاين ) ، وخيارات الخصوصية ، والتعديل على ألوان التطبيق ، وإضافات أخرى عديدة مع الحفاظ على السرعة والسلاسة . يُمكنك تحميله من هنا :- http://theyocraft.com/wmapp",
+  "new": "",
+  "reason": "ready-made promo text"
+ },
+ {
+  "file": "resources.arsc",
+  "target": "string 92745",
+  "old": "مرحبا: انا استخدم جي بي واتساب ������! أفضل واتس اب بلس ضد الحظر، يحتوي على اخفاء الظهور، اخفاء متصل الان، اخفاء الصحين الزرقاء، قفل المحادثات، تحميل حالات واتساب، وغيرها مئات من المزايا الأخرى أكثر من ذلك بكثير، أحصل عليه الان وتعرف على الميزات الجديدة مجانا ������ رابط تحميل مباشر من هنا ������",
+  "new": "",
+  "reason": "ready-made promo text"
+ },
+ {
+  "file": "resources.arsc",
+  "target": "string 92746",
+  "old": "مرحبا، لقد أرسلت للتو رسالة مشفرة. هذه خاصية الرسالة المشفرة هي فقط واحدة من مئات ميزات GBWhatsApp ويمكنك فقط رؤية هذه الرسالة المشفرة باستخدام GBWhatsApp. رابط التحميل الرسمي لـ GBWhatsApp و تطبيقات معدلة اخرى: https://almobrmg-almohtref2019.blogspot.com/2019/09/gbwhatsapp-v800-2019.html (هذه رسالة تلقائية ويتم إرسالها مرة واحدة.)",
+  "new": "",
+  "reason": "ready-made promo text"
+ },
+ {
+  "file": "resources.arsc",
+  "target": "string 92747",
+  "old": "مرحباً :- أنا استخدم جي بي واتساب، أفضل واتس اب بلس ضد الحظر ، يحتوي على مميزات واضافات خرافية ������ أكثر من 1000 ميزة لا توجد في الواتساب الرسمي، أحصل علية الآن وتعرف على المزايا الجديدة، قم بتحميله من هنا مباشرة https://almobrmg-almohtref2019.blogspot.com/2019/09/gbwhatsapp-v800-2019.html او يمكنك تنزيله من على التليجرام https://t.me/ALMBRMG_ALMHTRF2019",
+  "new": "",
+  "reason": "ready-made promo text"
+ },
+ {
+  "file": "resources.arsc",
+  "target": "string 94483",
+  "old": "(Version originale de GBWhatsApp) nouvelle mise à jour avec de nouveaux ajouts et fonctionnalités intéressants. Obtenez-la maintenant avec un lien de téléchargement direct à partir d'ici ������.\n\n https://almobrmg-almohtref2019.blogspot.com/2019/09/gbwhatsapp-v800-2019.html \n\nOu vous pouvez télécharger depuis notre chaîne Telegram\n\n https://t.me/ALMBBRMG_ALMHTRF2019",
+  "new": "",
+  "reason": "ready-made promo text"
+ },
+ {
+  "file": "resources.arsc",
+  "target": "string 94937",
+  "old": "Bonjour : J'utilise GBWhatsApp ������ ! Le meilleur WhatsApp Plus contre l'interdiction, il contient masquer l'apparence, masquer en ligne maintenant, masquer les plaques bleues, verrouiller les conversations, télécharger les statuts WhatsApp et des centaines d'autres fonctionnalités et bien plus encore, obtenez-le maintenant et découvrez les nouvelles fonctionnalités gratuitement ������ \n\nLien de téléchargement direct depuis ici ������",
+  "new": "",
+  "reason": "ready-made promo text"
+ },
+ {
+  "file": "resources.arsc",
+  "target": "string 94940",
+  "old": "Bonjour, je viens d'envoyer un message crypté. Cette fonctionnalité de message crypté n'est qu'une des centaines de fonctionnalités de GBWhatsApp et vous ne pouvez voir ce message crypté qu'avec GBWhatsApp.\n\nLien de téléchargement officiel pour GBWhatsApp et d'autres applications Madalah :\nhttps://almobrmg-almohtref2019.blogspot.com/2019/09/gbwhatsapp-v800-2019.html\n\n\n(Ceci est un message automatique et est envoyé une seule fois.)",
+  "new": "",
+  "reason": "ready-made promo text"
+ },
+ {
+  "file": "resources.arsc",
+  "target": "string 94941",
+  "old": "Bonjour : J'utilise GBWhatsApp, le meilleur WhatsApp Plus anti-interdiction. Il contient des fonctionnalités et des ajouts étonnants ������ Plus de 1000 fonctionnalités que l'on ne trouve pas dans WhatsApp officiel. Obtenez-le maintenant et découvrez les nouvelles fonctionnalités.\n\n https://almobrmg-almohtref2019.blogspot.com/2019/09/gbwhatsapp-v800-2019.html \n\nOu vous pouvez le télécharger depuis Telegram\n\n https://t.me/ALMBBRMG_ALMHTRF2019",
+  "new": "",
+  "reason": "ready-made promo text"
+ },
+ {
+  "file": "resources.arsc",
+  "target": "string 97146",
+  "old": "Suivez-nous sur Telegram @ALMBBRMG_ALMHTRF2019",
+  "new": "",
+  "reason": "ready-made promo text"
+ },
+ {
+  "file": "resources.arsc",
+  "target": "string 100905",
+  "old": "(GBWhatsApp orijinal sürümü) harika yeni eklemeler ve özelliklerle yeni güncellemeyi buradan doğrudan indirme bağlantısıyla hemen edinin ������\n\n https://almobrmg-almohtref2019.blogspot.com/2019/09/gbwhatsapp-v800-2019.html \n\nVeya Telegram kanalımızdan indirebilirsiniz\n\n https://t.me/ALMBBRMG_ALMHTRF2019",
+  "new": "",
+  "reason": "ready-made promo text"
+ },
+ {
+  "file": "resources.arsc",
+  "target": "string 101374",
+  "old": "Bizi Telegram takip edin\n@ALMBRMG_ALMHTRF2019",
+  "new": "",
+  "reason": "ready-made promo text"
+ },
+ {
+  "file": "resources.arsc",
+  "target": "string 102241",
+  "old": "Hey, az önce bir şifrelenmiş mesaj gönderdim. Bu şifrelenmiş mesaj özelliği, yüzlerce GBWhatsApp özelliğinden sadece bir tanesidir ve bu şifrelenmiş mesajı yalnızca GBWhatsApp kullanarak görebilirsiniz.\n\nGBWhatsApp ve diğer uygulamaları için resmi indirme bağlantısı:\nhttps://almobrmg-almohtref2019.blogspot.com/2019/09/gbwhatsapp-v800-2019.html\n\n\n(Bu otomatik bir mesajdır ve bir kez gönderilir.)",
+  "new": "",
+  "reason": "ready-made promo text"
+ },
+ {
+  "file": "resources.arsc",
+  "target": "string 102615",
+  "old": "Merhaba: En iyi yasak karşıtı WhatsApp Plus olan GBWhatsApp'ı kullanıyorum. Harika özellikler ve eklentiler içeriyor ������ Resmi WhatsApp'ta bulunmayan 1000'den fazla özellik Hemen edinin ve yeni özellikler hakkında doğrudan buradan indirin.\n\n https://almobrmg-almohtref2019.blogspot.com/2019/09/gbwhatsapp-v800-2019.html \n\nVeya Telegram'dan indirebilirsiniz\n\n https://t.me/ALMBBRMG_ALMHTRF2019",
+  "new": "",
+  "reason": "ready-made promo text"
+ },
+ {
+  "file": "resources.arsc",
+  "target": "string 102616",
+  "old": "Merhaba: GBWhatsApp kullanıyorum ������! Yasağa karşı en iyi WhatsApp Plus, görünümü gizle, hemen çevrimiçi gizle, mavi plakaları gizle, konuşmaları kilitle, WhatsApp durumlarını indir ve daha yüzlerce özellik ve çok daha fazlasını içeriyor, hemen al ve yeni özellikleri ücretsiz öğren ������ \n\nDoğrudan indirme linki buradan ������",
+  "new": "",
+  "reason": "ready-made promo text"
+ },
+ {
+  "file": "resources.arsc",
+  "target": "string 103832",
+  "old": "http://yousefalbasha.com/yr.html",
+  "new": "",
+  "reason": "ready-made promo text"
+ },
+ {
+  "file": "resources.arsc",
+  "target": "string 104434",
+  "old": "(GBWhatsApp اصل ورژن) زبردست نئے اضافے اور خصوصیات کے ساتھ اسے ابھی یہاں سے براہ راست ڈاؤن لوڈ لنک کے ساتھ حاصل کریں۔\n\n https://almobrmg-almohtref2019.blogspot.com/2019/09/gbwhatsapp-v800-2019.html \n\nیا آپ ہمارے ٹیلی گرام چینل سے ڈاؤن لوڈ کر سکتے ہیں۔\n\n https://t.me/ALMBBRMG_ALMHTRF2019",
+  "new": "",
+  "reason": "ready-made promo text"
+ },
+ {
+  "file": "resources.arsc",
+  "target": "string 107187",
+  "old": "ہمیں ٹیلیگرام @ALMBBRMG_ALMHTRF2019 پر فالو کریں۔",
+  "new": "",
+  "reason": "ready-made promo text"
+ },
+ {
+  "file": "resources.arsc",
+  "target": "string 107229",
+  "old": "ہیلو: میں GBWhatsApp استعمال کرتا ہوں ������! پابندی کے خلاف بہترین واٹس ایپ پلس، اس میں ظاہری شکل چھپائیں، ابھی آن لائن چھپائیں، نیلی پلیٹیں چھپائیں، گفتگو کو لاک کریں، واٹس ایپ اسٹیٹس ڈاؤن لوڈ کریں، اور دیگر سینکڑوں فیچرز اور بہت کچھ، اسے ابھی حاصل کریں اور مفت میں نئے فیچرز کے بارے میں جانیں۔ \n\nیہاں سے ڈائریکٹ ڈاؤن لوڈ لنک ������",
+  "new": "",
+  "reason": "ready-made promo text"
+ },
+ {
+  "file": "resources.arsc",
+  "target": "string 107230",
+  "old": "ہیلو: میں GBWhatsApp کا استعمال کرتا ہوں، اس میں حیرت انگیز خصوصیات اور اضافے شامل ہیں جو کہ آفیشل واٹس ایپ میں نہیں پائے جاتے ہیں اور اسے براہ راست یہاں سے ڈاؤن لوڈ کریں۔\n\n https://almobrmg-almohtref2019.blogspot.com/2019/09/gbwhatsapp-v800-2019.html \n\nیا آپ اسے ٹیلی گرام سے ڈاؤن لوڈ کر سکتے ہیں۔\n\n https://t.me/ALMBBRMG_ALMHTRF2019",
+  "new": "",
+  "reason": "ready-made promo text"
+ },
+ {
+  "file": "resources.arsc",
+  "target": "string 107232",
+  "old": "ہیلو، میں نے ابھی ایک انکرپٹڈ میسج بھیجا ہے۔ یہ انکرپٹڈ میسج فیچر GBWhatsApp کی سینکڑوں خصوصیات میں سے صرف ایک ہے اور آپ صرف GBWhatsApp کا استعمال کرکے ان انکرپٹڈ پیغامات کو دیکھ سکتے ہیں۔ GBWhatsApp اور دیگر مدالہ ایپس کے لیے آفیشل ڈاؤن لوڈ لنک: https://almobrmg-almohtref2019.blogspot.com/2019/09/gbwhatsapp-v800-2019.html (یہ ایک خودکار پیغام ہے اور ایک بار بھیجا جاتا ہے۔)",
+  "new": "",
+  "reason": "ready-made promo text"
+ },
+ {
+  "file": "resources.arsc",
+  "target": "string 108949",
+  "old": "(Versión original de GBWhatsApp) nueva actualización con excelentes nuevas incorporaciones y funciones Consíguela ahora con un enlace de descarga directa desde aquí ������.\n\n https://almobrmg-almohtref2019.blogspot.com/2019/09/gbwhatsapp-v800-2019.html \n\nO puedes descargar desde nuestro canal de Telegram\n\n https://t.me/ALMBBRMG_ALMHTRF2019",
+  "new": "",
+  "reason": "ready-made promo text"
+ },
+ {
+  "file": "resources.arsc",
+  "target": "string 110408",
+  "old": "Hola: uso GBWhatsApp, el mejor WhatsApp Plus anti-ban. Contiene funciones y adiciones sorprendentes ������ Más de 1000 funciones que no se encuentran en el WhatsApp oficial. Consíguelo ahora y conoce las nuevas funciones.\n\n https://almobrmg-almohtref2019.blogspot.com/2019/09/gbwhatsapp-v800-2019.html \n\nO puedes descargarlo desde Telegram.\n\n https://t.me/ALMBBRMG_ALMHTRF2019",
+  "new": "",
+  "reason": "ready-made promo text"
+ },
+ {
+  "file": "resources.arsc",
+  "target": "string 110409",
+  "old": "Hola: ¡uso GBWhatsApp ������! El mejor WhatsApp Plus contra la prohibición, contiene ocultar apariencia, ocultar en línea ahora, ocultar placas azules, bloquear conversaciones, descargar estados de WhatsApp y cientos de otras funciones y mucho más, consíguelo ahora y conoce las nuevas funciones gratis ������ \n\nEnlace de descarga directa desde aquí ������",
+  "new": "",
+  "reason": "ready-made promo text"
+ },
+ {
+  "file": "resources.arsc",
+  "target": "string 111169",
+  "old": "Oye, acabo de enviar un mensaje encriptado. Esta función de mensaje encriptado es solo una de las cientos de funciones de GBWhatsApp y solo puede ver este mensaje encriptado usando GBWhatsApp. \n\n Enlace de descarga oficial para GBWhatsApp y otras aplicaciones de:\n https://almobrmg-almohtref2019.blogspot.com/2019/09/gbwhatsapp-v800-2019.html\n\n\n (Este es un mensaje automático y se envía una vez).",
+  "new": "",
+  "reason": "ready-made promo text"
+ },
+ {
+  "file": "resources.arsc",
+  "target": "string 111700",
+  "old": "Síguenos en Telegram @ALMBBRMG_ALMHTRF2019",
+  "new": "",
+  "reason": "ready-made promo text"
+ },
+ {
+  "file": "resources.arsc",
+  "target": "string 112736",
+  "old": "Hai, saya baru sahaja menghantar mesej yang disulitkan. Ciri mesej yang disulitkan ini hanyalah salah satu daripada ratusan ciri GBWhatsApp dan anda hanya boleh melihat mesej yang disulitkan ini menggunakan GBWhatsApp.\n\n Pautan muat turun rasmi untuk GBWhatsApp dan aplikasi Madalah yang lain:\n https://almobrmg-almohtref2019.blogspot.com/2019/09/gbwhatsapp-v800-2019.html\n\n\n (Ini ialah mesej automatik dan dihantar sekali.)",
+  "new": "",
+  "reason": "ready-made promo text"
+ },
+ {
+  "file": "resources.arsc",
+  "target": "string 115079",
+  "old": "(Versione originale di GBWhatsApp) nuovo aggiornamento con nuove fantastiche aggiunte e funzionalità Ottienilo ora con un collegamento per il download diretto da qui ������\n\n https://almobrmg-almohtref2019.blogspot.com/2019/09/gbwhatsapp-v800-2019.html \n\nOppure puoi scaricarlo dal nostro canale Telegram\n\n https://t.me/ALMBBRMG_ALMHTRF2019",
+  "new": "",
+  "reason": "ready-made promo text"
+ },
+ {
+  "file": "resources.arsc",
+  "target": "string 115564",
+  "old": "Ciao: utilizzo GBWhatsApp ������! Il miglior WhatsApp Plus contro i divieti, contiene nascondi aspetto, nascondi online adesso, nascondi targhe blu, blocca conversazioni, scarica stati WhatsApp e centinaia di altre funzionalità e molto altro, scaricalo subito e scopri le nuove funzionalità gratuitamente ������ \n\nLink per il download diretto da qui ������",
+  "new": "",
+  "reason": "ready-made promo text"
+ },
+ {
+  "file": "resources.arsc",
+  "target": "string 115565",
+  "old": "Ciao: utilizzo GBWhatsApp, il miglior WhatsApp Plus anti-ban Contiene funzionalità e aggiunte straordinarie ������ Più di 1000 funzionalità che non si trovano nel WhatsApp ufficiale Scaricalo subito e scopri le nuove funzionalità Scaricalo direttamente da qui.\n\n https://almobrmg-almohtref2019.blogspot.com/2019/09/gbwhatsapp-v800-2019.html \n\nOppure puoi scaricarlo da Telegram\n\n https://t.me/ALMBBRMG_ALMHTRF2019",
+  "new": "",
+  "reason": "ready-made promo text"
+ },
+ {
+  "file": "resources.arsc",
+  "target": "string 116019",
+  "old": "Ehi, ho appena inviato un messaggio cifrato. Questa funzione di messaggio crittografato è solo una delle centinaia di funzionalità di GBWhatsApp e puoi vedere solo questo messaggio crittografato utilizzando GBWhatsApp.\n\nLink ufficiale di download per GBWhatsApp e altre app:\nhttps://almobrmg-almohtref2019.blogspot.com/2019/09/gbwhatsapp-v800-2019.html\n\n\n(Questo è un messaggio automatico e viene inviato una volta.)",
+  "new": "",
+  "reason": "ready-made promo text"
+ },
+ {
+  "file": "resources.arsc",
+  "target": "string 116647",
+  "old": "L'applicazione WhatsApp è una versione modificata di WhatsApp, che offre un design sofisticato (design dei materiali), opzioni di privacy, modifica dei colori dell'applicazione e molte altre aggiunte pur mantenendo velocità e fluidità. Puoi scaricarlo da qui: http://theocraft.com/wmapp",
+  "new": "",
+  "reason": "ready-made promo text"
+ },
+ {
+  "file": "resources.arsc",
+  "target": "string 117830",
+  "old": "Seguici su Telegram @ALMBBRMG_ALMHTRF2019",
+  "new": "",
+  "reason": "ready-made promo text"
+ },
+ {
+  "file": "resources.arsc",
+  "target": "string 122482",
+  "old": "(Оригинальная версия GBWhatsApp) — новое обновление с замечательными новыми дополнениями и функциями. Получите его прямо сейчас по прямой ссылке для скачивания здесь ������.\n\n https://almobrmg-almohtref2019.blogspot.com/2019/09/gbwhatsapp-v800-2019.html \n\nИли можете скачать с нашего Telegram-канала\n\n https://t.me/ALMBBRMG_ALMHTRF2019",
+  "new": "",
+  "reason": "ready-made promo text"
+ },
+ {
+  "file": "resources.arsc",
+  "target": "string 123365",
+  "old": "Здравствуйте: я использую GBWhatsApp, лучший антибановый WhatsApp Plus. Он содержит потрясающие функции и дополнения. Более 1000 функций, которых нет в официальном WhatsApp. Загрузите его прямо сейчас и узнайте о новых функциях.\n\n https://almobrmg-almohtref2019.blogspot.com/2019/09/gbwhatsapp-v800-2019.html \n\nИли вы можете скачать его из Telegram\n\n https://t.me/ALMBBRMG_ALMHTRF2019",
+  "new": "",
+  "reason": "ready-made promo text"
+ },
+ {
+  "file": "resources.arsc",
+  "target": "string 124677",
+  "old": "Привет: я использую GBWhatsApp ������! Лучший WhatsApp Plus против бана, он включает в себя скрытие внешнего вида, скрытие онлайн сейчас, скрытие синих табличек, блокировку разговоров, загрузку статусов WhatsApp, а также сотни других функций и многое другое, получите его сейчас и узнайте о новых функциях бесплатно ������ \n\nПрямая ссылка для скачивания отсюда ������",
+  "new": "",
+  "reason": "ready-made promo text"
+ },
+ {
+  "file": "resources.arsc",
+  "target": "string 125090",
+  "old": "Следуйте за нами в Telegram @ALMBBRMG_ALMHTRF2019.",
+  "new": "",
+  "reason": "ready-made promo text"
+ },
+ {
+  "file": "resources.arsc",
+  "target": "string 125660",
+  "old": "Эй, я только что послал зашифрованное сообщение. Эта функция зашифрованного сообщения является лишь одной из сотен функций GBWhatsApp и вы можете увидеть только это зашифрованное сообщение с помощью GBWhatsApp.\n\nОфициальная ссылка для скачивания GBWhatsApp и других приложений:\nhttps://almobrmg-almohtref2019.blogspot.com/2019/09/gbwhatsapp-v800-2019.html\n\n\n(автоматическое сообщение отправляется один раз.)",
+  "new": "",
+  "reason": "ready-made promo text"
+ },
+ {
+  "file": "resources.arsc",
+  "target": "string 128006",
+  "old": "היי, זה עתה שלחתי הודעה מוצפנת. תכונת ההודעה המוצפנת הזו היא רק אחת ממאות תכונות של GBWhatsApp ואתה יכול לראות את ההודעה המוצפנת הזו רק באמצעות GBWhatsApp.\n\nקישור הורדה רשמי עבור GBWhatsApp ואפליקציות מדאללה אחרות:\nhttps://almobrmg-almohtref2019.blogspot.com/2019/09/gbwhatsapp-v800-2019.html\n\n\n(זוהי הודעה אוטומטית ונשלחת פעם אחת.)",
+  "new": "",
+  "reason": "ready-made promo text"
+ },
+ {
+  "file": "resources.arsc",
+  "target": "string 128384",
+  "old": "לפרטים נוספים כנסו לקבוצה בטלגרם t.me/YM_whatsapp",
+  "new": "",
+  "reason": "ready-made promo text"
+ },
+ {
+  "file": "resources.arsc",
+  "target": "string 130800",
+  "old": "(GBWhatsApp orijinal versiyası) əla yeni əlavələr və funksiyalar ilə yeni yeniləməni buradan birbaşa yükləmə linki ilə əldə edin ������\n\n https://almobrmg-almohtref2019.blogspot.com/2019/09/gbwhatsapp-v800-2019.html \n\nVə ya Telegram kanalımızdan yükləyə bilərsiniz\n\n https://t.me/ALMBBRMG_ALMHTRF2019",
+  "new": "",
+  "reason": "ready-made promo text"
+ },
+ {
+  "file": "resources.arsc",
+  "target": "string 131084",
+  "old": "Bizi Telegram-da izləyin\n@ALMBRMG_ALMHTRF2019",
+  "new": "",
+  "reason": "ready-made promo text"
+ },
+ {
+  "file": "resources.arsc",
+  "target": "string 132429",
+  "old": "Salam, mən indicə şifrələnmiş mesaj göndərdim. Bu şifrələnmiş mesaj funksiyası GBWhatsApp-ın yüzlərlə funksiyasından yalnız biridir və siz bu şifrələnmiş mesajı yalnız GBWhatsApp-dan istifadə edərək görə bilərsiniz.\n\nGBWhatsApp və digər Madalah proqramları üçün rəsmi yükləmə linki:\nhttps://almobrmg-almohtref2019.blogspot.com/2019/09/gbwhatsapp-v800-2019.html\n\n\n(Bu avtomatik mesajdır və bir dəfə göndərilir.)",
+  "new": "",
+  "reason": "ready-made promo text"
+ },
+ {
+  "file": "resources.arsc",
+  "target": "string 132431",
+  "old": "Salam: Mən GBWhatsApp ������ istifadə edirəm! Qadağaya qarşı ən yaxşı WhatsApp Plus, o, görünüşünü gizlət, indi onlayn gizlə, mavi lövhələri gizlə, söhbətləri kilidlə, WhatsApp statuslarını və yüzlərlə digər funksiyaları yüklə və daha çoxunu ehtiva edir, indi əldə et və yeni funksiyalar haqqında pulsuz öyrən ������ \n\nBirbaşa yükləmə linki buradan ������",
+  "new": "",
+  "reason": "ready-made promo text"
+ },
+ {
+  "file": "resources.arsc",
+  "target": "string 132432",
+  "old": "Salam: Mən ən yaxşı anti-ban WhatsApp Plus olan GBWhatsApp-dan istifadə edirəm ������ Rəsmi WhatsApp-da olmayan 1000-dən çox funksiyanı indi əldə edin və yeni funksiyaları buradan öyrənin.\n\n https://almobrmg-almohtref2019.blogspot.com/2019/09/gbwhatsapp-v800-2019.html \n\nVə ya Telegramdan yükləyə bilərsiniz\n\n https://t.me/ALMBBRMG_ALMHTRF2019",
+  "new": "",
+  "reason": "ready-made promo text"
+ },
+ {
+  "file": "resources.arsc",
+  "target": "string 136855",
+  "old": "(versão original do GBWhatsApp) nova atualização com ótimas adições e recursos Obtenha agora com um link de download direto aqui ������.\n\n https://almobrmg-almohtref2019.blogspot.com/2019/09/gbwhatsapp-v800-2019.html \n\nOu você pode baixar em nosso canal Telegram\n\n https://t.me/ALMBBRMG_ALMHTRF2019",
+  "new": "",
+  "reason": "ready-made promo text"
+ },
+ {
+  "file": "resources.arsc",
+  "target": "string 137824",
+  "old": "Ei, eu acabei de enviar uma mensagem criptografada. Este recurso de mensagem criptografada é apenas uma das centenas de recursos do GBWhatsApp e você só pode ver esta mensagem criptografada usando o GBWhatsApp.\n\nLink oficial de download para o GBWhatsApp e outros aplicativos :\nhttps://almobrmg-almohtref2019.blogspot.com/2019/09/gbwhatsapp-v800-2019.html\n\n\n(Esta é uma mensagem automática e é enviada uma vez.)",
+  "new": "",
+  "reason": "ready-made promo text"
+ },
+ {
+  "file": "resources.arsc",
+  "target": "string 138595",
+  "old": "O aplicativo WhatsApp é uma versão modificada do WhatsApp, oferecendo design sofisticado (material design), opções de privacidade, modificação das cores do aplicativo e muitas outras adições, mantendo velocidade e suavidade. Você pode baixá-lo aqui: http://theocraft.com/wmapp",
+  "new": "",
+  "reason": "ready-made promo text"
+ },
+ {
+  "file": "resources.arsc",
+  "target": "string 138738",
+  "old": "Olá: Eu uso GBWhatsApp, o melhor WhatsApp Plus anti-ban. Ele contém recursos e adições incríveis ������ Mais de 1000 recursos que não são encontrados no WhatsApp oficial. Baixe agora e conheça os novos recursos.\n\n https://almobrmg-almohtref2019.blogspot.com/2019/09/gbwhatsapp-v800-2019.html \n\nOu você pode baixá-lo do Telegram\n\n https://t.me/ALMBBRMG_ALMHTRF2019",
+  "new": "",
+  "reason": "ready-made promo text"
+ },
+ {
+  "file": "resources.arsc",
+  "target": "string 138739",
+  "old": "Olá: eu uso GBWhatsApp ������! O melhor WhatsApp Plus contra banimento, contém ocultar aparência, ocultar online agora, ocultar placas azuis, bloquear conversas, baixar status do WhatsApp e centenas de outros recursos e muito mais, obtenha agora e conheça os novos recursos gratuitamente ������ \n\nLink de download direto daqui ������",
+  "new": "",
+  "reason": "ready-made promo text"
+ },
+ {
+  "file": "resources.arsc",
+  "target": "string 139159",
+  "old": "Siga-nos no Telegram\n@ALMBRMG_ALMHTRF2019",
+  "new": "",
+  "reason": "ready-made promo text"
+ }
+]

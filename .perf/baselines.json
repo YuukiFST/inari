@@ -37,6 +37,40 @@
           ],
           "unit": "writes"
         },
+        "chat_open.state_commits": {
+          "better": "lower",
+          "date": "2026-12-23T12:42:17.947Z",
+          "first": {
+            "date": "2026-12-23T12:37:39.411Z",
+            "median": 1,
+            "noise": 0,
+            "ref": "2e249d0-dirty"
+          },
+          "median": 0,
+          "noise": 0,
+          "ref": "2e249d0-dirty",
+          "samples": [
+            0
+          ],
+          "unit": "writes"
+        },
+        "chat_scroll.endless_media_animations": {
+          "better": "lower",
+          "date": "2026-12-23T12:42:17.947Z",
+          "first": {
+            "date": "2026-12-23T12:37:39.411Z",
+            "median": 1,
+            "noise": 0,
+            "ref": "2e249d0-dirty"
+          },
+          "median": 0,
+          "noise": 0,
+          "ref": "2e249d0-dirty",
+          "samples": [
+            0
+          ],
+          "unit": "animations"
+        },
         "compile.precompiled_methods": {
           "better": "higher",
           "date": "2026-12-22T23:32:14.772Z",
@@ -121,6 +155,57 @@
             0
           ],
           "unit": "jobs"
+        },
+        "idle.unconditional_boot_alarms": {
+          "better": "lower",
+          "date": "2026-12-23T12:42:17.947Z",
+          "first": {
+            "date": "2026-12-23T12:37:39.411Z",
+            "median": 1,
+            "noise": 0,
+            "ref": "2e249d0-dirty"
+          },
+          "median": 0,
+          "noise": 0,
+          "ref": "2e249d0-dirty",
+          "samples": [
+            0
+          ],
+          "unit": "alarms"
+        },
+        "memory.retained_chat_views": {
+          "better": "lower",
+          "date": "2026-12-23T12:42:17.947Z",
+          "first": {
+            "date": "2026-12-23T12:37:39.411Z",
+            "median": 2,
+            "noise": 0,
+            "ref": "2e249d0-dirty"
+          },
+          "median": 0,
+          "noise": 0,
+          "ref": "2e249d0-dirty",
+          "samples": [
+            0
+          ],
+          "unit": "views"
+        },
+        "startup.discarded_pref_edits": {
+          "better": "lower",
+          "date": "2026-12-23T12:42:17.947Z",
+          "first": {
+            "date": "2026-12-23T12:37:39.411Z",
+            "median": 1,
+            "noise": 0,
+            "ref": "2e249d0-dirty"
+          },
+          "median": 0,
+          "noise": 0,
+          "ref": "2e249d0-dirty",
+          "samples": [
+            0
+          ],
+          "unit": "edits"
         },
         "ui.hidden_web_loaders": {
           "better": "lower",

@@ -66,6 +66,46 @@
       "stable": true
     },
     {
+      "id": "chat_open.state_commits",
+      "command": "python -I .perf/measure/apk.py",
+      "pick": "chat_state_commits",
+      "unit": "writes",
+      "better": "lower",
+      "stable": true
+    },
+    {
+      "id": "chat_scroll.endless_media_animations",
+      "command": "python -I .perf/measure/apk.py",
+      "pick": "endless_media_animations",
+      "unit": "animations",
+      "better": "lower",
+      "stable": true
+    },
+    {
+      "id": "startup.discarded_pref_edits",
+      "command": "python -I .perf/measure/apk.py",
+      "pick": "discarded_pref_edits",
+      "unit": "edits",
+      "better": "lower",
+      "stable": true
+    },
+    {
+      "id": "memory.retained_chat_views",
+      "command": "python -I .perf/measure/apk.py",
+      "pick": "retained_chat_views",
+      "unit": "views",
+      "better": "lower",
+      "stable": true
+    },
+    {
+      "id": "idle.unconditional_boot_alarms",
+      "command": "python -I .perf/measure/apk.py",
+      "pick": "unconditional_boot_alarms",
+      "unit": "alarms",
+      "better": "lower",
+      "stable": true
+    },
+    {
       "id": "apk.size_kb",
       "command": "python -I .perf/measure/apk.py",
       "pick": "apk_kb",

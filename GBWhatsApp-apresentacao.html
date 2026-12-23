@@ -44,7 +44,7 @@ nav{position:fixed;right:18px;bottom:14px;font-size:14px;color:#fff;background:#
 <section class="dark">
   <h1>O que existe dentro do GBWhatsApp Pro v27.21</h1>
   <p class="lead">Análise estática de um APK distribuído por link do MediaFire: o que é nocivo, o que é só função do mod e o que ainda não dá para afirmar.</p>
-  <p class="small">22 de dezembro de 2026. Vale somente para o arquivo com SHA-256<br><code>f63177f92164c94c8c08bfce8124c89ea4dab0b4c29a2b20d031cf076e0d65f8</code></p>
+  <p class="small">22 e 23 de dezembro de 2026. Vale somente para o arquivo com SHA-256<br><code>f63177f92164c94c8c08bfce8124c89ea4dab0b4c29a2b20d031cf076e0d65f8</code></p>
 </section>
 
 <section>
@@ -55,7 +55,7 @@ nav{position:fixed;right:18px;bottom:14px;font-size:14px;color:#fff;background:#
     <div class="card"><span class="num bad">1</span><p>rotina que abre páginas invisíveis a partir de um botão da conversa</p></div>
     <div class="card"><span class="num bad">1</span><p>cópia diária automática de mensagens e credenciais, sem criptografia</p></div>
   </div>
-  <p class="small">O aplicativo não foi executado. "Não achamos" não é o mesmo que "não existe".</p>
+  <p class="small">O aplicativo original não foi executado. "Não achamos" não é o mesmo que "não existe".</p>
 </section>
 
 <section>
@@ -108,9 +108,10 @@ nav{position:fixed;right:18px;bottom:14px;font-size:14px;color:#fff;background:#
 <section>
   <h2>O autor do mod mantém um canal aberto com o app</h2>
   <div class="wrap"><table>
-    <tr><th>Ao abrir o app</th><th>O que o servidor controla</th><th>Situação</th></tr>
+    <tr><th>Canal</th><th>O que o servidor controla</th><th>Situação</th></tr>
     <tr><td>Consulta de versão</td><td>Link de download e um valor que força o reinício</td><td class="bad">Ativo</td></tr>
     <tr><td>Consulta de novidades</td><td>Imagem ou vídeo exibido entre os status</td><td class="warn">Consulta ativa, sem conteúdo na data</td></tr>
+    <tr><td>Botão "Atualizar o WhatsApp", desviado para o blog do autor</td><td>Qual APK você baixa</td><td class="bad">Ativo, ao tocar</td></tr>
     <tr><td>Mensagens do desenvolvedor e outros avisos</td><td>Texto e links</td><td>Presente, sem uso encontrado</td></tr>
   </table></div>
   <p>As consultas enviam versão do mod e, em uma delas, o nome do pacote. Como em qualquer acesso, o servidor também vê o endereço IP e o horário.</p>
@@ -148,31 +149,43 @@ nav{position:fixed;right:18px;bottom:14px;font-size:14px;color:#fff;background:#
     <tr><th>Causa</th><th>GB original</th><th>Versão limpa</th></tr>
     <tr><td>Arquivos de código que o Android consegue preparar com antecedência pelo perfil do app</td><td class="bad">0 de 17</td><td class="ok">17 de 17</td></tr>
     <tr><td>Funções que procuram o mesmo ícone ou texto de novo a cada uso</td><td class="bad">4</td><td class="ok">0</td></tr>
-    <tr><td>Gravações que travam a tela ao abrir uma conversa</td><td class="bad">2</td><td class="ok">0</td></tr>
-    <tr><td>Vezes por dia que o celular acorda sem nenhuma mensagem agendada</td><td class="bad">1.440</td><td class="ok">0</td></tr>
+    <tr><td>Pontos do código que gravam em disco e travam a tela ao abrir uma conversa</td><td class="bad">3</td><td class="ok">0</td></tr>
+    <tr><td>Vezes por dia que o celular acorda, depois de ligado, sem nenhuma mensagem agendada</td><td class="bad">1.440</td><td class="ok">0</td></tr>
+    <tr><td>Animações sem fim em cada mídia recebida e não baixada</td><td class="bad">1</td><td class="ok">0</td></tr>
   </table></div>
-  <p class="small">Contagens feitas no arquivo do app. Tempo de abertura, fluidez, memória e bateria ainda não foram medidos.</p>
+  <p class="small">Contagens feitas no arquivo do app. O ganho em tempo de abertura, fluidez, memória e bateria ainda não foi medido.</p>
 </section>
 
 <section>
-  <h2>A versão limpa muda 13 de 20.004 arquivos e mantém as funções</h2>
+  <h2>A versão limpa muda 17 de 20.004 arquivos e mantém as funções</h2>
   <div class="wrap"><table>
     <tr><th>Removido ou corrigido</th><th>Mantido</th></tr>
     <tr><td>Páginas invisíveis</td><td>Botão de texto grande</td></tr>
     <tr><td>Propaganda enviada no chat e convites para o Telegram</td><td>"Bomba", só com o texto que você escrever</td></tr>
     <tr><td>Backup automático sem senha</td><td>Backup manual pelo menu, ainda sem senha</td></tr>
-    <tr><td>Avisos, novidades e atualização remotos</td><td>Mensagens apagadas e visualização única</td></tr>
+    <tr><td>Avisos, novidades, links do autor e atualização desviada</td><td>Mensagens apagadas e visualização única</td></tr>
     <tr><td>Relatórios de falha do mod e estatísticas de uso da Meta</td><td>Temas e tradução, só quando você usa</td></tr>
     <tr><td>Telas e receptores abertos a outros apps</td><td>Respostas automáticas</td></tr>
     <tr><td>Assinatura pública, trocada por chave privada</td><td>Nome do pacote</td></tr>
   </table></div>
-  <p>A assinatura também mudou. A versão limpa ainda não foi testada em execução.</p>
+  <p>A v3 abriu e navegou por cerca de 2 minutos em um moto g54 com Android 15, sem travar. A v4, atual, ainda não foi testada em aparelho.</p>
+</section>
+
+<section>
+  <h2>A auditoria da v3 achou um defeito nosso, corrigido na v4</h2>
+  <p class="lead">Nove frentes de análise e sete revisores independentes tentaram derrubar cada achado antes de qualquer mudança.</p>
+  <div class="grid">
+    <div class="card"><h3>Defeito da v3</h3><p>A conversa aberta era gravada em um arquivo e lida em outro. Papel de parede e privacidade por contato podiam falhar.</p></div>
+    <div class="card"><h3>Achado novo</h3><p>O mod desviava o botão "Atualizar o WhatsApp" para o blog do autor, com o endereço cifrado.</p></div>
+    <div class="card"><h3>Desativado</h3><p>Uma armadilha que apagaria os dados do app 5 minutos depois de detectar alteração no código.</p></div>
+    <div class="card"><h3>Recusado</h3><p>Otimizações que quebrariam respostas automáticas, mensagens agendadas ou a tradução do app.</p></div>
+  </div>
 </section>
 
 <section>
   <h2>O que ainda não podemos afirmar</h2>
   <ul>
-    <li>Nenhum tráfego real foi observado. Falta executar o app em ambiente isolado.</li>
+    <li>Nenhum tráfego real foi observado, e a v4 ainda não rodou em um celular.</li>
     <li>O código da Meta alterado pelo mod foi verificado nos pontos de contato, não linha por linha.</li>
     <li>Cortamos os envios de telemetria da Meta que localizamos. O servidor ainda vê IP e horário de conexão.</li>
     <li>Outro arquivo chamado "GBWhatsApp" pode ser completamente diferente deste.</li>

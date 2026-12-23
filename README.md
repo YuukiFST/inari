@@ -5,7 +5,7 @@ Análise estática de um APK do GBWhatsApp, com tudo de ruim que encontramos nel
 **Resumo:** não achamos o spyware CanesSpy, o trojan Triada nem envio de mensagens ou contatos em segundo plano.
 Isso não torna o app seguro: ele abre páginas web escondidas, envia propaganda em seu nome, copia a área privada do app para uma pasta compartilhada todo dia e usa uma assinatura que qualquer pessoa pode reproduzir.
 
-> O APK não foi executado. Os resultados vêm da leitura do código e valem só para o arquivo com SHA-256 `f63177f92164c94c8c08bfce8124c89ea4dab0b4c29a2b20d031cf076e0d65f8`, não para todo "GBWhatsApp".
+> Os resultados vêm da leitura do código, sem executar o APK original, e valem só para o arquivo com SHA-256 `f63177f92164c94c8c08bfce8124c89ea4dab0b4c29a2b20d031cf076e0d65f8`, não para todo "GBWhatsApp".
 
 ## Tudo de ruim que encontramos
 
@@ -14,14 +14,15 @@ Isso não torna o app seguro: ele abre páginas web escondidas, envia propaganda
 | 1 | Assinado com a chave de teste pública do Android | Crítica | Corrigido |
 | 2 | Páginas web invisíveis | Alta | Removido |
 | 3 | Backup diário automático e sem senha | Alta | Removido |
-| 4 | Canal remoto do autor do mod | Alta | Removido |
+| 4 | Canal remoto do autor do mod e link de atualização desviado | Alta | Removido |
 | 5 | Propaganda enviada em seu nome | Alta | Removido |
 | 6 | Falsificação de identidade | Alta | **Continua** |
 | 7 | Permissões ampliadas | Média | **Continua** |
-| 8 | Telas e receptores abertos a outros apps | Média | Corrigido nos 5 identificados |
+| 8 | Telas e receptores abertos a outros apps | Média | Corrigido nos 12 identificados |
 | 9 | Tradução envia o texto a terceiros | Média | **Continua**, só quando você usa |
 | 10 | Telemetria | Média | Removidos os envios localizados |
-| 11 | Defeitos que deixam o app lento | Desempenho | Corrigidos os identificados |
+| 11 | Defeitos que deixam o app lento | Desempenho | Corrigidos os principais |
+| 12 | Rotina que apaga os dados do app | Alta | Removida |
 
 ### 1. Qualquer pessoa pode assinar uma "atualização" falsa
 
@@ -48,6 +49,9 @@ Ao abrir a tela inicial, o app consulta servidores do autor, que veem no mínimo
 Um deles define o link de download da "atualização" e pode forçar o reinício do app.
 Outro pode exibir imagens ou vídeos entre os status, embora estivesse sem conteúdo na data da análise.
 O endereço da consulta de versão está escondido em Base64 triplo.
+
+O mod também trocou o link "Atualizar o WhatsApp" do próprio WhatsApp pelo blog do autor, com o endereço cifrado.
+Quem toca em atualizar é levado a baixar outro APK do mod.
 
 ### 5. Propaganda enviada em seu nome
 
@@ -76,6 +80,7 @@ Ausentes no WhatsApp oficial comparado:
 ### 8. Componentes abertos a outros apps
 
 As configurações do mod e os receptores de mensagens automáticas e de backup podem ser acionados por outros apps, sem exigir permissão.
+Seis componentes do WhatsApp ficaram protegidos por permissões com o nome antigo, que este app não define.
 Não testamos se isso é explorável.
 
 ### 9. Tradução
@@ -85,7 +90,7 @@ O texto que você manda traduzir vai para o Yandex ou o Google.
 ### 10. Telemetria
 
 O mod tem envio de relatórios de falha.
-O app também envia estatísticas de uso e métricas de desempenho à Meta, código que vem do próprio WhatsApp.
+O app também envia estatísticas de uso, eventos de análise e métricas de desempenho à Meta, código que vem do próprio WhatsApp.
 
 ### 11. Lentidão
 
@@ -93,10 +98,16 @@ O app também envia estatísticas de uso e métricas de desempenho à Meta, cód
 |---|---|---|
 | Arquivos de código cobertos por um perfil de compilação válido | 0 de 17 | 17 de 17 |
 | Funções que repetem a busca do mesmo ícone ou texto | 4 | 0 |
-| Gravações em disco que travam a tela, por chamada, ao abrir uma conversa | 2 | 0 |
-| Alarmes por dia sem nenhuma mensagem agendada | 1.440 | 0 |
+| Pontos do código que gravam em disco e travam a tela ao abrir uma conversa | 3 | 0 |
+| Alarmes por dia, depois de ligar o celular, sem nenhuma mensagem agendada | 1.440 | 0 |
+| Animações sem fim em cada mídia recebida e não baixada | 1 | 0 |
 
 São contagens feitas no APK; o ganho em tempo, fluidez e bateria não foi medido.
+
+### 12. Rotina que apaga os dados do app
+
+Se o código do mod for adulterado de certas formas, uma armadilha apaga todos os dados do app 5 minutos depois, inclusive as conversas.
+Ela não era acionada na v3, e na v4 foi desativada.
 
 ## O que parece espionagem, mas não é
 
@@ -107,10 +118,15 @@ São contagens feitas no APK; o ganho em tempo, fluidez e bateria não foi medid
 
 ## Versão limpa
 
-Arquivo `GBWhatsApp_v27.21_limpo-v3.apk`, SHA-256 `6e7b2eb8a49dcd3112113795aa9310c64799ea51c02d0152fbc92e7c74b7646e`, na aba **Releases**.
-São 116 edições em 13 dos 20.004 arquivos, todas em [`build/changes-v3.json`](build/changes-v3.json).
+| Versão | SHA-256 | Edições | Testada em aparelho |
+|---|---|---|---|
+| **v4** (atual) | `4624b8875812eba389c049d9535e0ff38e7da2922ae290b3dd004ba571f95dc7` | 167 em 17 dos 20.004 arquivos ([lista](build/changes-v4.json)) | **Ainda não** |
+| v3 | `6e7b2eb8a49dcd3112113795aa9310c64799ea51c02d0152fbc92e7c74b7646e` | 116 em 13 arquivos ([lista](build/changes-v3.json)) | Sim: moto g54, Android 15, cerca de 2 minutos de uso sem travar |
 
-- **Ainda não foi testada em nenhum aparelho.**
+A v3 está na aba **Releases**; a v4 ainda não foi publicada.
+
+- **A v3 tem um defeito, corrigido na v4:** opções do GB por contato, como papel de parede e privacidade por conversa, podiam não reconhecer a conversa aberta.
+- A v4 tem a mesma assinatura da v3: instala por cima, sem perder dados, e permite voltar.
 - Não instala por cima do GB original, porque a assinatura mudou. Salve suas conversas antes de desinstalar.
 - O risco de banimento continua.
 - O backup manual continua sem senha.
@@ -127,7 +143,7 @@ São 116 edições em 13 dos 20.004 arquivos, todas em [`build/changes-v3.json`]
 | Caminho | O que é |
 |---|---|
 | [`research/report/RELATORIO.md`](research/report/RELATORIO.md) | Relatório técnico, com limites e indicadores |
-| [`GBWhatsApp-apresentacao.html`](GBWhatsApp-apresentacao.html) | Apresentação em 13 slides; baixe e abra no navegador |
+| [`GBWhatsApp-apresentacao.html`](GBWhatsApp-apresentacao.html) | Apresentação em 14 slides; baixe e abra no navegador |
 | [`research/scripts/`](research/scripts) | Scripts de análise e de geração da versão limpa |
 | [`research/evidence/`](research/evidence) | Endereços escondidos, diferenças de manifesto e perfil de compilação |
 | [`build/`](build) | Lista exata de cada alteração |

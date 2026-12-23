@@ -1,7 +1,6 @@
 # GBWhatsApp Pro v27.21: análise estática de segurança
 
-Data: 2026-12-22.
-Status: rascunho para revisão, ainda não publicado.
+Data: 2026-12-22. Auditoria da v3 e versão v4: 2026-12-23.
 
 ## Resumo
 
@@ -9,7 +8,8 @@ Esta amostra não contém os indicadores conhecidos do CanesSpy nem do Triada, e
 Isso não a torna segura.
 Ela abre páginas web ocultas a partir de um botão da conversa, tem botões que enviam propaganda do mod em nome do usuário, copia diariamente a área privada do app para uma pasta compartilhada, mantém canais remotos do modder e usa uma assinatura que qualquer pessoa pode reproduzir.
 
-O APK não foi executado.
+O APK original não foi executado.
+A v3 foi usada em um celular por cerca de 2 minutos; a v4 ainda não.
 O que depende de comportamento em execução está em "Limites".
 
 ## Amostra
@@ -115,20 +115,43 @@ Não encontramos nesta versão um diálogo de "sim" com esse efeito; os botões 
 
 O mod também abre sozinho uma janela de novidades com links promocionais na primeira execução e a cada atualização.
 
+### 10. Alto: link "Atualizar o WhatsApp" desviado para o blog do modder
+
+O mod alterou dois métodos da própria Meta, `LX/Nw4;->A02` e `->A03` (`classes12.dex`), que fornecem o endereço de atualização do WhatsApp.
+No aplicativo oficial eles apontam para a Play Store e `whatsapp.com`.
+No mod, devolvem uma página de `almobrmg-almohtref2019.blogspot.com`, escondida por uma cifra XOR.
+O endereço é usado em mais de 30 pontos: versão expirada, chamadas, leitura de QR, migração, grupos e outros avisos de "atualize o WhatsApp".
+Depende de toque e não envia dados, mas leva a vítima a instalar outro APK do mod, com assinatura que qualquer um reproduz.
+
+### 11. Alto no original, inativo na v3: armadilha que apaga os dados do app
+
+`TTR.ClearAppData` executa `pm clear` no próprio pacote.
+`TTR.DoFireBlank` a agenda para 5 minutos depois, quando a checagem de um texto cifrado das páginas ocultas falha.
+É uma proteção contra adulteração: quem editasse esses textos perderia as conversas.
+Não testamos se o Android deixa o app executar esse comando.
+
+### 12. Médio: componentes protegidos por permissões que o app não define
+
+O mod renomeou as permissões `com.whatsapp.permission.*` para `com.gbwhatsapp.permission.*`, mas seis componentes de registro, migração e código de segurança ainda exigem o nome antigo.
+Assim, outro app decide quem tem acesso: o WhatsApp oficial, se instalado, ou qualquer app que declare a permissão.
+
 ## Desempenho
 
 Não achamos spyware nem minerador que explique a lentidão.
 Parte dela vem de rotinas nocivas (páginas ocultas e backup diário), já removidas na v1.
 O restante são defeitos de construção do mod:
 
-| Causa | Original | v3 |
+| Causa | Original | v4 |
 |---|---|---|
 | Arquivos de código cobertos por um perfil de compilação válido | 0 de 17 | 17 de 17 |
 | Métodos importantes que o Android pode compilar com antecedência pelo perfil do APK | 0 | 22.058 |
 | O app instala esse perfil sem depender da Play Store | não | sim |
 | Funções do mod que repetem a busca de ícones e textos pelo nome | 4 | 0 |
-| Gravações em disco que travam a tela, por chamada, ao abrir uma conversa | 2 | 0 |
-| Vezes por dia que o celular acorda por causa das mensagens agendadas, mesmo sem nenhuma | 1.440 | 0 |
+| Pontos do código que gravam em disco e travam a tela ao abrir uma conversa | 3 | 0 |
+| Vezes por dia que o celular acorda, depois de ligado, por causa das mensagens agendadas, mesmo sem nenhuma | 1.440 | 0 |
+| Animações sem fim em cada mídia recebida e não baixada visível | 1 | 0 |
+| Campos estáticos que prendem a última conversa fechada na memória | 2 | 0 |
+| Leituras de preferências na abertura cujo resultado era descartado | 1 | 0 |
 
 O perfil diz ao Android quais partes do app compilar antes do uso.
 O mod alterou o código e manteve o perfil antigo, que o Android descarta porque a soma de verificação não confere.
@@ -141,10 +164,15 @@ A compilação ocorre depois, quando o Android faz a otimização em segundo pla
 Para forçar: `adb shell cmd package compile -m speed-profile -f com.gbwhatsapp`.
 
 O alarme das mensagens agendadas era ligado a cada inicialização do celular.
-Na v3 ele só passa a existir depois que a tela de mensagens agendadas é aberta.
+Na v3 ele só passa a existir depois que a tela de mensagens agendadas é aberta, mas a partir daí voltava a cada inicialização, mesmo com a lista vazia.
+Na v4 ele só volta se houver mensagem agendada.
+Abrir a tela ainda liga o alarme até a próxima inicialização.
 
 Os números são contagens feitas no APK.
-Tempo de abertura, fluidez, memória e bateria não foram medidos, porque o app não foi executado.
+Tempo de abertura, fluidez e bateria não foram medidos.
+No celular, com a v3 em segundo plano, o app ocupava 159 MB de memória (PSS) e mais 32 MB em swap; não há medida da v4 nem do original para comparar.
+Cerca de 1h30 depois de instalada, a v3 ainda estava em `status=verify`, ou seja, sem código compilado.
+Isso é esperado antes da otimização em segundo plano; que o perfil foi instalado é a conclusão da leitura do código, ainda sem prova no aparelho.
 O ganho tende a ser maior logo após instalar ou atualizar, pois com o uso o Android cria um perfil próprio.
 As métricas e o controle de regressão estão em `.perf/`.
 
@@ -170,29 +198,69 @@ O critério foi exigir coleta e envio no mesmo fluxo.
 | `Smup1.start` na inicialização | Só guarda referências do contexto. A versão anterior deste relatório tratava isso como risco. |
 | Funções que leem mensagens e contatos | Aviso de mensagem ou status apagado e formatação de balões. Sem envio. |
 | Acesso à área de transferência | Copiar legenda e texto de status. |
+| Páginas, perfis e contatos carregados pelo mod | Imagens locais ou mídia aberta por toque. Nenhuma saída de rede automática do mod resta na v3 nem na v4. |
+| `libopustool.so` importa funções de rede | Vêm da ferramenta `opusrtp` do código aberto; o app só converte notas de voz locais. |
+| "Convidar um amigo" | Textos e endereços iguais aos do WhatsApp oficial. |
 | `getYoAndroidID` | Substitui o identificador real por um aleatório. |
 | `libSecureComponent.so` com `ptrace` | Existe no APK oficial com o mesmo tamanho. |
 | Detecção de adulteração | Confere datas do ZIP, nomes de assinatura e pacote; sem chamador encontrado. |
 
 ## Versão limpa
 
-Arquivo atual: `build/GBWhatsApp_v27.21_limpo-v3.apk`, SHA-256 `6e7b2eb8a49dcd3112113795aa9310c64799ea51c02d0152fbc92e7c74b7646e`.
-São 116 edições em 13 dos 20.004 arquivos, além da nova assinatura.
-Mais da metade são os textos de propaganda, apagados em todos os idiomas.
-A lista exata, com o conteúdo antes e depois, está em `build/changes-v3.json`.
-A v1 e a v2 ficam só como histórico.
+Arquivo atual: `build/GBWhatsApp_v27.21_limpo-v4.apk`, SHA-256 `4624b8875812eba389c049d9535e0ff38e7da2922ae290b3dd004ba571f95dc7`.
+São 167 edições em 17 dos 20.004 arquivos, além da nova assinatura, que é a mesma da v3.
+Quase metade são textos de propaganda, apagados em todos os idiomas.
+A lista exata, com o conteúdo antes e depois, está em `build/changes-v4.json`.
+A v3 (SHA-256 `6e7b2eb8a49dcd3112113795aa9310c64799ea51c02d0152fbc92e7c74b7646e`) fica guardada para permitir retorno; a v1 e a v2, só como histórico.
 
 Neutralizado: páginas ocultas, backup automático, atualização e avisos remotos, envio de falhas do mod, funções sem uso de SMS e instalação com root, e cinco componentes abertos a outros apps.
 Neutralizado na v2: botão que envia propaganda no chat, texto padrão da "bomba", janela automática de novidades, convites para o Telegram, menu de download e as linhas de compartilhar, baixar e atualizar nas configurações do mod.
 Também na v2: envio das estatísticas de uso e das métricas de desempenho da Meta.
-Corrigido na v3: os problemas da seção "Desempenho".
+Corrigido na v3: perfil de compilação, buscas repetidas e alarme na inicialização.
+Neutralizado na v4: link de atualização desviado, links do autor no "Sobre" e nas demais telas, convite "compartilhar", páginas de novidades e créditos (só os links), armadilha que apaga os dados, leitores sem uso de localização, IMEI e log do sistema, e identificadores de conversa gravados no log.
+Também na v4: envio de eventos de análise da Meta (Falco), coleta das métricas de desempenho, permissões dos seis componentes, widget fechado a outros apps e a permissão sem uso `KILL_BACKGROUND_PROCESSES`.
 Mantido: funções do GB, backup manual (ainda sem senha), temas e tradução.
-Não alterado: permissões, falsificação de identidade, links manuais na tela "Sobre" e o "Convidar um amigo" do próprio WhatsApp.
+Não alterado: as demais permissões, a falsificação de identidade e o "Convidar um amigo" do próprio WhatsApp.
 O servidor da Meta ainda vê o que é inerente ao serviço, como IP e horário de conexão, e pode notar a falta das estatísticas.
+
+## Auditoria da v3
+
+Nove frentes de análise e sete revisores independentes examinaram a v3; cada alteração da v4 passou por revisão e foi conferida de novo no bytecode.
+
+### Regressões da v3, corrigidas na v4
+
+- **Conversa aberta gravada no arquivo errado.** Para não travar a tela, a v3 passou a gravar o identificador da conversa com `abu9aleh/mas/utils/Prefs`, que usa `GBWhatsAppriv`; quem lê usa `WhatsAppriv`.
+  Funções por contato, como papel de parede e privacidade, recebiam um valor vazio ou antigo.
+  A v4 usa a classe equivalente que grava no arquivo certo, também sem travar.
+- **Erro sem tratamento.** A v3 passou a usar uma função cujo tratador de erro chama um método que não existe; na v4 ele devolve "não encontrado".
+- **Sobra do corte de métricas.** O envio foi cortado na v3, mas a coleta continuava gravando arquivos e reagendando uma tarefa inútil.
+
+### Refutado ou descartado
+
+| Proposta ou suspeita | Por que não entrou |
+|---|---|
+| Tarefas vazias ao abrir a tela inicial | Removê-las tiraria a resposta do botão "Verificar atualizações". |
+| Banco aberto a cada mensagem recebida, por causa das respostas automáticas | É verdade, mas ocorre fora da thread da tela. As correções possíveis desligariam a função ou a fariam parar ao aplicar um tema. |
+| Pular a segunda leitura de textos em cada `TextView` | Partes do app perderiam a tradução. |
+| Trocar o alarme das agendadas por um que não acorda o celular | As mensagens atrasariam com a tela apagada. |
+| Nenhum banco de dados é consultado na thread da tela | Falso: há uma consulta curta, uma vez por execução, ao montar o primeiro balão de texto. Mantida por ser pequena. |
+
+### Inconclusivo
+
+| Questão | O que falta |
+|---|---|
+| Cópia de 18 MB das bibliotecas no aparelho (`extractNativeLibs`) | A leitura do código indica que é seguro mudar, mas um erro impediria o app de abrir. Exige teste em aparelho. |
+| Reação da biblioteca nativa aos cortes de estatística | O código está comprimido em `libs.so`. Falta desmontá-lo ou observar o tamanho dos arquivos em uso. |
+| "Bomba" com texto vazio | Provavelmente não envia nada. Um backup de configurações do GB original pode trazer o texto antigo de volta. |
+| Tarefas diárias de manutenção do WhatsApp | O mod desliga um alarme delas; há outro caminho, mas não confirmamos se cobre todas. |
+
+Mudanças que dependem do usuário: retirar o acesso amplo a arquivos (quebra restauração de backup, temas e divisor de status) e a janela flutuante (o aviso vira um comum).
 
 ## Limites
 
-- Sem execução: nenhum tráfego real foi observado, e a versão limpa ainda não foi testada em um aparelho.
+- Nenhum tráfego real foi observado.
+- A v3 foi testada em um moto g54 com Android 15, como aparelho conectado: abriu e navegou por cerca de 2 minutos sem travar. A v4 ainda não foi testada em aparelho.
+- O perfil e o verificador de registradores não substituem o verificador do Android, que só roda no aparelho.
 - A ausência de chamadores foi verificada de forma estática; reflexão poderia escapar.
 - O código misturado às classes da Meta foi verificado só nos pontos de chamada ao mod.
 - Outra cópia com o mesmo nome pode ser diferente.
@@ -230,7 +298,10 @@ python -I scripts/decode_hidden.py evidence/mod-src/sources
 python -I scripts/xref.py <apk> Lcom/mod/
 python -I scripts/manifest_diff.py evidence/official/AndroidManifest.xml evidence/decoded/AndroidManifest.xml
 python -I scripts/profile_check.py <apk>
+python -I scripts/verify_registers.py <original.apk> <limpo.apk>
 ```
+
+Toda mudança em DEX invalida o perfil. Para gerar uma versão: rode `clean_apk.py` sem perfil, crie o perfil desse APK com `profgen bin evidence/perf/rules.txt` e rode `clean_apk.py` de novo com a pasta do perfil.
 
 ## Referências
 

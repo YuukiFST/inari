@@ -56,6 +56,25 @@ live = lambda *key: sum(b[:2] != b"\x0e\0" for b in code[key])
 out["hidden_web_loaders"] = sum(
     live("Lcom/mod/libs/TTR;", name, "(Landroid/content/Context;)V") for name in ("FreeMem", "ClearCache"))
 out["daily_auto_backups"] = live("Lcom/whatsapp/yo/FMBackupReceiver;", "onReceive")
+# Synchronous preference writes on the chat-open path, beyond the setCurr_sJid pair counted above.
+out["chat_state_commits"] = sum(calls((YO, m), SHP, w) for m in ("setCurr_sJid", "setGroupBoolean")
+                                for w in ("setStringPriv", "setBooleanPriv"))
+# Each received, not yet downloaded media row restarts an endless vector animation.
+out["endless_media_animations"] = calls(("Lcom/whatsapp/yo/mediapreviewbtn;", "updateAnim"),
+                                        "Landroid/graphics/drawable/Animatable;", "start")
+# Editors created only to be thrown away: edit() blocks until its preference file is loaded.
+BOOT = code[(SHP, "init")][0]
+EDIT = index("Landroid/content/SharedPreferences;", "edit")
+out["discarded_pref_edits"] = sum(
+    BOOT[o] == 0x72 and struct.unpack_from("<H", BOOT, o + 2)[0] in EDIT and BOOT[o + 6] != 0x0C
+    for o in range(0, len(BOOT) - 7, 2))
+# Static fields that keep the views (and so the Activity) of the last closed chat alive.
+BOMB = code[("Lcom/mod/bomfab/bomb/AutoText;", "fabBomb")][0]
+out["retained_chat_views"] = sum(BOMB[o] == 0x69 for o in (0x0C * 2, 0x1A * 2))
+# 1 when the boot receiver sets the 60 s alarm before it knows whether any message is scheduled.
+RECEIVER = code[("Lcom/whatsapp/yo/autoschedreply/Receiver;", "onReceive")][0]
+LOAD = index("Lcom/whatsapp/yo/autoschedreply/Receiver;", "c")
+out["unconditional_boot_alarms"] = int(not (RECEIVER[0] == 0x70 and struct.unpack_from("<H", RECEIVER, 2)[0] in LOAD))
 tree = subprocess.run([os.path.join(root, "research/tools/bt/android-16/aapt2.exe"), "dump", "xmltree", "--file",
                        "AndroidManifest.xml", path], capture_output=True, text=True, encoding="utf-8", check=True).stdout
 receiver = next(e for e in tree.split("E: ") if '"com.whatsapp.yo.autoschedreply.Receiver"' in e)
