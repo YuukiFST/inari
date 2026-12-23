@@ -106,6 +106,30 @@
       "stable": true
     },
     {
+      "id": "chat_scroll.empty_row_animations",
+      "command": "python -I .perf/measure/apk.py",
+      "pick": "empty_row_animations",
+      "unit": "animations",
+      "better": "lower",
+      "stable": true
+    },
+    {
+      "id": "memory.retained_home_menus",
+      "command": "python -I .perf/measure/apk.py",
+      "pick": "retained_home_menus",
+      "unit": "menus",
+      "better": "lower",
+      "stable": true
+    },
+    {
+      "id": "memory.large_heap_requests",
+      "command": "python -I .perf/measure/apk.py",
+      "pick": "large_heap_requests",
+      "unit": "flags",
+      "better": "lower",
+      "stable": true
+    },
+    {
       "id": "apk.size_kb",
       "command": "python -I .perf/measure/apk.py",
       "pick": "apk_kb",

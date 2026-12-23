@@ -142,10 +142,17 @@ Ela não era acionada na v3, e na v4 foi desativada.
 
 | Versão | SHA-256 | Edições | Testada em aparelho |
 |---|---|---|---|
-| **v4** (atual) | `4624b8875812eba389c049d9535e0ff38e7da2922ae290b3dd004ba571f95dc7` | 167 em 17 dos 20.004 arquivos ([lista](build/changes-v4.json)) | Sim, em um moto g54 com Android 15: instalada por cima da v3, abriu na tela principal sem falhas e sem pedir nova conexão; uso prolongado não testado |
+| v5 (nova) | `c598fb929f8dff1b40036d89fa3d02a36324a360312b4bc3dcd0bf241959e972` | 174 em 18 dos 20.004 arquivos ([lista](build/changes-v5.json)) | **Ainda não** |
+| **v4** (publicada) | `4624b8875812eba389c049d9535e0ff38e7da2922ae290b3dd004ba571f95dc7` | 167 em 17 dos 20.004 arquivos ([lista](build/changes-v4.json)) | Sim, em um moto g54 com Android 15: instalada por cima da v3, abriu na tela principal sem falhas e sem pedir nova conexão; uso prolongado não testado |
 | v3 | `6e7b2eb8a49dcd3112113795aa9310c64799ea51c02d0152fbc92e7c74b7646e` | 116 em 13 arquivos ([lista](build/changes-v3.json)) | Sim: moto g54, Android 15, cerca de 2 minutos de uso sem travar |
 
-A v4 e a v3 estão na aba **Releases**.
+A v4 e a v3 estão na aba **Releases**; a v5 ainda não foi publicada.
+
+O que a v5 muda:
+
+- **Rolagem das mensagens:** cada mensagem que entrava na tela iniciava uma animação vazia, que atrapalhava o reaproveitamento dos balões.
+- **Memória:** uma tela inicial antiga podia ficar presa, e o limite dos caches de imagem era o dobro do usado no app oficial.
+- **Botão "Limpar cache"** (configurações do GB > Limpeza de resíduos): apaga o cache e os logs, sem tocar em conversas, mídias, backups ou conexão. Antes se chamava "Limpar registros" e apagava só os logs.
 
 - **A v3 tem um defeito, corrigido na v4:** opções do GB por contato, como papel de parede e privacidade por conversa, podiam não reconhecer a conversa aberta.
 - A v4 tem a mesma assinatura da v3: instala por cima, sem perder dados, e permite voltar.

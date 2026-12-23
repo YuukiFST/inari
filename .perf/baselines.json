@@ -54,6 +54,23 @@
           ],
           "unit": "writes"
         },
+        "chat_scroll.empty_row_animations": {
+          "better": "lower",
+          "date": "2026-12-23T14:21:55.331Z",
+          "first": {
+            "date": "2026-12-23T14:10:03.485Z",
+            "median": 1,
+            "noise": 0,
+            "ref": "b9f8c0e-dirty"
+          },
+          "median": 0,
+          "noise": 0,
+          "ref": "b9f8c0e-dirty",
+          "samples": [
+            0
+          ],
+          "unit": "animations"
+        },
         "chat_scroll.endless_media_animations": {
           "better": "lower",
           "date": "2026-12-23T12:42:17.947Z",
@@ -173,6 +190,23 @@
           ],
           "unit": "alarms"
         },
+        "memory.large_heap_requests": {
+          "better": "lower",
+          "date": "2026-12-23T14:21:55.331Z",
+          "first": {
+            "date": "2026-12-23T14:10:03.485Z",
+            "median": 1,
+            "noise": 0,
+            "ref": "b9f8c0e-dirty"
+          },
+          "median": 0,
+          "noise": 0,
+          "ref": "b9f8c0e-dirty",
+          "samples": [
+            0
+          ],
+          "unit": "flags"
+        },
         "memory.retained_chat_views": {
           "better": "lower",
           "date": "2026-12-23T12:42:17.947Z",
@@ -189,6 +223,23 @@
             0
           ],
           "unit": "views"
+        },
+        "memory.retained_home_menus": {
+          "better": "lower",
+          "date": "2026-12-23T14:21:55.331Z",
+          "first": {
+            "date": "2026-12-23T14:10:03.485Z",
+            "median": 1,
+            "noise": 0,
+            "ref": "b9f8c0e-dirty"
+          },
+          "median": 0,
+          "noise": 0,
+          "ref": "b9f8c0e-dirty",
+          "samples": [
+            0
+          ],
+          "unit": "menus"
         },
         "startup.discarded_pref_edits": {
           "better": "lower",

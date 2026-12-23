@@ -137,6 +137,34 @@ SITES |= {
 SITES[("Lcom/whatsapp/yo/yo;", "getResID_V2", "(")].append(
     # The handler called yo.getResID_Mas, which no DEX defines; 0 is what callers get for a missing name.
     (0x5F, "7120555665000a000f00", "12000f00" + "0000" * 3, "error handler calls a method that does not exist"))
+PERF_SCROLL = "empty 300 ms animation on every message row scrolled into view"
+CLEAN = "cleaning button skipped the cache and counted only logs over 1 MB each"
+SITES |= {
+    # No effect is installed by default and a row animates only when the user picked one. Without this Android
+    # marks each row as busy for 300 ms and cannot recycle it. onScrolled already checks mIsScrolling.
+    ("Lcom/twotoasters/jazzylistview/JazzyHelper;", "<init>", "(Landroid/content/Context;"): [
+        (0x23, "6e20a74f0300", "00" * 6, PERF_SCROLL)],
+    ("Lcom/twotoasters/jazzylistview/JazzyHelper;", "doJazziness", "("): [
+        (0x03, "55603620", "54603f20", PERF_SCROLL)],
+    # The item is only read to show it again, right before the menu closes, and nothing ever hides it.
+    ("Lcom/whatsapp/yo/yo;", "addHiOpt", "("): [
+        (0x73, "69063323", "00" * 4, "old home screen kept in memory by a menu item")],
+    # Deletes getCacheDir() with commons-io deleteQuietly, which never throws nor follows links, then the logs.
+    ("Lcom/whatsapp/youbasha/ui/YoSettings/A_Clear;", "onPreferenceClick", "("): [
+        (0x00, "526052241a017944120354605324" "1f001f0d600254247110896100007100",
+         "1a0179441203546053241f001f0d" "6e10{Landroid/content/Context;->getCacheDir()}00000c02"
+         "7110{Lorg/apache/commons/io/FileUtils;->deleteQuietly(Ljava/io/File;)}02007100", CLEAN)],
+    # MB shown on the button: (cache + logs) / 1 MB. Handler at 0x4e and the old switch table stay in place.
+    ("Lcom/whatsapp/youbasha/ui/YoSettings/Abo_Saleh_Clear;", "c", "("): [
+        (0x02, "2200ee0d22014b0e7010135f0100620437236e201e5f41001a0497466e201e5f41006e10285f01000c017020275d1000"
+               "2201e10c13040a007020ec5641006e20435d10000c04214512001406b9d78ef21a017b796e10e25e01000a07b7672c071f00000028f8"
+               "1a017a7928f51a01697928f23550fdff1a01707928ed460104006e103f5d01000b06170800001000be86bb62d800000128da",
+         "6e10{Landroid/content/Context;->getCacheDir()}0a000c00"
+         "7110{Labu9aleh/mas/utils/FileUtils;->getDirLength(Ljava/io/File;)}00000b02"
+         "22014b0e7010135f0100620437236e201e5f41001a0497466e201e5f41006e10285f01000c01"
+         "7110{Labu9aleh/mas/utils/FileUtils;->getDirLength(Ljava/lang/String;)}01000b04bb42170400001000be421002"
+         + "0000" * 39, CLEAN)],
+}
 CACHED = {  # methods whose single getIdentifier(name, type, own package) call goes to getResID_V2
     ("Labu9aleh/mas/utils/Tools;", "getResource"): (0x13, "6e40361a5136", "7120{V2}6500"),
     ("Labu9aleh/araclar/Tools;", "getResource"): (0x10, "6e40361a2013", "7120{V2}3200"),
@@ -156,6 +184,8 @@ PROMO = re.compile(r"ALMBB?RMG_|almobrmg-|they?ocraft\.com|YM_whatsapp|yousefalb
 # Abo_Saleh_Frinds ("I use GBWhatsApp, get it here") has no link of its own: one pool index per language.
 INVITE = {29826, 66723, 83327, 92745, 94937, 102616, 107229, 110409, 115564, 124677, 132431, 138739}
 INVITE_TEXT = re.compile("WhatsApp|واتس|واٹس")
+# Title of the cleaning button: "Clear GBWhatsApp Logs" -> "Clear Cache", already translated by the mod.
+CLEAN_TITLE = (0x7F126852, 0x7F127164)
 HIDDEN_ROWS = {0x7F0B5B03: "modDon", 0x7F0B5B0C: "modShare", 0x7F0B5B0F: "modUpdate"}  # yo_settings.xml
 NATIVE = [
     (b"https://masmods.com/up\0", b"https://mas.invalid/up\0"),
@@ -336,6 +366,14 @@ def patch_layout(name, original):
     return bytes(d)
 
 
+def patch_title(name, original):
+    old, new = (struct.pack("<I", i) for i in CLEAN_TITLE)
+    assert original.count(old) == 1, "button title not found"
+    changes.append({"file": name, "target": "clear_logs title", "old": f"@{CLEAN_TITLE[0]:#x}", "new": f"@{CLEAN_TITLE[1]:#x}",
+                    "reason": "the button now clears the cache too"})
+    return original.replace(old, new)
+
+
 def patch_html(name, original):
     pattern, count = PROMO_HTML[name]
     text, hits = re.subn(pattern, "", original.decode("utf-8"), flags=re.S)
@@ -413,6 +451,12 @@ def patch_manifest(original):
                 disabled.add(name)
                 changes.append({"file": "AndroidManifest.xml", "target": name, "old": "enabled=true", "new": "enabled=false",
                                 "reason": "wakes the phone every 60 s after boot even with nothing scheduled"})
+            if tag == "application":
+                at = attrs["largeHeap"] + 16
+                assert u32(at) == 0xFFFFFFFF, "largeHeap is not true"
+                struct.pack_into("<I", d, at, 0)
+                changes.append({"file": "AndroidManifest.xml", "target": tag, "old": "largeHeap=true", "new": "largeHeap=false",
+                                "reason": "doubles the size limit of WhatsApp's image caches; the official app ships false"})
             if "name" in attrs and "exported" in attrs:
                 name = string(u32(attrs["name"] + 16))
                 at = attrs["exported"] + 16
@@ -449,6 +493,8 @@ with zipfile.ZipFile(source) as zin, zipfile.ZipFile(target, "w") as zout:
             body = patch_resources(body)
         elif name == "res/layout-v1/yo_settings.xml":
             body = patch_layout(name, body)
+        elif name == "res/xml/Abo_Saleh_Clear.xml":
+            body = patch_title(name, body)
         elif name in PROMO_HTML:
             body = patch_html(name, body)
         elif profile_dir and name in ("assets/dexopt/baseline.prof", "assets/dexopt/baseline.profm"):

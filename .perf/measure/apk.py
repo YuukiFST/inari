@@ -75,8 +75,20 @@ out["retained_chat_views"] = sum(BOMB[o] == 0x69 for o in (0x0C * 2, 0x1A * 2))
 RECEIVER = code[("Lcom/whatsapp/yo/autoschedreply/Receiver;", "onReceive")][0]
 LOAD = index("Lcom/whatsapp/yo/autoschedreply/Receiver;", "c")
 out["unconditional_boot_alarms"] = int(not (RECEIVER[0] == 0x70 and struct.unpack_from("<H", RECEIVER, 2)[0] in LOAD))
+# 1 when each message row scrolled into view starts a 300 ms animation although no effect was chosen.
+JAZZY = "Lcom/twotoasters/jazzylistview/JazzyHelper;"
+default_effect = index(JAZZY, "setTransitionEffect")
+out["empty_row_animations"] = int(any(
+    b[o] == 0x6E and struct.unpack_from("<H", b, o + 2)[0] in default_effect
+    for b in code[(JAZZY, "<init>")] for o in range(0, len(b) - 5, 2)))
+# The selection menu's "hide chat" item, kept in a static field, keeps its closed home screen alive.
+MENU = code[(YO, "addHiOpt")][0]
+out["retained_home_menus"] = int(MENU[0x73 * 2] == 0x69)
 tree = subprocess.run([os.path.join(root, "research/tools/bt/android-16/aapt2.exe"), "dump", "xmltree", "--file",
                        "AndroidManifest.xml", path], capture_output=True, text=True, encoding="utf-8", check=True).stdout
+# largeHeap doubles Runtime.maxMemory() on common phones, and WhatsApp sizes each image cache as 1/8 of it.
+out["large_heap_requests"] = int("largeHeap" in tree and next(
+    l for l in tree.splitlines() if ":largeHeap" in l).strip().endswith("true"))
 receiver = next(e for e in tree.split("E: ") if '"com.whatsapp.yo.autoschedreply.Receiver"' in e)
 enabled = next(l for l in receiver.splitlines() if ":enabled" in l)
 out["boot_wakeups_per_day"] = 24 * 60 if enabled.strip().endswith("true") else 0

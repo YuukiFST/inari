@@ -176,6 +176,31 @@ Isso é esperado antes da otimização em segundo plano; que o perfil foi instal
 O ganho tende a ser maior logo após instalar ou atualizar, pois com o uso o Android cria um perfil próprio.
 As métricas e o controle de regressão estão em `.perf/`.
 
+### v5: rolagem, memória e limpeza
+
+Gerada em 2026-12-23, SHA-256 `c598fb929f8dff1b40036d89fa3d02a36324a360312b4bc3dcd0bf241959e972`, 174 edições em 18 arquivos (`build/changes-v5.json`).
+Ainda não foi testada em aparelho; o ganho abaixo é esperado pela leitura do código, não medido.
+
+| Causa | v4 | v5 |
+|---|---|---|
+| Animação vazia de 300 ms em cada mensagem que entra na tela (`JazzyHelper`) | 1 | 0 |
+| Item de menu estático que prende a tela inicial antiga (`yo.L`) | 1 | 0 |
+| `largeHeap`, que dobra o limite de vários caches de imagem do WhatsApp (1/8 de `maxMemory()` cada) | sim | não, como no oficial |
+
+Na animação vazia, o Android marca o balão como ocupado (`setHasTransientState`) e o `AbsListView` não o devolve à lista de reaproveitamento.
+Quem escolhe uma animação de conversa continua com ela.
+
+O botão "Limpar registros" virou "Limpar cache": apaga `getCacheDir()` e os logs, e mostra o tamanho somado.
+A versão anterior ignorava o cache e contava só arquivos de log com 1 MB ou mais.
+
+Medido no moto g54 com a v4: 7,7% dos quadros atrasados, contra 2,8% no oficial.
+A comparação é indicativa: o uso foi diferente, e o processo do GB tinha começado antes da compilação do código.
+Com o GB em segundo plano e nenhuma tela registrada no sistema, restavam 2 telas e 1.963 elementos na memória.
+Não está provado que `yo.L` seja a única causa.
+
+Não alterado: o mod desliga a limpeza diária do WhatsApp (`DAILY_CRON`), e o outro agendador do app não a substitui.
+Religá-la traria de volta 68 tarefas da Meta, algumas de estatísticas.
+
 ## Verificado e não encontrado
 
 - Domínios, caminhos e comandos do CanesSpy e do Triada publicados pela Kaspersky.
@@ -260,6 +285,7 @@ Mudanças que dependem do usuário: retirar o acesso amplo a arquivos (quebra re
 
 - Nenhum tráfego real foi observado.
 - A v3 foi testada em um moto g54 com Android 15, como aparelho conectado: abriu e navegou por cerca de 2 minutos sem travar. A v4 foi instalada por cima da v3 no mesmo aparelho: os dados foram mantidos e o app abriu na tela principal sem falhas e sem pedir nova conexão. As telas e funções alteradas na v4 e o uso prolongado ainda não foram testados.
+- A v5 ainda não foi testada em aparelho.
 - O perfil e o verificador de registradores não substituem o verificador do Android, que só roda no aparelho.
 - A ausência de chamadores foi verificada de forma estática; reflexão poderia escapar.
 - O código misturado às classes da Meta foi verificado só nos pontos de chamada ao mod.
