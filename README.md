@@ -120,10 +120,10 @@ Ela não era acionada na v3, e na v4 foi desativada.
 
 | Versão | SHA-256 | Edições | Testada em aparelho |
 |---|---|---|---|
-| **v4** (atual) | `4624b8875812eba389c049d9535e0ff38e7da2922ae290b3dd004ba571f95dc7` | 167 em 17 dos 20.004 arquivos ([lista](build/changes-v4.json)) | **Ainda não** |
+| **v4** (atual) | `4624b8875812eba389c049d9535e0ff38e7da2922ae290b3dd004ba571f95dc7` | 167 em 17 dos 20.004 arquivos ([lista](build/changes-v4.json)) | Sim, em um moto g54 com Android 15: instalada por cima da v3, abriu na tela principal sem falhas e sem pedir nova conexão; uso prolongado não testado |
 | v3 | `6e7b2eb8a49dcd3112113795aa9310c64799ea51c02d0152fbc92e7c74b7646e` | 116 em 13 arquivos ([lista](build/changes-v3.json)) | Sim: moto g54, Android 15, cerca de 2 minutos de uso sem travar |
 
-A v3 está na aba **Releases**; a v4 ainda não foi publicada.
+A v4 e a v3 estão na aba **Releases**.
 
 - **A v3 tem um defeito, corrigido na v4:** opções do GB por contato, como papel de parede e privacidade por conversa, podiam não reconhecer a conversa aberta.
 - A v4 tem a mesma assinatura da v3: instala por cima, sem perder dados, e permite voltar.

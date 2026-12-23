@@ -9,7 +9,7 @@ Isso não a torna segura.
 Ela abre páginas web ocultas a partir de um botão da conversa, tem botões que enviam propaganda do mod em nome do usuário, copia diariamente a área privada do app para uma pasta compartilhada, mantém canais remotos do modder e usa uma assinatura que qualquer pessoa pode reproduzir.
 
 O APK original não foi executado.
-A v3 foi usada em um celular por cerca de 2 minutos; a v4 ainda não.
+A v3 foi usada em um celular por cerca de 2 minutos; a v4 foi instalada por cima dela e abriu na tela principal sem falhas.
 O que depende de comportamento em execução está em "Limites".
 
 ## Amostra
@@ -259,7 +259,7 @@ Mudanças que dependem do usuário: retirar o acesso amplo a arquivos (quebra re
 ## Limites
 
 - Nenhum tráfego real foi observado.
-- A v3 foi testada em um moto g54 com Android 15, como aparelho conectado: abriu e navegou por cerca de 2 minutos sem travar. A v4 ainda não foi testada em aparelho.
+- A v3 foi testada em um moto g54 com Android 15, como aparelho conectado: abriu e navegou por cerca de 2 minutos sem travar. A v4 foi instalada por cima da v3 no mesmo aparelho: os dados foram mantidos e o app abriu na tela principal sem falhas e sem pedir nova conexão. As telas e funções alteradas na v4 e o uso prolongado ainda não foram testados.
 - O perfil e o verificador de registradores não substituem o verificador do Android, que só roda no aparelho.
 - A ausência de chamadores foi verificada de forma estática; reflexão poderia escapar.
 - O código misturado às classes da Meta foi verificado só nos pontos de chamada ao mod.
