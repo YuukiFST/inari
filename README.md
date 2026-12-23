@@ -1,5 +1,27 @@
 # O que existe dentro do GBWhatsApp Pro v27.21
 
+## Como usar o WhatsApp oficial e o GB limpo ao mesmo tempo
+
+Os dois ficam no mesmo celular, com o mesmo número: o **oficial é o principal** e o **GB entra como aparelho conectado**, como o WhatsApp Web.
+
+1. Deixe o WhatsApp oficial instalado e funcionando com o seu número.
+2. Baixe o APK da v4 na aba [**Releases**](https://github.com/YuukiFST/gbwhatsapp-exposed/releases/latest) e instale. Se já usa a v3, instale por cima, sem desinstalar.
+3. Abra o GB e aceite os termos. **Não digite seu número**: isso registraria o GB como principal e tiraria a conta do oficial.
+4. No GB, toque nos três pontos e em **Conectar como dispositivo adicional** (o nome pode variar, como "dispositivo complementar"). Aparece um código QR.
+5. No oficial, toque nos três pontos > **Dispositivos conectados** > **Conectar dispositivo** e escaneie o código. Como os dois apps estão no mesmo celular, fotografe a tela do GB com outro aparelho e escaneie a foto logo, porque o código expira.
+6. Mantenha os dois apps abertos até as conversas terminarem de carregar.
+
+**Para não precisar conectar de novo:**
+
+- Abra o WhatsApp **oficial** pelo menos uma vez a cada 14 dias; sem isso, o WhatsApp desconecta o GB.
+- Não desinstale o GB nem limpe os dados dele. Para atualizar, instale a versão nova por cima.
+- No oficial, não remova o GB da lista de **Dispositivos conectados**. O limite é de quatro aparelhos.
+
+O WhatsApp ainda pode desconectar o GB ou banir a conta, porque ele é um app não oficial.
+Passos e prazo conforme a [ajuda oficial do WhatsApp](https://faq.whatsapp.com/1046791737425017/?cms_platform=android&locale=pt_BR).
+
+## Sobre esta análise
+
 Análise estática de um APK do GBWhatsApp, com tudo de ruim que encontramos nele e uma versão modificada sem essas partes.
 
 **Resumo:** não achamos o spyware CanesSpy, o trojan Triada nem envio de mensagens ou contatos em segundo plano.
