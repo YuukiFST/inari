@@ -5,7 +5,7 @@
 Os dois ficam no mesmo celular, com o mesmo número: o **oficial é o principal** e o **GB entra como aparelho conectado**, como o WhatsApp Web.
 
 1. Deixe o WhatsApp oficial instalado e funcionando com o seu número.
-2. Baixe o APK da v5 na aba [**Releases**](https://github.com/YuukiFST/gbwhatsapp-exposed/releases/latest) e instale. Se já usa a v3 ou a v4, instale por cima, sem desinstalar.
+2. Baixe o APK da v6 na aba [**Releases**](https://github.com/YuukiFST/gbwhatsapp-exposed/releases/latest) e instale. Se já usa a v3, a v4 ou a v5, instale por cima, sem desinstalar.
 3. Abra o GB e aceite os termos. **Não digite seu número**: isso registraria o GB como principal e tiraria a conta do oficial.
 4. No GB, toque nos três pontos e em **Conectar como dispositivo adicional** (o nome pode variar, como "dispositivo complementar"). Aparece um código QR.
 5. No oficial, toque nos três pontos > **Dispositivos conectados** > **Conectar dispositivo** e escaneie o código. Como os dois apps estão no mesmo celular, fotografe a tela do GB com outro aparelho e escaneie a foto logo, porque o código expira.
@@ -147,7 +147,7 @@ Ela não era acionada na v3, e na v4 foi desativada.
 | v4 | `4624b8875812eba389c049d9535e0ff38e7da2922ae290b3dd004ba571f95dc7` | 167 em 17 dos 20.004 arquivos ([lista](build/changes-v4.json)) | Sim, em um moto g54 com Android 15: instalada por cima da v3, abriu na tela principal sem falhas e sem pedir nova conexão; uso prolongado não testado |
 | v3 | `6e7b2eb8a49dcd3112113795aa9310c64799ea51c02d0152fbc92e7c74b7646e` | 116 em 13 arquivos ([lista](build/changes-v3.json)) | Sim: moto g54, Android 15, cerca de 2 minutos de uso sem travar |
 
-A v5, a v4 e a v3 estão na aba **Releases**; a v6 ainda não foi publicada lá.
+A v6, a v5, a v4 e a v3 estão na aba **Releases**.
 
 O que a v6 muda:
 
