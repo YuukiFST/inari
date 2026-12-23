@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What is inside GBWhatsApp Pro v27.21</title>
+<style>
+:root{--ink:#14202b;--soft:#51616f;--line:#d5dde4;--bg:#fff;--panel:#f1f5f8;--bad:#b3261e;--warn:#8a5a00;--ok:#0b6b4f;--accent:#0f4c81}
+*{box-sizing:border-box;margin:0}
+html{scroll-snap-type:y proximity;scroll-behavior:smooth}
+body{font:18px/1.5 "Segoe UI",system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+section{min-height:100vh;scroll-snap-align:start;padding:7vh 7vw;display:flex;flex-direction:column;justify-content:center;gap:28px;border-bottom:1px solid var(--line)}
+h1{font-size:clamp(36px,5.4vw,72px);line-height:1.06;letter-spacing:-.02em;max-width:17ch}
+h2{font-size:clamp(28px,3.4vw,46px);line-height:1.14;letter-spacing:-.015em;max-width:26ch}
+h3{font-size:20px;line-height:1.3}
+p{max-width:68ch}
+.lead{font-size:clamp(19px,1.7vw,24px);color:var(--soft)}
+.dark{background:var(--ink);color:#fff}.dark .lead,.dark .small{color:#b9c7d3}
+.small{font-size:15px;color:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+.card{background:var(--panel);padding:22px;border-radius:8px;display:flex;flex-direction:column;gap:8px}
+.card p{font-size:17px}
+.num{font-size:44px;font-weight:700;line-height:1;letter-spacing:-.02em}
+.dark .card{background:#20303e}
+.tag{font-weight:700;font-size:15px}.bad{color:var(--bad)}.warn{color:var(--warn)}.ok{color:var(--ok)}
+ol.path{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;counter-reset:s}
+ol.path li{counter-increment:s;border-top:4px solid var(--accent);padding-top:12px;font-size:17px}
+ol.path li::before{content:counter(s);display:block;font-weight:700;font-size:24px;color:var(--accent)}
+.wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:17px}
+th,td{text-align:left;padding:12px 16px 12px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--soft);font-size:15px}
+code{font:.88em Consolas,monospace;overflow-wrap:anywhere}
+ul{padding-left:22px;display:grid;gap:10px;max-width:72ch}
+a{color:var(--accent)}
+nav{position:fixed;right:18px;bottom:14px;font-size:14px;color:#fff;background:#14202bd9;padding:5px 11px;border-radius:6px}
+@media(max-width:640px){section{padding:48px 22px}html{scroll-snap-type:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{nav{display:none}section{min-height:auto;break-after:page;padding:24px}.dark{background:#fff;color:var(--ink)}.dark .lead,.dark .small{color:var(--soft)}.dark .card{background:var(--panel)}}
+</style>
+</head>
+<body>
+
+<section class="dark">
+  <h1>What is inside GBWhatsApp Pro v27.21</h1>
+  <p class="lead">Static analysis of an APK distributed through a MediaFire link: what is harmful, what is just a feature of the mod and what still cannot be stated.</p>
+  <p class="small">December 22 and 23, 2026. Applies only to the file with SHA-256<br><code>f63177f92164c94c8c08bfce8124c89ea4dab0b4c29a2b20d031cf076e0d65f8</code></p>
+</section>
+
+<section>
+  <h2>We found no message theft. We found reasons not to trust it.</h2>
+  <div class="grid">
+    <div class="card"><span class="num">0</span><p>hidden native functions that both collect data and send it, among the 741 recovered</p></div>
+    <div class="card"><span class="num">0</span><p>indicators of the CanesSpy and Triada spyware published by Kaspersky</p></div>
+    <div class="card"><span class="num bad">1</span><p>routine that opens invisible pages from a button in the chat</p></div>
+    <div class="card"><span class="num bad">1</span><p>automatic daily copy of messages and credentials, without encryption</p></div>
+  </div>
+  <p class="small">The original app was not run. "We did not find it" is not the same as "it does not exist".</p>
+</section>
+
+<section>
+  <h2>The app's signature is public: anyone can fake an update</h2>
+  <p class="lead">Android uses the signature to know whether an update comes from the same author. This APK uses Android's own test key, whose secret part is on the internet.</p>
+  <div class="grid">
+    <div class="card"><h3>The risk</h3><p>A malicious APK signed with the same key can be installed on top and inherit the chats and the account.</p></div>
+    <div class="card"><h3>The condition</h3><p>The victim has to install that file. That is routine for people who update the mod through links.</p></div>
+    <div class="card"><h3>The proof</h3><p>The certificate has the same fingerprint as the <code>testkey</code> in the Android source code.</p></div>
+  </div>
+  <p class="tag bad">Critical severity</p>
+</section>
+
+<section>
+  <h2>The "big text" button opens pages you do not see</h2>
+  <ol class="path">
+    <li>You tap the button in the floating chat menu.</li>
+    <li>The app enlarges the letters, as promised.</li>
+    <li>It also calls a routine with the misleading name <code>FreeMem</code>.</li>
+    <li>That routine creates two invisible browsers and opens pages on <code>portalmod.xyz</code>.</li>
+  </ol>
+  <p>The server can tell the phone to pretend to be a Windows computer. The pattern is consistent with traffic or ad fraud; that purpose is our inference. On the date of the analysis, the domain looked parked.</p>
+  <p class="tag bad">High severity</p>
+</section>
+
+<section>
+  <h2>One tap sends a GB ad to your contact, in your name</h2>
+  <ol class="path">
+    <li>The floating chat menu has a button with the mod's icon and another called "Bomb".</li>
+    <li>The app fills the text field with a ready-made message: "I use GBWhatsApp, the best WhatsApp Plus against the ban…".</li>
+    <li>It carries links to the author's blog and Telegram.</li>
+    <li>The app itself presses the send button, without asking. "Bomb" does this 3 times by default.</li>
+  </ol>
+  <p>Whoever receives it thinks the recommendation is yours. The mod also opens a news window with promotional links on its own.</p>
+  <p class="tag bad">High severity</p>
+</section>
+
+<section>
+  <h2>Every day, a copy of your account goes to a shared folder</h2>
+  <p class="lead">The mod schedules, without asking, a backup that packs almost the whole private area of the app.</p>
+  <div class="grid">
+    <div class="card"><h3>What goes in it</h3><p>Message databases, settings and credentials kept in the private area.</p></div>
+    <div class="card"><h3>Where it goes</h3><p>A ZIP without a password in <code>GBWhatsApp/GBBackups</code>, on the device's storage.</p></div>
+    <div class="card"><h3>Who can read it</h3><p>Other apps with broad file access, or someone with the unlocked phone connected to a computer.</p></div>
+  </div>
+  <p>We did not see this file being sent over the internet. The problem is taking it out of the protected area.</p>
+  <p class="tag bad">High severity</p>
+</section>
+
+<section>
+  <h2>The mod author keeps an open channel with the app</h2>
+  <div class="wrap"><table>
+    <tr><th>Channel</th><th>What the server controls</th><th>Status</th></tr>
+    <tr><td>Version check</td><td>Download link and a value that forces a restart</td><td class="bad">Active</td></tr>
+    <tr><td>News check</td><td>Image or video shown among the statuses</td><td class="warn">Check active, no content on that date</td></tr>
+    <tr><td>"Update WhatsApp" button, hijacked to the author's blog</td><td>Which APK you download</td><td class="bad">Active, on tap</td></tr>
+    <tr><td>Developer messages and other notices</td><td>Text and links</td><td>Present, no use found</td></tr>
+  </table></div>
+  <p>The checks send the mod version and, in one of them, the package name. As with any access, the server also sees the IP address and the time.</p>
+  <p class="tag bad">High severity</p>
+</section>
+
+<section>
+  <h2>It looks like spying, but it is a GB feature</h2>
+  <p class="lead">A mod that shows deleted messages has to read messages. The criterion was: does the data leave the device?</p>
+  <div class="wrap"><table>
+    <tr><th>What stands out</th><th>Explanation</th></tr>
+    <tr><td>Reads deleted messages and contact names</td><td>Deleted message notice. No upload found.</td></tr>
+    <tr><td>Intercepts view-once media</td><td>Viewing again and downloading view-once photos and videos.</td></tr>
+    <tr><td>Accesses the clipboard</td><td>Copying captions and status texts.</td></tr>
+    <tr><td>Replaces the Android identifier</td><td>Generates a random value in place of the real one.</td></tr>
+    <tr><td>Payments library with signs of anti-analysis</td><td>Comes from the official WhatsApp.</td></tr>
+    <tr><td>Servers hidden in the native library</td><td>Only version checks, and nothing in the app triggers them.</td></tr>
+  </table></div>
+</section>
+
+<section>
+  <h2>Risks that come with the features</h2>
+  <div class="grid">
+    <div class="card"><h3>Ban</h3><p>The app fakes its own identity, including in Google's verification request. WhatsApp says unofficial apps violate its terms.</p></div>
+    <div class="card"><h3>Extra permissions</h3><p>Broad file access, drawing over other apps and asking to ignore battery saving.</p></div>
+    <div class="card"><h3>Translation</h3><p>The text you ask to translate goes to Yandex or Google.</p></div>
+    <div class="card"><h3>Other people's privacy</h3><p>Keeping view-once media goes against what the sender chose.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>The slowness comes more from defects of the mod than from a virus</h2>
+  <p class="lead">We found no spyware or miner that explains it. Hidden pages and the daily backup weighed on it, but the main cause is how the mod was put together.</p>
+  <div class="wrap"><table>
+    <tr><th>Cause</th><th>Original GB</th><th>Clean version</th></tr>
+    <tr><td>Code files Android can prepare in advance from the app's profile</td><td class="bad">0 of 17</td><td class="ok">17 of 17</td></tr>
+    <tr><td>Functions that look up the same icon or text again on every use</td><td class="bad">4</td><td class="ok">0</td></tr>
+    <tr><td>Places in the code that write to disk and block the screen when a chat opens</td><td class="bad">3</td><td class="ok">0</td></tr>
+    <tr><td>Times per day the phone wakes up, after booting, with no scheduled message</td><td class="bad">1,440</td><td class="ok">0</td></tr>
+    <tr><td>Endless animations on each received media not yet downloaded</td><td class="bad">1</td><td class="ok">0</td></tr>
+  </table></div>
+  <p class="small">Counts made in the app's file. Only the launch was timed: from 697 to 662 ms between v5 and v6, and no change beyond the margin of error in v7. Smoothness and battery gains were not measured.</p>
+</section>
+
+<section>
+  <h2>The clean version changes 20 of 20,004 files and keeps most features</h2>
+  <div class="wrap"><table>
+    <tr><th>Removed or fixed</th><th>Kept</th></tr>
+    <tr><td>Invisible pages</td><td>Deleted messages and view-once media</td></tr>
+    <tr><td>Ads sent in the chat and Telegram invitations</td><td>Online contact notice</td></tr>
+    <tr><td>Automatic backup without a password</td><td>Manual backup from the menu, still without a password</td></tr>
+    <tr><td>Notices, news, author's links and hijacked update</td><td>Automatic replies</td></tr>
+    <tr><td>The mod's crash reports and Meta's usage statistics</td><td>Translation, only when you use it</td></tr>
+    <tr><td>Screens and receivers open to other apps</td><td>Themes, although the theme store may refuse the app</td></tr>
+    <tr><td>Public signature, replaced with a private key</td><td>Package name</td></tr>
+    <tr><td>Floating chat menu, with "Bomb" and big text, and emoji effects (v7)</td><td></td></tr>
+  </table></div>
+  <p>v3 was used for about 2 minutes on a moto g54 with Android 15, without crashing. v4 to v7, the current one, were installed on top and opened without crashing.</p>
+</section>
+
+<section>
+  <h2>The audit of v3 found a defect of ours, fixed in v4</h2>
+  <p class="lead">Nine lines of analysis and seven independent reviewers tried to knock down each finding before any change.</p>
+  <div class="grid">
+    <div class="card"><h3>v3 defect</h3><p>The open chat was written to one file and read from another. Wallpaper and privacy per contact could fail.</p></div>
+    <div class="card"><h3>New finding</h3><p>The mod hijacked the "Update WhatsApp" button to the author's blog, with the address encrypted.</p></div>
+    <div class="card"><h3>Disabled</h3><p>A trap that would erase the app's data 5 minutes after detecting a change in the code.</p></div>
+    <div class="card"><h3>Rejected</h3><p>Optimizations that would break automatic replies, scheduled messages or the app's translation.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>What we still cannot state</h2>
+  <ul>
+    <li>No real traffic was observed, and v7 has only been through launch tests on one phone.</li>
+    <li>Meta's code changed by the mod was checked at the points of contact, not line by line.</li>
+    <li>We cut the uploads of Meta telemetry that we located. The server still sees the IP address and connection time.</li>
+    <li>Another file called "GBWhatsApp" may be completely different from this one.</li>
+  </ul>
+</section>
+
+<section class="dark">
+  <h2>If you use GBWhatsApp</h2>
+  <div class="grid">
+    <div class="card"><h3>Switch</h3><p>Save what you need and register your number in the official WhatsApp.</p></div>
+    <div class="card"><h3>Delete</h3><p>Remove the <code>GBBackups</code> folder from the phone's storage.</p></div>
+    <div class="card"><h3>Check</h3><p>Review the linked devices and turn on two-step verification.</p></div>
+    <div class="card"><h3>Be suspicious</h3><p>Do not install "updates" received by link. The signature does not prove the origin.</p></div>
+  </div>
+  <p class="small">References: securelist.com (CanesSpy, 2023, and Triada, 2021) and WhatsApp's help center on unofficial apps. Technical details in the report that comes with this presentation.</p>
+</section>
+
+<nav aria-live="polite" id="pos"></nav>
+<script>
+const slides=[...document.querySelectorAll('section')],pos=document.getElementById('pos');
+const current=()=>slides.reduce((b,s,i)=>Math.abs(s.getBoundingClientRect().top)<Math.abs(slides[b].getBoundingClientRect().top)?i:b,0);
+const show=()=>{pos.textContent=(current()+1)+' / '+slides.length};
+addEventListener('scroll',show,{passive:true});show();
+addEventListener('keydown',e=>{
+  const step={ArrowRight:1,PageDown:1,ArrowLeft:-1,PageUp:-1}[e.key];
+  if(!step)return;
+  e.preventDefault();
+  slides[Math.max(0,Math.min(slides.length-1,current()+step))].scrollIntoView();
+});
+</script>
+</body>
+</html>

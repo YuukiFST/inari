@@ -1,197 +1,180 @@
-# O que existe dentro do GBWhatsApp Pro v27.21
+# What is inside GBWhatsApp Pro v27.21
 
-## Como usar o WhatsApp oficial e o GB limpo ao mesmo tempo
+## Using the official WhatsApp and the clean GB together
 
-Os dois ficam no mesmo celular, com o mesmo número: o **oficial é o principal** e o **GB entra como aparelho conectado**, como o WhatsApp Web.
+Both apps live on the same phone with the same number: the **official app is the main one**, and **GB joins as a linked device**, like WhatsApp Web.
 
-1. Deixe o WhatsApp oficial instalado e funcionando com o seu número.
-2. Baixe o APK da v6 na aba [**Releases**](https://github.com/YuukiFST/gbwhatsapp-exposed/releases/latest) e instale. Se já usa a v3, a v4 ou a v5, instale por cima, sem desinstalar.
-3. Abra o GB e aceite os termos. **Não digite seu número**: isso registraria o GB como principal e tiraria a conta do oficial.
-4. No GB, toque nos três pontos e em **Conectar como dispositivo adicional** (o nome pode variar, como "dispositivo complementar"). Aparece um código QR.
-5. No oficial, toque nos três pontos > **Dispositivos conectados** > **Conectar dispositivo** e escaneie o código. Como os dois apps estão no mesmo celular, fotografe a tela do GB com outro aparelho e escaneie a foto logo, porque o código expira.
-6. Mantenha os dois apps abertos até as conversas terminarem de carregar.
+1. Keep the official WhatsApp installed and working with your number.
+2. Download the v7 APK from [**Releases**](https://github.com/YuukiFST/gbwhatsapp-exposed/releases/latest) and install it. If you already use v3, v4, v5 or v6, install it on top, without uninstalling.
+3. Open GB and accept the terms. **Do not type your number**: that would register GB as the main device and sign the account out of the official app.
+4. In GB, tap the three dots and then **Link as companion device** (the name may vary). A QR code appears.
+5. In the official app, tap the three dots > **Linked devices** > **Link a device** and scan the code. Since both apps are on the same phone, take a picture of the GB screen with another device and scan the picture right away, because the code expires.
+6. Keep both apps open until the chats finish loading.
 
-**Para não precisar conectar de novo:**
+**To avoid linking again:**
 
-- Abra o WhatsApp **oficial** pelo menos uma vez a cada 14 dias; sem isso, o WhatsApp desconecta o GB.
-- Não desinstale o GB nem limpe os dados dele. Para atualizar, instale a versão nova por cima.
-- No oficial, não remova o GB da lista de **Dispositivos conectados**. O limite é de quatro aparelhos.
+- Open the **official** WhatsApp at least once every 14 days; otherwise WhatsApp disconnects GB.
+- Do not uninstall GB or clear its data. To update, install the new version on top.
+- In the official app, do not remove GB from **Linked devices**. The limit is four devices.
 
-O WhatsApp ainda pode desconectar o GB ou banir a conta, porque ele é um app não oficial.
-Passos e prazo conforme a [ajuda oficial do WhatsApp](https://faq.whatsapp.com/1046791737425017/?cms_platform=android&locale=pt_BR).
+WhatsApp can still disconnect GB or ban the account, because GB is an unofficial app.
+Steps and deadline follow the [official WhatsApp help](https://faq.whatsapp.com/1046791737425017/?cms_platform=android&locale=en_US).
 
-## Sobre esta análise
+## About this analysis
 
-Análise estática de um APK do GBWhatsApp, com tudo de ruim que encontramos nele e uma versão modificada sem essas partes.
+Static analysis of a GBWhatsApp APK, with everything bad we found in it, and a modified version without those parts.
 
-**Resumo:** não achamos o spyware CanesSpy, o trojan Triada nem envio de mensagens ou contatos em segundo plano.
-Isso não torna o app seguro: ele abre páginas web escondidas, envia propaganda em seu nome, copia a área privada do app para uma pasta compartilhada todo dia e usa uma assinatura que qualquer pessoa pode reproduzir.
+**Summary:** we did not find the CanesSpy spyware, the Triada trojan, or any background upload of messages or contacts.
+That does not make the app safe: it opens hidden web pages, sends ads in your name, copies the app's private area to a shared folder every day and uses a signature that anyone can reproduce.
 
-> Os resultados vêm da leitura do código, sem executar o APK original, e valem só para o arquivo com SHA-256 `f63177f92164c94c8c08bfce8124c89ea4dab0b4c29a2b20d031cf076e0d65f8`, não para todo "GBWhatsApp".
+> The results come from reading the code, without running the original APK, and apply only to the file with SHA-256 `f63177f92164c94c8c08bfce8124c89ea4dab0b4c29a2b20d031cf076e0d65f8`, not to every "GBWhatsApp".
 
-## Tudo de ruim que encontramos
+## Everything bad we found
 
-| # | Problema | Gravidade | Na versão limpa |
+| # | Problem | Severity | In the clean version |
 |---|---|---|---|
-| 1 | Assinado com a chave de teste pública do Android | Crítica | Corrigido |
-| 2 | Páginas web invisíveis | Alta | Removido |
-| 3 | Backup diário automático e sem senha | Alta | Removido |
-| 4 | Canal remoto do autor do mod e link de atualização desviado | Alta | Removido |
-| 5 | Propaganda enviada em seu nome | Alta | Removido |
-| 6 | Falsificação de identidade | Alta | **Continua** |
-| 7 | Permissões ampliadas | Média | **Continua** |
-| 8 | Telas e receptores abertos a outros apps | Média | Corrigido nos 12 identificados |
-| 9 | Tradução envia o texto a terceiros | Média | **Continua**, só quando você usa |
-| 10 | Telemetria | Média | Removidos os envios localizados |
-| 11 | Defeitos que deixam o app lento | Desempenho | Corrigidos os principais |
-| 12 | Rotina que apaga os dados do app | Alta | Removida |
+| 1 | Signed with Android's public test key | Critical | Fixed |
+| 2 | Invisible web pages | High | Removed |
+| 3 | Automatic daily backup without a password | High | Removed |
+| 4 | Remote channel of the mod author and hijacked update link | High | Removed |
+| 5 | Ads sent in your name | High | Removed |
+| 6 | Identity spoofing | High | **Still there** |
+| 7 | Extra permissions | Medium | **Still there** |
+| 8 | Screens and receivers open to other apps | Medium | Fixed in the 12 identified |
+| 9 | Translation sends the text to third parties | Medium | **Still there**, only when you use it |
+| 10 | Telemetry | Medium | Uploads we located were removed |
+| 11 | Defects that slow the app down | Performance | Main ones fixed |
+| 12 | Routine that erases the app's data | High | Removed |
 
-### 1. Qualquer pessoa pode assinar uma "atualização" falsa
+### 1. Anyone can sign a fake "update"
 
-O app usa o `testkey` do Android, cuja chave privada é pública.
-Se você instalar um APK malicioso assinado com ela, o Android o aceita como atualização e ele herda seus dados.
+The app uses Android's `testkey`, whose private key is public.
+If you install a malicious APK signed with it, Android accepts it as an update and it inherits your data.
 
-### 2. Páginas web invisíveis
+### 2. Invisible web pages
 
-Na primeira vez que você usa o botão de "texto grande", a função `FreeMem` ("liberar memória") cria duas páginas com JavaScript que nunca aparecem na tela.
-Elas abrem endereços em `portalmod.xyz`, sem criptografia, e um deles está cifrado no código.
-O servidor pode mandar o app se identificar como Safari em Windows.
-O padrão é compatível com fraude de tráfego ou de anúncios; essa finalidade é inferência nossa.
+The first time you use the "big text" button, the `FreeMem` function creates two pages with JavaScript that never appear on screen.
+They open addresses on `portalmod.xyz`, without encryption, and one of them is encrypted in the code.
+The server can tell the app to identify itself as Safari on Windows.
+The pattern is consistent with traffic or ad fraud; that purpose is our inference.
 
-### 3. Cópia diária da sua conta em uma pasta compartilhada
+### 3. Daily copy of your account in a shared folder
 
-Sem perguntar, o mod compacta quase toda a área privada do app em um ZIP sem senha em `GBWhatsApp/GBBackups`.
-Vão junto bancos de mensagens, configurações e credenciais.
-Outros apps com acesso amplo a arquivos podem ler essa cópia.
-Não encontramos envio desse arquivo pela internet.
+Without asking, the mod packs almost the whole private area of the app into a ZIP without a password in `GBWhatsApp/GBBackups`.
+It includes message databases, settings and credentials.
+Other apps with broad file access can read that copy.
+We found no upload of this file to the internet.
 
-### 4. Canal remoto do autor
+### 4. Remote channel of the author
 
-Ao abrir a tela inicial, o app consulta servidores do autor, que veem no mínimo seu IP e o horário.
-Um deles define o link de download da "atualização" e pode forçar o reinício do app.
-Outro pode exibir imagens ou vídeos entre os status, embora estivesse sem conteúdo na data da análise.
-O endereço da consulta de versão está escondido em Base64 triplo.
+When the home screen opens, the app contacts the author's servers, which see at least your IP address and the time.
+One of them sets the download link of the "update" and can force the app to restart.
+Another can show images or videos among the statuses, although it had no content on the date of the analysis.
+The address of the version check is hidden in triple Base64.
 
-O mod também trocou o link "Atualizar o WhatsApp" do próprio WhatsApp pelo blog do autor, com o endereço cifrado.
-Quem toca em atualizar é levado a baixar outro APK do mod.
+The mod also replaced WhatsApp's own "Update WhatsApp" link with the author's blog, with the address encrypted.
+Whoever taps update is led to download another APK of the mod.
 
-### 5. Propaganda enviada em seu nome
+### 5. Ads sent in your name
 
-Dois botões do menu flutuante da conversa preenchem uma mensagem pronta ("Eu uso GBWhatsApp...") e a enviam ao contato, sem confirmação.
-Ela traz links para o blog e o Telegram do autor.
-O botão "Bomb" faz isso 3 vezes por padrão.
-O mod também abre sozinho uma janela de novidades com links promocionais.
+Two buttons in the floating chat menu fill in a ready-made message ("I use GBWhatsApp...") and send it to the contact, without confirmation.
+It carries links to the author's blog and Telegram.
+The "Bomb" button does this 3 times by default.
+The mod also opens a news window with promotional links on its own.
 
-### 6. Falsificação de identidade
+### 6. Identity spoofing
 
-O app finge ter a assinatura, o pacote e a loja de origem do WhatsApp oficial, inclusive no pedido de verificação de integridade do Google.
-O WhatsApp declara que apps não oficiais violam seus termos, então **sua conta pode ser banida**.
+The app pretends to have the signature, package and install source of the official WhatsApp, including in Google's integrity check request.
+WhatsApp states that unofficial apps violate its terms, so **your account can be banned**.
 
-### 7. Permissões ampliadas
+### 7. Extra permissions
 
-Ausentes no WhatsApp oficial comparado:
+Absent from the official WhatsApp we compared:
 
-| Permissão | O que permite |
+| Permission | What it allows |
 |---|---|
-| `MANAGE_EXTERNAL_STORAGE` | Acesso amplo aos arquivos do aparelho |
-| `SYSTEM_ALERT_WINDOW` | Desenhar sobre outros apps |
-| `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS` | Pedir para continuar ativo em segundo plano |
-| `KILL_BACKGROUND_PROCESSES` | Encerrar processos de outros apps |
-| `USE_EXACT_ALARM` | Criar alarmes exatos |
+| `MANAGE_EXTERNAL_STORAGE` | Broad access to the files on the device |
+| `SYSTEM_ALERT_WINDOW` | Drawing over other apps |
+| `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS` | Asking to stay active in the background |
+| `KILL_BACKGROUND_PROCESSES` | Closing processes of other apps |
+| `USE_EXACT_ALARM` | Creating exact alarms |
 
-### 8. Componentes abertos a outros apps
+### 8. Components open to other apps
 
-As configurações do mod e os receptores de mensagens automáticas e de backup podem ser acionados por outros apps, sem exigir permissão.
-Seis componentes do WhatsApp ficaram protegidos por permissões com o nome antigo, que este app não define.
-Não testamos se isso é explorável.
+The mod's settings and the auto-message and backup receivers can be triggered by other apps, with no permission required.
+Six WhatsApp components were left protected by permissions with the old name, which this app does not define.
+We did not test whether this is exploitable.
 
-### 9. Tradução
+### 9. Translation
 
-O texto que você manda traduzir vai para o Yandex ou o Google.
+The text you ask to translate goes to Yandex or Google.
 
-### 10. Telemetria
+### 10. Telemetry
 
-O mod tem envio de relatórios de falha.
-O app também envia estatísticas de uso, eventos de análise e métricas de desempenho à Meta, código que vem do próprio WhatsApp.
+The mod uploads crash reports.
+The app also sends usage statistics, analytics events and performance metrics to Meta, in code that comes from WhatsApp itself.
 
-### 11. Lentidão
+### 11. Slowness
 
-| Causa | GB original | Versão limpa |
+| Cause | Original GB | Clean version |
 |---|---|---|
-| Arquivos de código cobertos por um perfil de compilação válido | 0 de 17 | 17 de 17 |
-| Funções que repetem a busca do mesmo ícone ou texto | 4 | 0 |
-| Pontos do código que gravam em disco e travam a tela ao abrir uma conversa | 3 | 0 |
-| Alarmes por dia, depois de ligar o celular, sem nenhuma mensagem agendada | 1.440 | 0 |
-| Animações sem fim em cada mídia recebida e não baixada | 1 | 0 |
+| Code files covered by a valid compile profile | 0 of 17 | 17 of 17 |
+| Functions that repeat the lookup of the same icon or text | 4 | 0 |
+| Places in the code that write to disk and block the screen when a chat opens | 3 | 0 |
+| Alarms per day, after the phone boots, with no scheduled message | 1,440 | 0 |
+| Endless animations on each received media not yet downloaded | 1 | 0 |
 
-São contagens feitas no APK; o ganho em tempo, fluidez e bateria não foi medido.
+These are counts made in the APK, not time. Only the app launch was timed: see the [changelog](CHANGELOG.md).
 
-### 12. Rotina que apaga os dados do app
+### 12. Routine that erases the app's data
 
-Se o código do mod for adulterado de certas formas, uma armadilha apaga todos os dados do app 5 minutos depois, inclusive as conversas.
-Ela não era acionada na v3, e na v4 foi desativada.
+If the mod's code is tampered with in certain ways, a trap erases all of the app's data 5 minutes later, chats included.
+It was not triggered in v3, and v4 disabled it.
 
-## O que parece espionagem, mas não é
+## What looks like spying but is not
 
-- Ler mensagens apagadas e nomes de contatos: é o aviso de mensagem apagada, sem envio encontrado.
-- Interceptar mídia de visualização única: é a função de rever e baixar.
-- Acessar a área de transferência: é copiar legendas e textos de status.
-- Trocar o identificador do Android: gera um valor aleatório no lugar do real.
+- Reading deleted messages and contact names: it is the deleted message notice, with no upload found.
+- Intercepting view-once media: it is the feature to view again and download.
+- Accessing the clipboard: it copies captions and status texts.
+- Replacing the Android identifier: it generates a random value in place of the real one.
 
-## Versão limpa
+## Clean version
 
-| Versão | SHA-256 | Edições | Testada em aparelho |
+What changed in each version is in the [**changelog**](CHANGELOG.md).
+
+| Version | SHA-256 | Edits | Tested on a device (moto g54, Android 15) |
 |---|---|---|---|
-| **v7** (em teste) | `ed5f27c6cfaf9cfcea9a89fa6cb3b8a01015915b01a27f117b621e88801be238` | 341 em 20 dos 20.004 arquivos ([lista](build/changes-v7.json)) | Sim, em um moto g54 com Android 15: instalada por cima da v6, abriu na tela principal dezenas de vezes sem falhas e sem perder dados; conversas, configurações e uso prolongado não testados |
-| **v6** (atual) | `917bc07239a1712fff300fee89404b416426a727bf66496c44dabdaf7d56d6af` | 312 em 19 dos 20.004 arquivos ([lista](build/changes-v6.json)) | Sim, em um moto g54 com Android 15: instalada por cima da v5, abriu na tela principal sem falhas e sem pedir nova conexão; abertura medida; conversas e uso prolongado não testados |
-| v5 | `c598fb929f8dff1b40036d89fa3d02a36324a360312b4bc3dcd0bf241959e972` | 174 em 18 dos 20.004 arquivos ([lista](build/changes-v5.json)) | Sim, em um moto g54 com Android 15: instalada por cima da v4, abriu na tela principal sem falhas e sem pedir nova conexão; ganho de desempenho, botão de limpeza e uso prolongado não testados |
-| v4 | `4624b8875812eba389c049d9535e0ff38e7da2922ae290b3dd004ba571f95dc7` | 167 em 17 dos 20.004 arquivos ([lista](build/changes-v4.json)) | Sim, em um moto g54 com Android 15: instalada por cima da v3, abriu na tela principal sem falhas e sem pedir nova conexão; uso prolongado não testado |
-| v3 | `6e7b2eb8a49dcd3112113795aa9310c64799ea51c02d0152fbc92e7c74b7646e` | 116 em 13 arquivos ([lista](build/changes-v3.json)) | Sim: moto g54, Android 15, cerca de 2 minutos de uso sem travar |
+| **v7** (current) | `ed5f27c6cfaf9cfcea9a89fa6cb3b8a01015915b01a27f117b621e88801be238` | 341 in 20 of the 20,004 files ([list](build/changes-v7.json)) | Installed over v6, data kept, opened the home screen dozens of times without crashing. Chats, settings and prolonged use not tested |
+| v6 | `917bc07239a1712fff300fee89404b416426a727bf66496c44dabdaf7d56d6af` | 312 in 19 files ([list](build/changes-v6.json)) | Installed over v5, opened without crashing or asking to link again; launch timed. Chats and prolonged use not tested |
+| v5 | `c598fb929f8dff1b40036d89fa3d02a36324a360312b4bc3dcd0bf241959e972` | 174 in 18 files ([list](build/changes-v5.json)) | Installed over v4, opened without crashing or asking to link again. Performance gain, cleanup button and prolonged use not tested |
+| v4 | `4624b8875812eba389c049d9535e0ff38e7da2922ae290b3dd004ba571f95dc7` | 167 in 17 files ([list](build/changes-v4.json)) | Installed over v3, opened without crashing or asking to link again. Prolonged use not tested |
+| v3 | `6e7b2eb8a49dcd3112113795aa9310c64799ea51c02d0152fbc92e7c74b7646e` | 116 in 13 files ([list](build/changes-v3.json)) | About 2 minutes of use without crashing |
 
-A v6, a v5, a v4 e a v3 estão na aba **Releases**. A v7 ainda não foi publicada.
+All five are in [**Releases**](https://github.com/YuukiFST/gbwhatsapp-exposed/releases).
 
-O que a v7 muda:
+- v3 to v7 share the same signature: each installs over the other without losing data, which also lets you go back.
+- They do not install over the original GB, because the signature changed. Save your chats before uninstalling it.
+- The ban risk remains.
+- The manual backup still has no password.
 
-- **Retirado a pedido do dono:** o menu flutuante das conversas (bomba de mensagens, coração, "obrigado" e texto grande) e os efeitos de emoji caindo e ao tocar. As opções desses efeitos continuam nas configurações, mas não fazem nada.
-- **Bateria:** mesmo desligados, os efeitos de emoji redesenhavam uma camada invisível a cada 50 ms. O ganho não foi medido.
-- **Conversas e listas:** saiu trabalho repetido a cada tecla, a cada linha que sai da lista e a cada redesenho da barra inferior. O ganho não foi medido.
-- **Abertura do app:** a conexão da loja de temas e um banco de dados sem uso não são mais criados na partida. O tempo de abertura não mudou além da margem de erro: mediana de 675 ms na v6 e 646 ms na v7.
-- **Loja de temas:** passa a se identificar de outra forma e pode ser recusada pelo servidor.
+## If you use GBWhatsApp
 
-O que a v6 muda:
+1. Save what you need and register your number in the official WhatsApp. It is the safest option.
+2. Delete the `GBBackups` folder from the phone.
+3. Review "Linked devices" and turn on two-step verification.
+4. Do not install "updates" received by link.
 
-- **Abertura do app:** com o app fechado, a tela inicial passou de 697 para 662 ms (mediana, moto g54), cerca de 5% mais rápida. Nenhuma função foi retirada.
-- **Abertura das conversas:** saiu trabalho que era feito e jogado fora a cada conversa. Esse ganho não foi medido.
+## Contents
 
-O que a v5 muda:
-
-- **Rolagem das mensagens:** cada mensagem que entrava na tela iniciava uma animação vazia, que atrapalhava o reaproveitamento dos balões.
-- **Memória:** uma tela inicial antiga podia ficar presa, e o limite dos caches de imagem era o dobro do usado no app oficial.
-- **Botão "Limpar cache"** (configurações do GB > Limpeza de resíduos): apaga o cache e os logs, sem tocar em conversas, mídias, backups ou conexão. Antes se chamava "Limpar registros" e apagava só os logs.
-
-- **A v3 tem um defeito, corrigido na v4:** opções do GB por contato, como papel de parede e privacidade por conversa, podiam não reconhecer a conversa aberta.
-- A v3, a v4, a v5, a v6 e a v7 têm a mesma assinatura: uma instala por cima da outra, sem perder dados, e isso permite voltar.
-- Não instala por cima do GB original, porque a assinatura mudou. Salve suas conversas antes de desinstalar.
-- O risco de banimento continua.
-- O backup manual continua sem senha.
-
-## Se você usa o GBWhatsApp
-
-1. Salve o que precisa e registre seu número no WhatsApp oficial. É a opção mais segura.
-2. Apague a pasta `GBBackups` do celular.
-3. Revise "Aparelhos conectados" e ative a confirmação em duas etapas.
-4. Não instale "atualizações" recebidas por link.
-
-## Conteúdo
-
-| Caminho | O que é |
+| Path | What it is |
 |---|---|
-| [`research/report/RELATORIO.md`](research/report/RELATORIO.md) | Relatório técnico, com limites e indicadores |
-| [`GBWhatsApp-apresentacao.html`](GBWhatsApp-apresentacao.html) | Apresentação em 14 slides; baixe e abra no navegador |
-| [`research/scripts/`](research/scripts) | Scripts de análise e de geração da versão limpa |
-| [`research/evidence/`](research/evidence) | Endereços escondidos, diferenças de manifesto e perfil de compilação |
-| [`build/`](build) | Lista exata de cada alteração |
-| [`.perf/`](.perf) | Métricas de desempenho e controle de regressão |
+| [`CHANGELOG.md`](CHANGELOG.md) | What changed in each clean version |
+| [`research/report/REPORT.md`](research/report/REPORT.md) | Technical report, with limits and indicators |
+| [`GBWhatsApp-presentation.html`](GBWhatsApp-presentation.html) | 14-slide presentation; download it and open it in a browser |
+| [`research/scripts/`](research/scripts) | Scripts for the analysis and for building the clean version |
+| [`research/evidence/`](research/evidence) | Hidden addresses, manifest differences and compile profile |
+| [`build/`](build) | Exact list of every change |
+| [`.perf/`](.perf) | Performance metrics and regression gate |
 
-O APK original e o código extraído não estão aqui.
-Projeto independente, sem ligação com o WhatsApp, a Meta ou os autores do mod.
+The original APK and the code extracted from it are not here.
+Independent project, not affiliated with WhatsApp, Meta or the authors of the mod.

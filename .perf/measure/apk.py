@@ -15,7 +15,7 @@ sys.path.insert(0, os.path.join(root, "research", "scripts"))
 from profile_check import read  # noqa: E402
 from profile_rules import Dex, parse  # noqa: E402
 
-path = os.environ.get("GB_APK") or sorted(glob.glob(os.path.join(root, "build", "*limpo-v*.apk")))[-1]
+path = os.environ.get("GB_APK") or sorted(glob.glob(os.path.join(root, "build", "GBWhatsApp_*-v*.apk")))[-1]
 out = {}
 with zipfile.ZipFile(path) as apk:
     _, body, dexes, o = read(apk)

@@ -1,14 +1,14 @@
-# Chave privada de assinatura: nunca publicar
+# Private signing key: never publish
 keys/
 *.p12
 *.jks
 senha*.txt
 
-# Acima do limite de 100 MB do GitHub: o APK limpo vai em Releases
+# Above GitHub's 100 MB limit: the clean APK goes in Releases
 *.apk
 *.idsig
 
-# Ferramentas baixadas e código extraído do app
+# Downloaded tools and code extracted from the app
 research/tools/
 research/samples/
 research/evidence/*
