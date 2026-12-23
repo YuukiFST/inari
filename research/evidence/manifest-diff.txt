@@ -1,0 +1,102 @@
+permissions added:
+  + android.permission.KILL_BACKGROUND_PROCESSES
+  + android.permission.MANAGE_EXTERNAL_STORAGE
+  + android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS
+  + android.permission.SYSTEM_ALERT_WINDOW
+  + android.permission.USE_EXACT_ALARM
+permissions removed:
+  - android.permission.RECEIVE_SMS
+components added (icon aliases omitted):
+  + ('activity', 'abu9aleh.clebersonjr.settings.ClebersonjrFancyActivity')
+  + ('activity', 'abu9aleh.clebersonjr.settings.ClebersonjrSmakerActivity')
+  + ('activity', 'abu9aleh.mas.block.BlockListActivity')
+  + ('activity', 'abu9aleh.mas.block.F.B')
+  + ('activity', 'abu9aleh.mas.home.QuickContact')
+  + ('activity', 'abu9aleh.mas.status.PembuatStatus')
+  + ('activity', 'abu9aleh.mas.status.TinjauanStatus')
+  + ('activity', 'abu9aleh.quickreply.QuickReplyActivity')
+  + ('activity', 'abu9aleh.snowfalling.xml.snow_xml')
+  + ('activity', 'com.acra.CrashReportActivity')
+  + ('activity', 'com.whatsapp.conversation.conversationslist.HiddenConversationsActivity')
+  + ('activity', 'com.whatsapp.newfeaturespromo.cta.NewFeaturesPromoGroupStatusPickerActivity')
+  + ('activity', 'com.whatsapp.newfeaturespromo.cta.NewFeaturesPromoScheduleChatPickerActivity')
+  + ('activity', 'com.whatsapp.yo.ChatGenSingle')
+  + ('activity', 'com.whatsapp.yo.MediaPreviewActivity')
+  + ('activity', 'com.whatsapp.yo.autoschedreply.AddMessage')
+  + ('activity', 'com.whatsapp.yo.autoschedreply.AutoMsg')
+  + ('activity', 'com.whatsapp.yo.autoschedreply.Auto_message')
+  + ('activity', 'com.whatsapp.yo.autoschedreply.EditMessage')
+  + ('activity', 'com.whatsapp.yo.autoschedreply.ListMessages')
+  + ('activity', 'com.whatsapp.yo.massmsger.MassSender')
+  + ('activity', 'com.whatsapp.yo.massmsger.SavedCollections')
+  + ('activity', 'com.whatsapp.yo.x.rlf')
+  + ('activity', 'com.whatsapp.youbasha.ui.YoSettings.Abo_Saleh_Clear')
+  + ('activity', 'com.whatsapp.youbasha.ui.YoSettings.Abo_Saleh_Effect')
+  + ('activity', 'com.whatsapp.youbasha.ui.YoSettings.Abo_Saleh_Effects')
+  + ('activity', 'com.whatsapp.youbasha.ui.YoSettings.Abo_Saleh_Not')
+  + ('activity', 'com.whatsapp.youbasha.ui.YoSettings.Abo_Saleh_media')
+  + ('activity', 'com.whatsapp.youbasha.ui.YoSettings.About')
+  + ('activity', 'com.whatsapp.youbasha.ui.YoSettings.AllSettings')
+  + ('activity', 'com.whatsapp.youbasha.ui.YoSettings.BackupRestore')
+  + ('activity', 'com.whatsapp.youbasha.ui.YoSettings.BasePreferenceActivity')
+  + ('activity', 'com.whatsapp.youbasha.ui.YoSettings.BaseSettingsActivity')
+  + ('activity', 'com.whatsapp.youbasha.ui.YoSettings.Convo')
+  + ('activity', 'com.whatsapp.youbasha.ui.YoSettings.ConvoActionBar')
+  + ('activity', 'com.whatsapp.youbasha.ui.YoSettings.ConvoBubbleTicks')
+  + ('activity', 'com.whatsapp.youbasha.ui.YoSettings.ConvoEntry')
+  + ('activity', 'com.whatsapp.youbasha.ui.YoSettings.ConvoMore')
+  + ('activity', 'com.whatsapp.youbasha.ui.YoSettings.ConvoPicsInChat')
+  + ('activity', 'com.whatsapp.youbasha.ui.YoSettings.HideMedia')
+  + ('activity', 'com.whatsapp.youbasha.ui.YoSettings.Home')
+  + ('activity', 'com.whatsapp.youbasha.ui.YoSettings.HomeCalls')
+  + ('activity', 'com.whatsapp.youbasha.ui.YoSettings.HomeFAB')
+  + ('activity', 'com.whatsapp.youbasha.ui.YoSettings.HomeHeader')
+  + ('activity', 'com.whatsapp.youbasha.ui.YoSettings.HomeRows')
+  + ('activity', 'com.whatsapp.youbasha.ui.YoSettings.HomeStatus')
+  + ('activity', 'com.whatsapp.youbasha.ui.YoSettings.SecPrivacy')
+  + ('activity', 'com.whatsapp.youbasha.ui.YoSettings.Support')
+  + ('activity', 'com.whatsapp.youbasha.ui.YoSettings.Themes')
+  + ('activity', 'com.whatsapp.youbasha.ui.YoSettings.Universal')
+  + ('activity', 'com.whatsapp.youbasha.ui.YoSettings.UniversalColors')
+  + ('activity', 'com.whatsapp.youbasha.ui.YoSettings.UniversalSettings')
+  + ('activity', 'com.whatsapp.youbasha.ui.YoSettings.UniversalStyle')
+  + ('activity', 'com.whatsapp.youbasha.ui.YoSettings.Updates')
+  + ('activity', 'com.whatsapp.youbasha.ui.YoSettings.YoWAWidget')
+  + ('activity', 'com.whatsapp.youbasha.ui.activity.CallsPrivacy')
+  + ('activity', 'com.whatsapp.youbasha.ui.activity.ContactsPicker')
+  + ('activity', 'com.whatsapp.youbasha.ui.activity.CustomList')
+  + ('activity', 'com.whatsapp.youbasha.ui.activity.RestartAppActivity')
+  + ('activity', 'com.whatsapp.youbasha.ui.activity.VoiceNoteSounds')
+  + ('activity', 'com.whatsapp.youbasha.ui.lockV2.locktypes.Fingerprint')
+  + ('activity', 'com.whatsapp.youbasha.ui.lockV2.locktypes.Pattern')
+  + ('activity', 'com.whatsapp.youbasha.ui.lockV2.locktypes.Pin')
+  + ('activity', 'com.whatsapp.youbasha.ui.themeserver.OnThemesActivity')
+  + ('activity', 'com.whatsapp.youbasha.ui.themeserver.SingleItemView')
+  + ('activity', 'rc.whatsapp.dialog.DialogAdd')
+  + ('receiver', 'com.whatsapp.yo.FMBackupReceiver')
+  + ('receiver', 'com.whatsapp.yo.WidgetProvider')
+  + ('receiver', 'com.whatsapp.yo.autoschedreply.Receiver')
+  + ('service', 'com.whatsapp.messaging.service.YoHiddenService')
+components removed:
+  - ('activity', 'com.whatsapp.dobverification.agetimelock.VpcRequiredTimelockActivity')
+  - ('activity', 'com.whatsapp.metaai.engagementboost.AskMetaAiTextActionActivity')
+  - ('activity', 'com.whatsapp.registration.simbinding.ui.RegistrationSimBindingWarningActivity')
+  - ('activity', 'com.whatsapp.settings.notifications.NotificationAdvancedSettingsActivity')
+  - ('activity', 'com.whatsapp.status.playback.ChannelStatusArchiveActivity')
+  - ('activity', 'com.whatsapp.vpc.teen.ui.VpcTeenActivity')
+  - ('activity-alias', 'com.whatsapp.metaai.engagementboost.AskMetaAiTextAction')
+  - ('receiver', 'com.whatsapp.productinfra.status.scheduled.ScheduledStatusAlarmPermissionReceiver')
+  - ('receiver', 'com.whatsapp.productinfra.status.scheduled.ScheduledStatusPublishAlarmReceiver')
+  - ('service', 'com.whatsapp.metaai.engagementboost.AskMetaAiTileService')
+exported changed:
+  ~ ('activity', 'com.whatsapp.settings.ui.chats.SettingsChat'): None -> true
+application attributes:
+  ~ dataExtractionRules: @xml/APKTOOL_RENAMED_0x7f180006 -> @xml/xml0006
+  ~ extractNativeLibs: false -> true
+  ~ fullBackupContent: @xml/APKTOOL_RENAMED_0x7f180003 -> @xml/xml0003
+  ~ hardwareAccelerated: @bool/APKTOOL_RENAMED_0x7f05000a -> @bool/notification_large_icon_height
+  ~ label: @string/APKTOOL_RENAMED_0x7f126434 -> @string/yoShareSbj
+  ~ largeHeap: false -> true
+  ~ networkSecurityConfig: @xml/APKTOOL_RENAMED_0x7f18000b -> @xml/xml000b
+  ~ theme: @style/APKTOOL_RENAMED_0x7f15050c -> @style/style050a
+  ~ vmSafeMode: @bool/APKTOOL_RENAMED_0x7f050004 -> @bool/compat_notification_large_icon_max_height

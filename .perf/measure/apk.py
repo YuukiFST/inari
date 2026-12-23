@@ -1,0 +1,65 @@
+"""Count performance facts of an APK without running it. Prints one JSON line.
+
+Usage: python -I .perf/measure/apk.py   (GB_APK selects the file; default is the newest clean build)
+"""
+import glob
+import json
+import os
+import struct
+import subprocess
+import sys
+import zipfile
+
+root = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+sys.path.insert(0, os.path.join(root, "research", "scripts"))
+from profile_check import read  # noqa: E402
+from profile_rules import Dex, parse  # noqa: E402
+
+path = os.environ.get("GB_APK") or sorted(glob.glob(os.path.join(root, "build", "*limpo-v*.apk")))[-1]
+out = {}
+with zipfile.ZipFile(path) as apk:
+    _, body, dexes, o = read(apk)
+    valid = compiled = 0
+    for d, hot, *_ in parse(body, dexes, o):
+        name = d["name"].split("!")[-1]
+        if apk.getinfo(name).CRC == d["crc"]:
+            valid += 1
+            compiled += len(hot & set(Dex(apk.read(name)).code))
+    dex = Dex(apk.read("classes17.dex"))
+code = {}
+for i, at in dex.code.items():
+    size = struct.unpack_from("<I", dex.d, at + 12)[0]
+    code.setdefault(dex.methods[i][:2], []).append(dex.d[at + 16:at + 16 + 2 * size])
+    code[dex.methods[i]] = code[dex.methods[i][:2]][-1:]
+index = lambda cls, name: [i for i, m in enumerate(dex.methods) if m[:2] == (cls, name)]
+
+
+def calls(owner, cls, name):
+    """Count invoke instructions in owner that target cls->name (35c format)."""
+    ids, total = index(cls, name), 0
+    for insns in code[owner]:
+        for o in range(0, len(insns) - 5, 2):
+            total += insns[o] in range(0x6E, 0x73) and struct.unpack_from("<H", insns, o + 2)[0] in ids
+    return total
+
+
+YO, SHP = "Lcom/whatsapp/yo/yo;", "Lcom/whatsapp/yo/shp;"
+helpers = [("Labu9aleh/mas/utils/Tools;", "getResource"), ("Labu9aleh/araclar/Tools;", "getResource"),
+           ("Labu9aleh/clebersonjr/tools/tools;", "getResource"), (YO, "getResID")]
+out["valid_profile_dex"] = valid
+out["precompiled_methods"] = compiled
+# 1 when opening the home screen asks the app to install the profile, 0 when only adb or a store can.
+out["profile_self_install"] = calls((YO, "cup"), "Landroid/content/Context;", "sendBroadcast")
+out["uncached_lookup_helpers"] = sum(calls(h, "Landroid/content/res/Resources;", "getIdentifier") > 0 for h in helpers)
+out["blocking_writes_per_chat"] = calls((YO, "setCurr_sJid"), SHP, "setStringPriv")
+live = lambda *key: sum(b[:2] != b"\x0e\0" for b in code[key])
+out["hidden_web_loaders"] = sum(
+    live("Lcom/mod/libs/TTR;", name, "(Landroid/content/Context;)V") for name in ("FreeMem", "ClearCache"))
+out["daily_auto_backups"] = live("Lcom/whatsapp/yo/FMBackupReceiver;", "onReceive")
+tree = subprocess.run([os.path.join(root, "research/tools/bt/android-16/aapt2.exe"), "dump", "xmltree", "--file",
+                       "AndroidManifest.xml", path], capture_output=True, text=True, encoding="utf-8", check=True).stdout
+receiver = next(e for e in tree.split("E: ") if '"com.whatsapp.yo.autoschedreply.Receiver"' in e)
+enabled = next(l for l in receiver.splitlines() if ":enabled" in l)
+out["boot_wakeups_per_day"] = 24 * 60 if enabled.strip().endswith("true") else 0
+out["apk_kb"] = round(os.path.getsize(path) / 1024)
+print(json.dumps(out))

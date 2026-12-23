@@ -1,0 +1,229 @@
+[
+ {
+  "file": "AndroidManifest.xml",
+  "target": "com.whatsapp.settings.ui.chats.SettingsChat",
+  "old": "exported=true",
+  "new": "exported=false",
+  "reason": "reachable by other apps"
+ },
+ {
+  "file": "AndroidManifest.xml",
+  "target": "com.whatsapp.youbasha.ui.YoSettings.AllSettings",
+  "old": "exported=true",
+  "new": "exported=false",
+  "reason": "reachable by other apps"
+ },
+ {
+  "file": "AndroidManifest.xml",
+  "target": "com.acra.CrashReportActivity",
+  "old": "exported=true",
+  "new": "exported=false",
+  "reason": "reachable by other apps"
+ },
+ {
+  "file": "AndroidManifest.xml",
+  "target": "com.whatsapp.yo.autoschedreply.Receiver",
+  "old": "exported=true",
+  "new": "exported=false",
+  "reason": "reachable by other apps"
+ },
+ {
+  "file": "AndroidManifest.xml",
+  "target": "com.whatsapp.yo.FMBackupReceiver",
+  "old": "exported=true",
+  "new": "exported=false",
+  "reason": "reachable by other apps"
+ },
+ {
+  "file": "classes17.dex",
+  "target": "Labu9aleh/mas/acra/sender/GoogleFormSender;->send(Labu9aleh/mas/acra/collector/CrashReportData;)V",
+  "offset": 1805652,
+  "old": "5495ee01",
+  "new": "0e000000",
+  "reason": "crash report upload"
+ },
+ {
+  "file": "classes17.dex",
+  "target": "Labu9aleh/mas/acra/sender/HttpSender;->send(Labu9aleh/mas/acra/collector/CrashReportData;)V",
+  "offset": 1807008,
+  "old": "1203",
+  "new": "0e00",
+  "reason": "crash report upload"
+ },
+ {
+  "file": "classes17.dex",
+  "target": "Labu9aleh/mas/updater/UpdateHandler;->A01()Lorg/json/JSONObject;",
+  "offset": 1965508,
+  "old": "22000612",
+  "new": "12001100",
+  "reason": "remote update banner"
+ },
+ {
+  "file": "classes17.dex",
+  "target": "Labu9aleh/mas/updater/dialogs/ChannelAlertDialog;->A01()Lorg/json/JSONObject;",
+  "offset": 1966452,
+  "old": "22000612",
+  "new": "12001100",
+  "reason": "remote channel promotion"
+ },
+ {
+  "file": "classes17.dex",
+  "target": "Lcom/abu9alehB58/Update;->doInBackground([Ljava/lang/String;)Ljava/lang/String;",
+  "offset": 2549456,
+  "old": "2200e70d",
+  "new": "12001100",
+  "reason": "remote update page"
+ },
+ {
+  "file": "classes17.dex",
+  "target": "Lcom/abu9alehB58/Update;->onPostExecute(Ljava/lang/String;)V",
+  "offset": 2549684,
+  "old": "54607c1a",
+  "new": "0e000000",
+  "reason": "remote update page"
+ },
+ {
+  "file": "classes17.dex",
+  "target": "Lcom/mod/libs/TAd;->InitAds()V",
+  "offset": 2667272,
+  "old": "6e10144a0200",
+  "new": "0e0000000000",
+  "reason": "hidden ad/traffic WebViews"
+ },
+ {
+  "file": "classes17.dex",
+  "target": "Lcom/mod/libs/TTR$x;->InitAdInter()V",
+  "offset": 2690164,
+  "old": "5441971e",
+  "new": "0e000000",
+  "reason": "hidden ad/traffic WebViews"
+ },
+ {
+  "file": "classes17.dex",
+  "target": "Lcom/mod/libs/TTR;->ClearCache(Landroid/content/Context;)V",
+  "offset": 2691816,
+  "old": "1208",
+  "new": "0e00",
+  "reason": "hidden ad/traffic WebViews"
+ },
+ {
+  "file": "classes17.dex",
+  "target": "Lcom/mod/libs/TTR;->FreeMem(Landroid/content/Context;)V",
+  "offset": 2693300,
+  "old": "6200a31e",
+  "new": "0e000000",
+  "reason": "hidden ad/traffic WebViews"
+ },
+ {
+  "file": "classes17.dex",
+  "target": "Lcom/mod/libs/TTR;->InstallApkRooted(Ljava/lang/String;)V",
+  "offset": 2702888,
+  "old": "6e20114d8700",
+  "new": "0e0000000000",
+  "reason": "unused root install capability"
+ },
+ {
+  "file": "classes17.dex",
+  "target": "Lcom/mod/libs/TTR;->SendSMS(Ljava/lang/String;Ljava/lang/String;)V",
+  "offset": 2704340,
+  "old": "1202",
+  "new": "0e00",
+  "reason": "unused SMS capability"
+ },
+ {
+  "file": "classes17.dex",
+  "target": "Lcom/whatsapp/yo/FMBackupReceiver;->a(Landroid/content/Context;)V",
+  "offset": 2792720,
+  "old": "7100e4600000",
+  "new": "0e0000000000",
+  "reason": "automatic unencrypted backup"
+ },
+ {
+  "file": "classes17.dex",
+  "target": "Lcom/whatsapp/yo/FMBackupReceiver;->onReceive(Landroid/content/Context;Landroid/content/Intent;)V",
+  "offset": 2792828,
+  "old": "1a00f93a",
+  "new": "0e000000",
+  "reason": "automatic unencrypted backup"
+ },
+ {
+  "file": "classes17.dex",
+  "target": "Lcom/whatsapp/yo/c0;->doInBackground([Ljava/lang/Object;)Ljava/lang/Object;",
+  "offset": 2841752,
+  "old": "1f05a412",
+  "new": "12001100",
+  "reason": "remote announcements"
+ },
+ {
+  "file": "classes17.dex",
+  "target": "Lcom/whatsapp/yo/j1;->doInBackground([Ljava/lang/Object;)Ljava/lang/Object;",
+  "offset": 3004736,
+  "old": "1f07a412",
+  "new": "12001100",
+  "reason": "remote update link and forced restart"
+ },
+ {
+  "file": "classes17.dex",
+  "target": "Lcom/whatsapp/youbasha/task/devMsg;->doInBackground([Ljava/lang/Void;)Ljava/lang/Void;",
+  "offset": 3119260,
+  "old": "1a04b735",
+  "new": "12001100",
+  "reason": "remote developer messages"
+ },
+ {
+  "file": "lib/arm64-v8a/libstub.so",
+  "target": "https://masmods.com/up",
+  "new": "https://mas.invalid/up",
+  "count": 1,
+  "reason": "dormant remote channel"
+ },
+ {
+  "file": "lib/arm64-v8a/libstub.so",
+  "target": "mods.com/stop",
+  "new": ".invalid/stop",
+  "count": 1,
+  "reason": "dormant remote channel"
+ },
+ {
+  "file": "lib/arm64-v8a/libstub.so",
+  "target": "https://upfileapp.9aleh.com/",
+  "new": "https://upfileapp-9.invalid/",
+  "count": 2,
+  "reason": "dormant remote channel"
+ },
+ {
+  "file": "lib/arm64-v8a/libstub.so",
+  "target": "6D61736D6F64732E636F6D2F6D61736777",
+  "new": "6D61732E696E76616C69642F6D61736777",
+  "count": 1,
+  "reason": "dormant remote channel"
+ },
+ {
+  "file": "lib/armeabi-v7a/libstub.so",
+  "target": "https://masmods.com/up",
+  "new": "https://mas.invalid/up",
+  "count": 1,
+  "reason": "dormant remote channel"
+ },
+ {
+  "file": "lib/armeabi-v7a/libstub.so",
+  "target": "mods.com/stop",
+  "new": ".invalid/stop",
+  "count": 1,
+  "reason": "dormant remote channel"
+ },
+ {
+  "file": "lib/armeabi-v7a/libstub.so",
+  "target": "https://upfileapp.9aleh.com/",
+  "new": "https://upfileapp-9.invalid/",
+  "count": 2,
+  "reason": "dormant remote channel"
+ },
+ {
+  "file": "lib/armeabi-v7a/libstub.so",
+  "target": "6D61736D6F64732E636F6D2F6D61736777",
+  "new": "6D61732E696E76616C69642F6D61736777",
+  "count": 1,
+  "reason": "dormant remote channel"
+ }
+]

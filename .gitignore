@@ -1,0 +1,19 @@
+# Chave privada de assinatura: nunca publicar
+keys/
+*.p12
+*.jks
+senha*.txt
+
+# Acima do limite de 100 MB do GitHub: o APK limpo vai em Releases
+*.apk
+*.idsig
+
+# Ferramentas baixadas e código extraído do app
+research/tools/
+research/samples/
+research/evidence/*
+!research/evidence/hidden-urls.tsv
+!research/evidence/manifest-diff.txt
+!research/evidence/mod-entrypoints.tsv
+!research/evidence/perf/
+__pycache__/

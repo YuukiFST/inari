@@ -1,0 +1,78 @@
+{
+  "profile": "static",
+  "metrics": [
+    {
+      "id": "compile.valid_profile_dex",
+      "command": "python -I .perf/measure/apk.py",
+      "pick": "valid_profile_dex",
+      "unit": "files",
+      "better": "higher",
+      "stable": true
+    },
+    {
+      "id": "compile.precompiled_methods",
+      "command": "python -I .perf/measure/apk.py",
+      "pick": "precompiled_methods",
+      "unit": "methods",
+      "better": "higher",
+      "stable": true
+    },
+    {
+      "id": "compile.profile_self_install",
+      "command": "python -I .perf/measure/apk.py",
+      "pick": "profile_self_install",
+      "unit": "triggers",
+      "better": "higher",
+      "stable": true
+    },
+    {
+      "id": "ui.uncached_lookup_helpers",
+      "command": "python -I .perf/measure/apk.py",
+      "pick": "uncached_lookup_helpers",
+      "unit": "helpers",
+      "better": "lower",
+      "stable": true
+    },
+    {
+      "id": "chat_open.blocking_writes",
+      "command": "python -I .perf/measure/apk.py",
+      "pick": "blocking_writes_per_chat",
+      "unit": "writes",
+      "better": "lower",
+      "stable": true
+    },
+    {
+      "id": "idle.boot_wakeups_per_day",
+      "command": "python -I .perf/measure/apk.py",
+      "pick": "boot_wakeups_per_day",
+      "unit": "wakeups",
+      "better": "lower",
+      "stable": true
+    },
+    {
+      "id": "idle.daily_auto_backups",
+      "command": "python -I .perf/measure/apk.py",
+      "pick": "daily_auto_backups",
+      "unit": "jobs",
+      "better": "lower",
+      "stable": true
+    },
+    {
+      "id": "ui.hidden_web_loaders",
+      "command": "python -I .perf/measure/apk.py",
+      "pick": "hidden_web_loaders",
+      "unit": "loaders",
+      "better": "lower",
+      "stable": true
+    },
+    {
+      "id": "apk.size_kb",
+      "command": "python -I .perf/measure/apk.py",
+      "pick": "apk_kb",
+      "unit": "KB",
+      "better": "lower",
+      "stable": true,
+      "tolerance": 0.001
+    }
+  ]
+}

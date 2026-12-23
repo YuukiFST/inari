@@ -1,0 +1,163 @@
+{
+  "buckets": {
+    "stable": {
+      "env": "machine-independent",
+      "metrics": {
+        "apk.size_kb": {
+          "better": "lower",
+          "date": "2026-12-22T23:32:14.772Z",
+          "first": {
+            "date": "2026-12-22T23:32:11.779Z",
+            "median": 162637,
+            "noise": 0,
+            "ref": "no-git"
+          },
+          "median": 162277,
+          "noise": 0,
+          "ref": "no-git",
+          "samples": [
+            162277
+          ],
+          "unit": "KB"
+        },
+        "chat_open.blocking_writes": {
+          "better": "lower",
+          "date": "2026-12-22T23:32:14.772Z",
+          "first": {
+            "date": "2026-12-22T23:32:11.779Z",
+            "median": 2,
+            "noise": 0,
+            "ref": "no-git"
+          },
+          "median": 0,
+          "noise": 0,
+          "ref": "no-git",
+          "samples": [
+            0
+          ],
+          "unit": "writes"
+        },
+        "compile.precompiled_methods": {
+          "better": "higher",
+          "date": "2026-12-22T23:32:14.772Z",
+          "first": {
+            "date": "2026-12-22T23:32:11.779Z",
+            "median": 0,
+            "noise": 0,
+            "ref": "no-git"
+          },
+          "median": 22058,
+          "noise": 0,
+          "ref": "no-git",
+          "samples": [
+            22058
+          ],
+          "unit": "methods"
+        },
+        "compile.profile_self_install": {
+          "better": "higher",
+          "date": "2026-12-22T23:32:14.772Z",
+          "first": {
+            "date": "2026-12-22T23:32:11.779Z",
+            "median": 0,
+            "noise": 0,
+            "ref": "no-git"
+          },
+          "median": 1,
+          "noise": 0,
+          "ref": "no-git",
+          "samples": [
+            1
+          ],
+          "unit": "triggers"
+        },
+        "compile.valid_profile_dex": {
+          "better": "higher",
+          "date": "2026-12-22T23:32:14.772Z",
+          "first": {
+            "date": "2026-12-22T23:32:11.779Z",
+            "median": 0,
+            "noise": 0,
+            "ref": "no-git"
+          },
+          "median": 17,
+          "noise": 0,
+          "ref": "no-git",
+          "samples": [
+            17
+          ],
+          "unit": "files"
+        },
+        "idle.boot_wakeups_per_day": {
+          "better": "lower",
+          "date": "2026-12-22T23:32:14.772Z",
+          "first": {
+            "date": "2026-12-22T23:32:11.779Z",
+            "median": 1440,
+            "noise": 0,
+            "ref": "no-git"
+          },
+          "median": 0,
+          "noise": 0,
+          "ref": "no-git",
+          "samples": [
+            0
+          ],
+          "unit": "wakeups"
+        },
+        "idle.daily_auto_backups": {
+          "better": "lower",
+          "date": "2026-12-22T23:32:14.772Z",
+          "first": {
+            "date": "2026-12-22T23:32:11.779Z",
+            "median": 1,
+            "noise": 0,
+            "ref": "no-git"
+          },
+          "median": 0,
+          "noise": 0,
+          "ref": "no-git",
+          "samples": [
+            0
+          ],
+          "unit": "jobs"
+        },
+        "ui.hidden_web_loaders": {
+          "better": "lower",
+          "date": "2026-12-22T23:32:14.772Z",
+          "first": {
+            "date": "2026-12-22T23:32:11.779Z",
+            "median": 2,
+            "noise": 0,
+            "ref": "no-git"
+          },
+          "median": 0,
+          "noise": 0,
+          "ref": "no-git",
+          "samples": [
+            0
+          ],
+          "unit": "loaders"
+        },
+        "ui.uncached_lookup_helpers": {
+          "better": "lower",
+          "date": "2026-12-22T23:32:14.772Z",
+          "first": {
+            "date": "2026-12-22T23:32:11.779Z",
+            "median": 4,
+            "noise": 0,
+            "ref": "no-git"
+          },
+          "median": 0,
+          "noise": 0,
+          "ref": "no-git",
+          "samples": [
+            0
+          ],
+          "unit": "helpers"
+        }
+      }
+    }
+  },
+  "version": 1
+}
