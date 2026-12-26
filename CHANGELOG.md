@@ -2,9 +2,9 @@
 
 Inari starts from GBWhatsApp Pro v27.21 with its ads, hidden pages, automatic backup and remote control removed. The [report](research/report/REPORT.md) lists each finding.
 
-## v8 (not released yet)
+## v8 (2026-12-26)
 
-The app is now called **Inari**, with its own icon, its own black theme and its own home, settings and contact screens. First version under this name. 1,407 edits in 347 files ([full list](build/changes-v8.json)).
+The app is now called **Inari**, with its own icon, its own black theme and its own home, settings and contact screens. First version under this name. 1,408 edits in 347 files ([full list](build/changes-v8.json)).
 
 **Changed**
 

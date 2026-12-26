@@ -31,7 +31,7 @@ Evidence: [technical report](research/report/REPORT.md). Other mods were not ana
 
 ## Install
 
-1. Install the APK from [Releases](https://github.com/YuukiFST/inari/releases) (first release coming soon). If you have GBWhatsApp, back up your chats and uninstall it first.
+1. Install the APK from [Releases](https://github.com/YuukiFST/inari/releases). If you have GBWhatsApp, back up your chats and uninstall it first.
 2. Open Inari and accept the terms. **Do not type your number.**
 3. Tap the three dots > **Link as companion device**.
 4. In the official WhatsApp: **Linked devices** > **Link a device**, and scan the code.
