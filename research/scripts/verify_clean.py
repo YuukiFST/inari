@@ -3,8 +3,12 @@
 Usage: python -I verify_clean.py <original.apk> <clean.apk> <changes.json>
 """
 import json
+import os
 import sys
 import zipfile
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from brand_edits import ASSETS  # noqa: E402
 
 original, clean, log_path = sys.argv[1:4]
 expected = {c["file"] for c in json.load(open(log_path, encoding="utf-8"))}
@@ -24,5 +28,7 @@ with zipfile.ZipFile(original) as a, zipfile.ZipFile(clean) as b:
     print("dates of DEX and signature entries", dates, "| signature files", sorted(SIGNATURE & after))
     kept = all(a.getinfo(n).compress_type == b.getinfo(n).compress_type for n in before & after - SIGNATURE)
     print("compression modes kept", kept)
-assert set(changed) == expected, f"unexpected difference: {set(changed) ^ expected}"
+added = {n for n in after - before if not n.startswith("META-INF/")}
+assert added <= {"classes18.dex", "assets/art-profile/baseline.prof", *ASSETS}, f"unexpected files: {added}"
+assert set(changed) | added == expected, f"unexpected difference: {(set(changed) | added) ^ expected}"
 print("OK: only the intended files changed")

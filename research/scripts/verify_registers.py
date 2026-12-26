@@ -12,6 +12,7 @@ import sys
 import zipfile
 
 sys.path.insert(0, __file__.replace("\\", "/").rsplit("/", 1)[0])
+from brand_edits import RENAMED  # noqa: E402
 from profile_rules import Dex, uleb  # noqa: E402
 
 UNDEF, PRIM, LOW, HIGH = "undefined", "primitive", "wide-low", "wide-high"
@@ -94,6 +95,10 @@ class Method:
     def run(self, static):
         starts, payloads = self.layout()
         tries = self.handlers()
+        for lo, hi, targets in tries:  # ART rejects the whole class if one of these falls inside an instruction
+            for at in (lo, hi, *targets):
+                if at not in starts and at not in payloads and at != self.size:
+                    self.fail(at, "try block or handler does not start or end on an instruction")
         state, r = [UNDEF] * self.regs, self.regs - self.ins
         for descriptor in ([] if static else [self.cls]) + arguments(self.proto):
             k = kind(descriptor)
@@ -323,6 +328,9 @@ if __name__ == "__main__":
                 continue
             old, dex = before.read(name), Dex(after.read(name))
             assert len(old) == len(dex.d), name
+            for was, now in RENAMED.items() if name == "classes17.dex" else ():
+                assert old.count(was.encode()) == 1, was
+                old = old.replace(was.encode(), now.encode())
             static = statics(dex.d)
             u16, u32 = (lambda o: struct.unpack_from("<H", dex.d, o)[0]), (lambda o: struct.unpack_from("<I", dex.d, o)[0])
             dex.fields = [(dex.types[u16(o)], dex.types[u16(o + 2)]) for o in range(u32(84), u32(84) + 8 * u32(80), 8)]

@@ -50,7 +50,7 @@ UI_SITES = {
          "whole message copied twice on each key")],
     # The database serves only "blue ticks after reply", and both switches of that option restart the app.
     (YO, "yo", "("): [
-        (0x66, "0000" * 18,
+        (0x6D, "0000" * 18,
          '1a00{idx:"yoBlueOnReply"}' "7110{Lcom/whatsapp/yo/shp;->getBooleanPriv(Ljava/lang/String;)}0000" "0a00" "38000c00"
          + GET_CTX + "0c00" "7110{Lcom/whatsapp/yo/a;->d(Landroid/content/Context;)}0000" "0c00" "69004623",
          "database opened at start for an option that is off"),

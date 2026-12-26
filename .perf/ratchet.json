@@ -10,6 +10,14 @@
       "stable": true
     },
     {
+      "id": "compile.android15_profile_dex",
+      "command": "python -I .perf/measure/apk.py",
+      "pick": "android15_profile_dex",
+      "unit": "files",
+      "better": "higher",
+      "stable": true
+    },
+    {
       "id": "compile.precompiled_methods",
       "command": "python -I .perf/measure/apk.py",
       "pick": "precompiled_methods",

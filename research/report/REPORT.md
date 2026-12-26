@@ -1,6 +1,7 @@
 # GBWhatsApp Pro v27.21: static security analysis
 
 Date: 2026-12-22. Audit of v3 and versions v4 to v7: 2026-12-23.
+From v8 on, the clean version is called Inari: that version changes the name, the icon, the theme, the default privacy options and the notification switch, and removes the theme store and colour pickers mentioned below.
 
 ## Summary
 
@@ -179,7 +180,7 @@ The metrics and the regression gate are in `.perf/`.
 
 ### v5: scrolling, memory and cleanup
 
-Built on 2026-12-23, SHA-256 `c598fb929f8dff1b40036d89fa3d02a36324a360312b4bc3dcd0bf241959e972`, 174 edits in 18 files (`build/changes-v5.json`).
+Built on 2026-12-23, SHA-256 `c598fb929f8dff1b40036d89fa3d02a36324a360312b4bc3dcd0bf241959e972`, 174 edits in 18 files (`build/changes-v5.json` in the git history).
 It was installed over v4 on the moto g54 and opened the home screen without crashing; the gain below is expected from reading the code, not measured.
 
 | Cause | v4 | v5 |
@@ -204,7 +205,7 @@ Turning it back on would bring back 68 of Meta's tasks, some of them for statist
 
 ### v6: launch
 
-Built on 2026-12-23, SHA-256 `917bc07239a1712fff300fee89404b416426a727bf66496c44dabdaf7d56d6af`, 312 edits in 19 files (`build/changes-v6.json`).
+Built on 2026-12-23, SHA-256 `917bc07239a1712fff300fee89404b416426a727bf66496c44dabdaf7d56d6af`, 312 edits in 19 files (`build/changes-v6.json` in the git history).
 It was installed over v5 on the moto g54, with the data kept, and opened the home screen without crashing.
 
 | Launch with the process ended, up to the home screen | v5 | v6 |
@@ -229,7 +230,7 @@ The gain when opening chats was not measured.
 
 ### v7: chats, lists and battery
 
-Built on 2026-12-23, SHA-256 `ed5f27c6cfaf9cfcea9a89fa6cb3b8a01015915b01a27f117b621e88801be238`, 341 edits in 20 files (`build/changes-v7.json`).
+Built on 2026-12-23, SHA-256 `ed5f27c6cfaf9cfcea9a89fa6cb3b8a01015915b01a27f117b621e88801be238`, 341 edits in 20 files (`build/changes-v7.json` in the git history).
 It was installed over v6 on the moto g54, with the data kept, and opened the home screen dozens of times without crashing.
 
 | Cause | v6 | v7 |
@@ -260,6 +261,24 @@ The theme store now uses the translation network client, and its server may refu
 The first build of v7 crashed at launch, because an edit read a private field of another class.
 It was never published.
 ART reports that only when the instruction runs, so `verify_registers.py` could not see it; `verify_access.py` now checks every new reference to the app's own code.
+
+### v8: Inari, compiled code and less background work
+
+Built on 2026-12-26, SHA-256 `d0968bfdbc6b5aeca9b13f32e3b49e17a6f230d10569adc14c82f2ead5bb725f`, 1,407 edits in 347 files (`build/changes-v8.json`).
+
+| Cause | v7 | v8 |
+|---|---|---|
+| Compile profile where Android 15 looks at install time | no | yes |
+| Methods compiled ahead of time | 22,687 | 24,090 |
+| Checks per second of what is on the home screen, for WhatsApp's statistics | 10 | 1 |
+| Database opened for each text message to look for automatic replies, with none set | 1 | 0 |
+| Decodes of the user's own photo per change of tab, for a hidden menu | 1 | 0 |
+| Databases opened at start that no code reads | 1 | 0 |
+
+These are counts made in the code. The alarm of the scheduled messages, which rings every minute once its screen was opened, now ends when the list is empty.
+
+The first item explains an old difference: Android 15 reads `assets/art-profile/baseline.prof` in format 015, and the APK only had `assets/dexopt/baseline.prof` in format 010.
+An installation by adb therefore left the app without compiled code until it had been used.
 
 ## Checked and not found
 
@@ -292,11 +311,10 @@ The criterion was to require collection and upload in the same flow.
 
 ## Clean version
 
-Current file: v7, SHA-256 `ed5f27c6cfaf9cfcea9a89fa6cb3b8a01015915b01a27f117b621e88801be238`.
-It has 341 edits in 20 of the 20,004 files, besides the new signature, which is the same since v3.
-Many of them are promotional texts, erased in every language.
-The exact list, with the content before and after, is in `build/changes-v7.json`; the changes in each version are explained in `CHANGELOG.md`.
-v3 to v6 remain available to allow going back; v1 and v2 are kept only as history.
+Current file: v8 (Inari), SHA-256 `d0968bfdbc6b5aeca9b13f32e3b49e17a6f230d10569adc14c82f2ead5bb725f`.
+It has 1,407 edits in 347 files, besides the new signature, which is the same since v3.
+The exact list, with the content before and after, is in `build/changes-v8.json`; what changed for the user is in `CHANGELOG.md`.
+v1 to v7 are no longer published; their lists of changes are in the git history.
 
 Neutralized in v1: hidden pages, automatic backup, remote updates and notices, the mod's crash reports, unused functions for SMS and root install, and five components open to other apps.
 Neutralized in v2: button that sends ads in the chat, default text of the "bomb", automatic news window, Telegram invitations, download menu and the share, download and update rows in the mod's settings.
@@ -388,7 +406,10 @@ python -I scripts/verify_registers.py <original.apk> <clean.apk>
 python -I scripts/verify_access.py <original.apk> <clean.apk>
 ```
 
-Any change in a DEX file invalidates the profile. To build a version: run `clean_apk.py` without a profile, create the profile of that APK with `profgen bin evidence/perf/rules.txt` and run `clean_apk.py` again with the profile folder.
+The name and the theme of Inari are in `scripts/brand_edits.py`, its own screens in `../brand/src` (compiled by `../brand/build_dex.sh`), and `../brand/render.py` draws the icon.
+The default privacy options, the notification switch, the removals and the v8 battery edits are in `scripts/feature_edits.py`; the settings are in `scripts/settings_edits.py` and the pause of the official app in `scripts/pause_edits.py`.
+
+Any change in a DEX file invalidates the profile. To build a version: run `clean_apk.py` without a profile, create the profile of that APK with `profgen bin evidence/perf/rules.txt`, once as `baseline.prof` and once with `--profile-format v0_1_5_s` as `baseline15.prof`, and run `clean_apk.py` again with the profile folder.
 
 ## References
 

@@ -12,10 +12,10 @@ import zipfile
 
 root = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 sys.path.insert(0, os.path.join(root, "research", "scripts"))
-from profile_check import read  # noqa: E402
+from profile_check import read, valid15  # noqa: E402
 from profile_rules import Dex, parse  # noqa: E402
 
-path = os.environ.get("GB_APK") or sorted(glob.glob(os.path.join(root, "build", "GBWhatsApp_*-v*.apk")))[-1]
+path = os.environ.get("GB_APK") or sorted(glob.glob(os.path.join(root, "build", "*-v*.apk")))[-1]
 out = {}
 with zipfile.ZipFile(path) as apk:
     _, body, dexes, o = read(apk)
@@ -25,6 +25,7 @@ with zipfile.ZipFile(path) as apk:
         if apk.getinfo(name).CRC == d["crc"]:
             valid += 1
             compiled += len(hot & set(Dex(apk.read(name)).code))
+    out["android15_profile_dex"] = valid15(apk) if "assets/art-profile/baseline.prof" in apk.namelist() else 0
     dex, main = Dex(apk.read("classes17.dex")), Dex(apk.read("classes.dex"))
     chat_layout = apk.read("res/layout/layout057a.xml")
 

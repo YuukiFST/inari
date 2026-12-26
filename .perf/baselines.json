@@ -105,20 +105,37 @@
           ],
           "unit": "animations"
         },
+        "compile.android15_profile_dex": {
+          "better": "higher",
+          "date": "2026-12-26T20:58:32.753Z",
+          "first": {
+            "date": "2026-12-26T20:58:32.753Z",
+            "median": 18,
+            "noise": 0,
+            "ref": "60730b9-dirty"
+          },
+          "median": 18,
+          "noise": 0,
+          "ref": "60730b9-dirty",
+          "samples": [
+            18
+          ],
+          "unit": "files"
+        },
         "compile.precompiled_methods": {
           "better": "higher",
-          "date": "2026-12-23T17:53:26.237Z",
+          "date": "2026-12-26T20:58:32.753Z",
           "first": {
             "date": "2026-12-22T23:32:11.779Z",
             "median": 0,
             "noise": 0,
             "ref": "no-git"
           },
-          "median": 22687,
+          "median": 24090,
           "noise": 0,
-          "ref": "829b867-dirty",
+          "ref": "60730b9-dirty",
           "samples": [
-            22687
+            24090
           ],
           "unit": "methods"
         },
@@ -141,18 +158,18 @@
         },
         "compile.valid_profile_dex": {
           "better": "higher",
-          "date": "2026-12-22T23:32:14.772Z",
+          "date": "2026-12-26T04:38:48.647Z",
           "first": {
             "date": "2026-12-22T23:32:11.779Z",
             "median": 0,
             "noise": 0,
             "ref": "no-git"
           },
-          "median": 17,
+          "median": 18,
           "noise": 0,
-          "ref": "no-git",
+          "ref": "60730b9-dirty",
           "samples": [
-            17
+            18
           ],
           "unit": "files"
         },

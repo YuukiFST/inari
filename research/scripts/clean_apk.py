@@ -14,6 +14,11 @@ import zipfile
 import zlib
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from brand_edits import (ASSETS, BRAND_SITES, DEX, FILES, LAYOUTS, RENAMED, RES, VIEWS, WHY_BUBBLE, WHY_ICON, WHY_STRIPS,  # noqa: E402
+                         add_view, brand_drawable, brand_layout, brand_manifest, brand_resources)
+from feature_edits import FEATURE_SITES, THEME_ROWS, THEMES, feature_screen, feature_text  # noqa: E402
+from pause_edits import add_components  # noqa: E402
+from settings_edits import PRIVACY, SWITCH, arrange, switch  # noqa: E402
 from ui_edits import MENU, UI_SITES  # noqa: E402
 
 source, target, log_path = sys.argv[1:4]
@@ -22,7 +27,7 @@ VOID = bytes.fromhex("0e00")              # return-void
 NULL = bytes.fromhex("12001100")          # const/4 v0, 0 ; return-object v0
 L = "Lcom/mod/libs/"
 # Width in code units of the opcodes that start the patched methods (Dalvik bytecode spec).
-WIDTH = {0x12: 1, 0x0E: 1, 0x1A: 2, 0x1C: 2, 0x1F: 2, 0x22: 2, 0x13: 2, 0x6E: 3, 0x6F: 3, 0x70: 3, 0x71: 3, 0x72: 3,
+WIDTH = {0x12: 1, 0x0E: 1, 0x39: 2, 0x1A: 2, 0x1C: 2, 0x1F: 2, 0x22: 2, 0x13: 2, 0x6E: 3, 0x6F: 3, 0x70: 3, 0x71: 3, 0x72: 3,
          **{op: 2 for op in range(0x52, 0x6E)}}
 METHODS = {  # (class, method, descriptor prefix) -> (replacement, reason)
     (L + "TTR;", "FreeMem", "(Landroid/content/Context;)V"): (VOID, "hidden ad/traffic WebViews"),
@@ -30,6 +35,7 @@ METHODS = {  # (class, method, descriptor prefix) -> (replacement, reason)
     (L + "TTR$x;", "InitAdInter", "()V"): (VOID, "hidden ad/traffic WebViews"),
     (L + "TAd;", "InitAds", "()V"): (VOID, "hidden ad/traffic WebViews"),
     ("Lcom/whatsapp/yo/FMBackupReceiver;", "onReceive", ""): (VOID, "automatic unencrypted backup"),
+    ("Lcom/whatsapp/yo/more/GetProfile;", "loadProfile", "("): (VOID, "own photo read at every change of tab, for a menu that is never shown"),
     ("Lcom/whatsapp/yo/FMBackupReceiver;", "a", "(Landroid/content/Context;)V"): (VOID, "automatic unencrypted backup"),
     (L + "TTR;", "SendSMS", ""): (VOID, "unused SMS capability"),
     (L + "TTR;", "InstallApkRooted", ""): (VOID, "unused root install capability"),
@@ -56,6 +62,7 @@ METHODS = {  # (class, method, descriptor prefix) -> (replacement, reason)
     ("Labu9aleh/mas/block/Base;", "A0U", "("): (VOID, "writes chat ids to the system log"),
     ("Labu9aleh/mas/block/BlockTools;", "u", "(Ljava/lang/String;Ljava/lang/String;)V"): (VOID, "writes chat ids to the system log"),
 }
+PROFILE15 = "assets/art-profile/baseline.prof"  # where Android 15 looks at install time, in a format of its own
 PERF_PROFILE = "compile profile was never installed outside the Play Store"
 SITES = {  # (class, method, descriptor prefix) -> (offset in code units, old bytes, new bytes, reason)
     ("Lcom/whatsapp/yo/yo;", "cup", "("): [
@@ -230,7 +237,7 @@ SITES |= {
 }
 SITES[("Lcom/whatsapp/yo/shp;", "init", "(")].append(
     (0x46, "1a00fd6a6e30481903010c007210b51900000c006900e322", "0000" * 12, BOOT))
-for key, edits in UI_SITES.items():
+for key, edits in [*UI_SITES.items(), *BRAND_SITES.items(), *FEATURE_SITES.items()]:
     SITES.setdefault(key, []).extend(edits)
 # yo.getID("name", "type") calls with constant arguments -> the id this APK gives them (fixed_ids.json, checked by
 # verify_ids.py). Android compares the name with every one of the 93,546 names in resources.arsc.
@@ -253,7 +260,9 @@ INVITE = {29826, 66723, 83327, 92745, 94937, 102616, 107229, 110409, 115564, 124
 INVITE_TEXT = re.compile("WhatsApp|واتس|واٹس")
 # Title of the cleaning button: "Clear GBWhatsApp Logs" -> "Clear Cache", already translated by the mod.
 CLEAN_TITLE = (0x7F126852, 0x7F127164)
-HIDDEN_ROWS = {0x7F0B5B03: "modDon", 0x7F0B5B0C: "modShare", 0x7F0B5B0F: "modUpdate"}  # yo_settings.xml
+PROMO_ROWS = {0x7F0B5B03: "modDon", 0x7F0B5B0C: "modShare", 0x7F0B5B0F: "modUpdate"}
+HIDDEN_ROWS = {name: dict.fromkeys(rows.items(), THEMES) for name, rows in THEME_ROWS.items()}
+HIDDEN_ROWS["res/layout-v1/yo_settings.xml"] |= dict.fromkeys(PROMO_ROWS.items(), "share, download and update promo row")
 NATIVE = [
     (b"https://masmods.com/up\0", b"https://mas.invalid/up\0"),
     (b"\0mods.com/stop\0", b"\0.invalid/stop\0"),
@@ -323,6 +332,7 @@ def patch_dex(name, original):
         assert len(ids) == 1, f"ambiguous reference {match[1]}: {ids}"
         return struct.pack("<H", ids[0]).hex()
 
+    renamed = RENAMED if name == "classes17.dex" else {}
     fixed_owners = {k.split("->")[0] for k in FIXED_IDS} if name == "classes17.dex" else ()
     for i in range(u32(96)):
         base = u32(100) + 32 * i
@@ -389,7 +399,13 @@ def patch_dex(name, original):
             d[at:at + 8] = new = bytes([0x14, old[7]]) + struct.pack("<I", value) + bytes(2)  # const vX, #id ; nop
             changes.append({"file": name, "target": method, "offset": at, "old": old.hex(), "new": new.hex(),
                             "reason": f"{kind}/{label}: {PERF_CACHE}"})
-    if found or sites:
+    for old, new in renamed.items():  # the pool is sorted: the new name has to fit between the same neighbours
+        i = next(i for i in range(u32(56)) if string(i) == old)
+        assert len(old) == len(new) and string(i - 1) < new < string(i + 1), f"{new} breaks the order of the pool"
+        at = uleb(d, u32(u32(60) + 4 * i))[1]
+        d[at:at + len(new)] = new.encode()
+        changes.append({"file": name, "target": old, "offset": at, "old": old, "new": new, "reason": WHY_BUBBLE})
+    if found or sites or renamed:
         d[12:32] = hashlib.sha1(d[32:]).digest()
         struct.pack_into("<I", d, 8, zlib.adler32(d[12:]))
     return bytes(d), {(c, n, p) for (c, n, p) in METHODS for f in found
@@ -423,7 +439,8 @@ def patch_resources(original):
 
 
 def patch_layout(name, original):
-    """Give the promo rows of the mod's settings screen a height of 0dp."""
+    """Give the promo and theme rows of the mod's settings screens a height of 0dp."""
+    rows = {key: (row, why) for (key, row), why in HIDDEN_ROWS[name].items()}
     d = bytearray(original)
     u32 = lambda o: struct.unpack_from("<I", d, o)[0]
     u16 = lambda o: struct.unpack_from("<H", d, o)[0]
@@ -437,7 +454,7 @@ def patch_layout(name, original):
             first = ext + u16(ext + 8)
             attrs = {resources[u32(a + 4)]: a for a in range(first, first + 20 * u16(ext + 12), 20)
                      if u32(a + 4) < len(resources)}
-            row = HIDDEN_ROWS.get(u32(attrs[0x010100D0] + 16)) if 0x010100D0 in attrs else None
+            row, why = rows.get(u32(attrs[0x010100D0] + 16), ("", "")) if 0x010100D0 in attrs else ("", "")
             if row:
                 at = attrs[0x010100F5]
                 assert d[at + 15] == 0x10 and u32(at + 16) == 0xFFFFFFFE, "height is not wrap_content"
@@ -445,9 +462,9 @@ def patch_layout(name, original):
                 struct.pack_into("<I", d, at + 16, 0)
                 done.add(row)
                 changes.append({"file": name, "target": row, "old": "layout_height=wrap_content",
-                                "new": "layout_height=0", "reason": "share, download and update promo row"})
+                                "new": "layout_height=0", "reason": why})
         o += size
-    assert done == set(HIDDEN_ROWS.values()), f"rows not found: {done}"
+    assert done == {row for row, _ in rows.values()}, f"rows not found: {done}"
     return bytes(d)
 
 
@@ -588,9 +605,11 @@ def patch_manifest(original):
 
 
 matched = set()
+assert len(FILES) == 111, f"brand/res has {len(FILES)} files"
 with zipfile.ZipFile(source) as zin, zipfile.ZipFile(target, "w") as zout:
     names = zin.namelist()
     assert len(names) == len(set(names)), "duplicate ZIP entries"
+    assert set(FILES) <= set(names), set(FILES) - set(names)
     for info in zin.infolist():
         name = info.filename
         if name in ("META-INF/MANIFEST.MF", "META-INF/ANDROID.SF", "META-INF/ANDROID.RSA"):
@@ -602,10 +621,10 @@ with zipfile.ZipFile(source) as zin, zipfile.ZipFile(target, "w") as zout:
         elif name.endswith("/libstub.so"):
             body = patch_native(name, body)
         elif name == "AndroidManifest.xml":
-            body = patch_manifest(body)
+            body = add_components(brand_manifest(patch_manifest(body), changes), changes)
         elif name == "resources.arsc":
-            body = patch_resources(body)
-        elif name == "res/layout-v1/yo_settings.xml":
+            body = brand_resources(patch_resources(body), changes, feature_text)
+        elif name in HIDDEN_ROWS:
             body = patch_layout(name, body)
         elif name == HOME:
             body = drop_elements(name, body, HOME_DROP, "inflated and never shown", OPEN_HOME,
@@ -614,14 +633,45 @@ with zipfile.ZipFile(source) as zin, zipfile.ZipFile(target, "w") as zout:
             body = drop_elements(name, body, CHAT_DROP, "inflated on every chat", MENU, dict.fromkeys(CHAT_DROP, 1))
         elif name == "res/xml/Abo_Saleh_Clear.xml":
             body = patch_title(name, body)
+        elif name.startswith("res/xml/"):
+            body = feature_screen(name, body, changes)
+            if name == PRIVACY:
+                body = arrange(name, body, changes)
         elif name in PROMO_HTML:
             body = patch_html(name, body)
+        elif name in FILES:
+            body = open(FILES[name], "rb").read()
+            changes.append({"file": name, "target": "whole file", "reason": WHY_ICON})
+        elif name.startswith("res/drawable") and name.endswith(".xml"):
+            body = brand_drawable(name, body, changes)
         elif profile_dir and name in ("assets/dexopt/baseline.prof", "assets/dexopt/baseline.profm"):
             body = open(f"{profile_dir}/{name.rsplit('/', 1)[1]}", "rb").read()
             changes.append({"file": name, "target": "whole file", "reason": "compile profile rebuilt for the current DEX files"})
+        if name in LAYOUTS:
+            body = brand_layout(name, body, changes)
+        if name == SWITCH:
+            body = switch(name, body, changes)
+        if name in VIEWS:
+            body = add_view(name, body, changes)
         entry = zipfile.ZipInfo(name, (1980, 1, 1, 0, 0, 0))
         entry.compress_type, entry.external_attr = info.compress_type, info.external_attr
         zout.writestr(entry, body, compresslevel=9)
+    assert DEX not in names and "classes17.dex" in names, "the DEX number is not the next one"
+    entry = zipfile.ZipInfo(DEX, (1980, 1, 1, 0, 0, 0))
+    entry.compress_type, entry.external_attr = (getattr(zin.getinfo("classes17.dex"), k) for k in ("compress_type", "external_attr"))
+    zout.writestr(entry, open(os.path.join(RES, DEX), "rb").read(), compresslevel=9)
+    for name in ASSETS:
+        assert name not in names, name
+        entry = zipfile.ZipInfo(name, (1980, 1, 1, 0, 0, 0))
+        entry.external_attr = zin.getinfo("classes17.dex").external_attr
+        zout.writestr(entry, open(os.path.join(RES, name), "rb").read())
+        changes.append({"file": name, "target": "whole file", "old": "", "new": "wallpaper", "reason": WHY_STRIPS})
+    if profile_dir:
+        entry = zipfile.ZipInfo(PROFILE15, (1980, 1, 1, 0, 0, 0))
+        entry.external_attr = zin.getinfo("classes17.dex").external_attr
+        zout.writestr(entry, open(f"{profile_dir}/baseline15.prof", "rb").read())
+        changes.append({"file": PROFILE15, "target": "whole file", "old": "", "new": "compile profile for Android 15", "reason": PERF_PROFILE})
+    changes.append({"file": DEX, "target": "whole file", "old": "", "new": "inari.*", "reason": WHY_STRIPS})
 targets = set(METHODS) | set(SITES)
 assert matched == targets, f"methods not found: {targets - matched}"
 json.dump(changes, open(log_path, "w", encoding="utf-8"), indent=1, ensure_ascii=False)

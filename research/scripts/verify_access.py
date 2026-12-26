@@ -124,7 +124,7 @@ if __name__ == "__main__":
             classes = {**dex.classes, **classes}  # the first DEX that defines a class wins
         checked, framework, bad = 0, set(), []
         for name, dex in dexes.items():
-            if before.getinfo(name).CRC == after.getinfo(name).CRC:
+            if name not in before.namelist() or before.getinfo(name).CRC == after.getinfo(name).CRC:  # ours: javac checked it
                 continue
             old = Dex(before.read(name))
             old.fields, old.names = dex.fields, dex.names

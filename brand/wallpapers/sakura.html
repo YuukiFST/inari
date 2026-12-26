@@ -1,0 +1,136 @@
+<!doctype html><!-- Draws assets/inari/sakura.webp: open at 1080 x 2163 with ?n=64, wait for the title "done", take a screenshot, save as WebP quality 88. --><meta charset="utf8"><style>*{margin:0}body{background:#000;overflow:hidden}canvas{display:block}</style><canvas id="c"></canvas><script>
+const W=1080,H=2163,c=document.getElementById('c');c.width=W;c.height=H;
+const g=c.getContext('webgl2',{preserveDrawingBuffer:true}),q=new URLSearchParams(location.search),N=+(q.get('n')||32);
+window.gpu='';g.getExtension('EXT_color_buffer_float');
+const VS=`#version 300 es
+in vec2 p;void main(){gl_Position=vec4(p,0,1);}`;
+const FS=`#version 300 es
+precision highp float;out vec4 O;uniform vec2 J;uniform float F;uniform vec4 T;
+const vec2 R=vec2(1080.,2163.);
+float seed;float rnd(){seed=fract(sin(seed*91.3458+12.17)*47453.5453);return seed;}
+float h1(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float n2(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h1(i),h1(i+vec2(1,0)),f.x),mix(h1(i+vec2(0,1)),h1(i+1.),f.x),f.y);}
+mat2 rot(float a){float s=sin(a),k=cos(a);return mat2(k,-s,s,k);}
+mat3 rx(float a){float s=sin(a),k=cos(a);return mat3(1,0,0,0,k,s,0,-s,k);}
+mat3 ry(float a){float s=sin(a),k=cos(a);return mat3(k,0,-s,0,1,0,s,0,k);}
+mat3 rz(float a){float s=sin(a),k=cos(a);return mat3(k,s,0,-s,k,0,0,0,1);}
+// one petal along +y, about 1 long; hit data: u along it, v across it
+float petal(vec3 p,float id,float cup,out vec2 uv){
+ float u=p.y,v=p.x;
+ float ripple=.022*sin(v*9.+id*2.3)*smoothstep(.45,1.,u)+.014*sin(u*11.+v*6.+id*4.);
+ float zs=cup*(u*u*.75-.10*u)+.55*v*v*(1.-.5*u)+ripple-.10*cup*smoothstep(.75,1.1,u);
+ float notch=.13*exp(-v*v/.0045);
+ float t=clamp(u/(1.02-notch),0.,1.);
+ float w=.415*pow(max(sin(3.14159*pow(t,.86)),0.),.62)*mix(.62,1.,smoothstep(0.,.5,t))+.018;
+ float d2=max(abs(v)-w,max(u-1.02+notch,-u));
+ uv=vec2(u,v/max(w,.05));
+ float th=.0075*(1.-.5*smoothstep(.6,1.,t));
+ vec2 e=vec2(max(d2,0.),max(abs(p.z-zs)-th,0.));
+ return (length(e)+min(max(d2,abs(p.z-zs)-th),0.))*.62;}
+float cap(vec3 p,vec3 a,vec3 b,float r){vec3 pa=p-a,ba=b-a;float h=clamp(dot(pa,ba)/dot(ba,ba),0.,1.);return length(pa-ba*h)-r;}
+// material: 1 petal, 2 filament, 3 anther, 4 heart, 5 bark, 6 stalk
+struct Hit{float d;float m;vec2 uv;};
+void add(inout Hit h,float d,float m,vec2 uv){if(d<h.d){h.d=d;h.m=m;h.uv=uv;}}
+void flower(vec3 p,float id,float cup,inout Hit h){
+ float b=length(p-vec3(0,0,.15))-1.12;if(b>.12){if(b<h.d)add(h,b,0.,vec2(0));return;}
+ for(int i=0;i<5;i++){
+  float k=float(i);vec3 s=p;s.xy=rot(k*1.25664+.05*sin(k*7.+id))*s.xy;
+  s=ry(.17+.05*sin(k*3.+id))*s;s.z-=.012*k*0.+.02;s.y-=.045;
+  vec2 uv;float d=petal(s/(.97+.05*sin(k*5.+id)),k+id*3.,cup*(1.+.25*sin(k*2.7+id)),uv);add(h,d*.97,1.,uv);}
+ add(h,(length(p*vec3(1,1,.8)-vec3(0,0,.01))-.062)*.9,4.,vec2(0));
+ float r=length(p.xy);if(r<.62&&p.z>-.05){
+  for(int i=0;i<21;i++){
+   float k=float(i),a=k*2.39996+id,l=.26+.20*h1(vec2(k,id));vec2 dir=vec2(cos(a),sin(a));
+   vec3 m=vec3(dir*l*.45,.17+.05*h1(vec2(k,3.))),e=vec3(dir*l,.27+.10*h1(vec2(k,7.)));
+   float d=min(cap(p,vec3(dir*.03,.03),m,.0062),cap(p,m,e,.0055));add(h,d,2.,vec2(length(p.xy)/l,0));
+   add(h,(length((p-e)*vec3(1,1,1.3))-.0185)*.8,3.,vec2(0));}}}
+uniform float U;
+Hit map(vec3 p){
+ Hit h=Hit(1e5,0.,vec2(0));
+ // the branch comes in from the upper right and ends near the blossom
+ vec3 b=p-vec3(0,0,-.55);
+ float w=.045*sin(b.x*3.1)+.02*sin(b.x*9.+1.);
+ float x=b.x;float y=1.42+.30*x+.10*x*x+w;
+ float r=.030+.030*smoothstep(.0,2.2,x)+.010*n2(vec2(x*9.,atan(b.y-y,b.z)*2.))+.018*exp(-pow((x-.95)/.05,2.))+.014*exp(-pow((x-.28)/.04,2.));
+ r*=smoothstep(-.10,.55,x)*.75+.25;float d=max(length(vec2(b.y-y,b.z-.06*sin(x*2.)))-r,-.10-x);add(h,d*.55,5.,vec2(x,0));
+ // blossom
+ vec3 f=p-vec3(-.10,.34,0);f=rx(-.42)*ry(.38)*f;flower(rz(.25)*f,1.,.42,h);
+ add(h,min(cap(p,vec3(-.10,.34,-.05),vec3(.06,.95,-.42),.017),cap(p,vec3(.06,.95,-.42),vec3(.22,1.50,-.55),.017)),6.,vec2(0));
+ add(h,cap(p,vec3(-.10,.36,-.06),vec3(-.06,.50,-.17),.05)*.8,6.,vec2(0));
+ // a bud
+ vec3 k=p-vec3(.93,1.06,-.35);float bd=length(k*vec3(1.,.78,1.)+.02*sin(atan(k.x,k.z)*5.)*vec3(1,0,1))-.135;add(h,bd*.7,1.,vec2(.45,.2));
+ add(h,cap(p,vec3(.93,1.15,-.36),vec3(.93,1.25,-.38),.055)*.8,6.,vec2(0));
+ add(h,cap(p,vec3(.93,1.22,-.38),vec3(.99,1.72,-.55),.016),6.,vec2(0));
+ // two loose petals
+ vec2 uv;float pd;
+ vec3 a=p-vec3(.52,-1.18,.25);if(length(a)<.7){a=rx(1.05)*ry(-.6)*rz(.9)*a;a.y+=.4;pd=petal(a/.62,4.,.55,uv)*.62;add(h,pd,1.,uv);}else add(h,length(a)-.55,0.,vec2(0));
+ a=p-vec3(-.62,-2.02,-.5);if(length(a)<.7){a=rx(-.9)*ry(.8)*rz(-1.1)*a;a.y+=.4;pd=petal(a/.55,9.,.5,uv)*.55;add(h,pd,1.,uv);}else add(h,length(a)-.55,0.,vec2(0));
+ return h;}
+vec3 nrm(vec3 p){vec2 e=vec2(.0012,0);return normalize(vec3(map(p+e.xyy).d-map(p-e.xyy).d,map(p+e.yxy).d-map(p-e.yxy).d,map(p+e.yyx).d-map(p-e.yyx).d));}
+Hit march(vec3 o,vec3 d,float far,int n,out float t){t=0.;Hit h;for(int i=0;i<n;i++){h=map(o+d*t);if(h.d<.0006)return h;t+=h.d;if(t>far)break;}h.m=-1.;return h;}
+vec3 cosdir(vec3 n){float a=6.28318*rnd(),z=2.*rnd()-1.;return normalize(n+.999*vec3(sqrt(1.-z*z)*vec2(cos(a),sin(a)),z));}
+vec3 albedo(Hit h){
+ if(h.m<1.5){float u=h.uv.x,v=h.uv.y;
+  float vein=pow(abs(sin(v*13.+sin(u*5.+v*3.)*.6)),14.)*.5+.5*n2(vec2(v*26.,u*5.));
+  vec3 k=mix(vec3(.90,.42,.52),vec3(.97,.80,.835),smoothstep(.02,.62,u));
+  k=mix(k,vec3(.95,.66,.73),smoothstep(.75,1.,u)*.55+.25*smoothstep(.6,1.,abs(v)));
+  return k*(1.-.10*vein*smoothstep(.0,.4,u));}
+ if(h.m<2.5)return mix(vec3(.85,.30,.42),vec3(.98,.86,.84),clamp(h.uv.x,0.,1.));
+ if(h.m<3.5)return vec3(.93,.62,.26);
+ if(h.m<4.5)return vec3(.70,.14,.24);
+ if(h.m<5.5)return vec3(.060,.045,.042)*(.6+.8*n2(vec2(h.uv.x*60.,3.)));
+ return vec3(.23,.075,.07);}
+const vec3 L1=normalize(vec3(-.75,.80,.42)),L2=normalize(vec3(.85,.10,-.62));
+vec3 light(vec3 p,vec3 n,vec3 vd,Hit h){
+ bool thin=h.m<1.5;vec3 a=albedo(h),o=vec3(0);
+ for(int i=0;i<2;i++){
+  vec3 l=normalize((i==0?L1:L2)+(vec3(rnd(),rnd(),rnd())-.5)*(i==0?.42:.30));
+  vec3 e=i==0?vec3(2.5,2.3,2.15):vec3(1.5,.86,.80);
+  float t,nl=dot(n,l);if(!thin&&nl<=0.)continue;
+  Hit s=march(p+n*sign(nl)*.004+l*.003,l,4.,40,t);
+  float vis=s.m<0.?1.:s.m<1.5&&s.m>.5?.20:0.;
+  vec3 tint=s.m<0.?vec3(1):vec3(1.,.55,.60);
+  if(nl>0.)o+=a*e*nl*vis*tint*(thin?.72:1.);
+  else o+=a*a*vec3(1.,.72,.76)*e*(-nl)*vis*tint*.55;
+  vec3 hv=normalize(l-vd);o+=e*vis*pow(max(dot(n,hv),0.),h.m>4.5&&h.m<5.5?26.:42.)*(thin?.035:.10);}
+ return o;}
+void main(){
+ vec2 px=gl_FragCoord.xy+J;seed=fract(h1(gl_FragCoord.xy*.731+F*.137)+F*.61803);
+ vec2 s=(px-.5*R)/R.x;
+ // a long lens, slightly out of focus away from the blossom
+ vec3 ro=vec3(0,0,9.),fp=vec3(s*2.95,.12);fp.y-=.12;
+ float a=6.28318*rnd(),r=.055*sqrt(rnd());ro.xy+=r*vec2(cos(a),sin(a));ro.y-=.12;
+ vec3 rd=normalize(fp-ro);float t;
+ ro+=rd*6.8;
+ Hit h=march(ro,rd,5.,150,t);
+ vec3 c;
+ if(h.m<.5){ // black air with one soft pool of light behind the blossom
+  vec2 k=s-vec2(-.12,.16);float f=exp(-dot(k,k)*5.2);c=vec3(.0036,.0034,.0038)+vec3(.030,.0165,.0175)*f;
+ }else{
+  vec3 p=ro+rd*t,n=nrm(p);if(dot(n,rd)>0.)n=-n;
+  c=light(p,n,rd,h);
+  vec3 al=albedo(h),d=cosdir(n);float t2;Hit b=march(p+n*.005,d,1.6,36,t2);
+  if(b.m>.5){vec3 p2=p+n*.005+d*t2,n2_=nrm(p2);if(dot(n2_,d)>0.)n2_=-n2_;c+=al*min(light(p2,n2_,d,b),vec3(2.));}
+  else c+=al*(vec3(.035,.036,.045)+.05*max(d.y,0.));
+ }
+ O=vec4(min(c,vec3(6.)),1.);}`;
+const OUT=`#version 300 es
+precision highp float;out vec4 O;uniform sampler2D A;uniform float F;
+float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
+void main(){vec3 c=texelFetch(A,ivec2(gl_FragCoord.xy),0).rgb/F;c*=.46;
+ c=clamp((c*(2.51*c+.03))/(c*(2.43*c+.59)+.14),0.,1.);c=pow(c,vec3(1./2.2));
+ O=vec4(c+(h(gl_FragCoord.xy)-.5)/255.*1.6,1.);}`;
+function prog(f){const p=g.createProgram();for(const[t,s]of[[g.VERTEX_SHADER,VS],[g.FRAGMENT_SHADER,f]]){const o=g.createShader(t);g.shaderSource(o,s);g.compileShader(o);if(!g.getShaderParameter(o,g.COMPILE_STATUS)){window.err=g.getShaderInfoLog(o);document.title='ERROR'}g.attachShader(p,o)}g.bindAttribLocation(p,0,'p');g.linkProgram(p);return p}
+const A=prog(FS),B=prog(OUT);g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),g.STATIC_DRAW);g.enableVertexAttribArray(0);g.vertexAttribPointer(0,2,g.FLOAT,false,0,0);
+const tex=g.createTexture();g.bindTexture(g.TEXTURE_2D,tex);g.texStorage2D(g.TEXTURE_2D,1,g.RGBA32F,W,H);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MIN_FILTER,g.NEAREST);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MAG_FILTER,g.NEAREST);
+g.getExtension('EXT_float_blend');const fb=g.createFramebuffer();g.bindFramebuffer(g.FRAMEBUFFER,fb);g.framebufferTexture2D(g.FRAMEBUFFER,g.COLOR_ATTACHMENT0,g.TEXTURE_2D,tex,0);g.clearColor(0,0,0,0);g.clear(g.COLOR_BUFFER_BIT);
+let i=0,y=0;const S=240;g.viewport(0,0,W,H);
+function step(){ // in strips, so that one draw never holds the graphics card for long
+ if(document.title==='ERROR')return;
+ g.bindFramebuffer(g.FRAMEBUFFER,fb);g.useProgram(A);g.enable(g.BLEND);g.blendFunc(g.ONE,g.ONE);g.enable(g.SCISSOR_TEST);g.scissor(0,y,W,S);
+ g.uniform2f(g.getUniformLocation(A,'J'),(i*.754877)%1-.5,(i*.569840)%1-.5);g.uniform1f(g.getUniformLocation(A,'F'),i+1);
+ g.drawArrays(g.TRIANGLES,0,3);g.finish();y+=S;if(y>=H){y=0;i++;}
+ if(i<N){document.title=''+i;setTimeout(step,0);return}
+ g.disable(g.BLEND);g.disable(g.SCISSOR_TEST);g.bindFramebuffer(g.FRAMEBUFFER,null);g.useProgram(B);g.uniform1f(g.getUniformLocation(B,'F'),N);g.drawArrays(g.TRIANGLES,0,3);document.title='done'}
+step();
+</script>

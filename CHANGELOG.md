@@ -1,94 +1,54 @@
 # Changelog
 
-Changes in each clean version of GBWhatsApp Pro v27.21, newest first.
-All of them start from the same original APK, and each one includes everything the earlier ones did.
-"Not measured" means the change was confirmed in the code, but nobody timed its effect on a phone.
+Inari starts from GBWhatsApp Pro v27.21 with its ads, hidden pages, automatic backup and remote control removed. The [report](research/report/REPORT.md) lists each finding.
 
-## v7 (2026-12-23)
+## v8 (2026-12-26)
 
-Lighter chats and lists, with two extras removed. 341 edits in 20 files ([full list](build/changes-v7.json)).
+The app is now called **Inari**, with its own icon, its own black theme and its own home, settings and contact screens. First version under this name. 1,407 edits in 347 files ([full list](build/changes-v8.json)). SHA-256 of the APK: `d0968bfdbc6b5aeca9b13f32e3b49e17a6f230d10569adc14c82f2ead5bb725f`.
 
-**Removed**
+**Changed**
 
-- **Floating chat menu:** the message bomb and its settings, the heart, the "thank you" button and the big text button, which existed only there.
-- **Emoji effects:** falling emojis and the effect when you tap, on the home screen and in chats. Their options still appear in the settings but do nothing.
+- **Name and icon:** "Inari" and a white fox mask replace "GBWhatsApp" and its icon, in every language. The "from Meta" line on the start screen is gone, because this app is not from Meta.
+- **Theme:** black, dark only, with the Geist font ([licence](brand/OFL-Geist.txt)). Scripts Geist lacks, such as Arabic, use the phone's font.
+- **Chat list:** compact rows with a square photo, the last message, the ticks beside the time, a green dot for who is online, and typing or recording as it happens. Rows move together in one short motion when one leaves.
+- **Home bar:** tabs, search and menu in one thin line at the bottom. All pages start at the same height.
+- **Chats:** new bubbles and quotes, a Sakura or plain black wallpaper, and a compact top bar and message field. A wallpaper you chose yourself stays.
+- **Settings:** one first screen with live blocks, search over every setting, and one switch where the mod had three (contacts, groups and broadcasts).
+- **Contact page:** a new layout with the same functions.
 
-**Improved** (not measured, except the launch)
+**Added**
 
-- **Battery:** even when turned off, the emoji effects redrew an invisible layer every 50 ms.
-- **Typing:** the whole message is no longer copied on each key.
-- **Chat list:** each row that leaves the screen no longer resets eight properties, and chat identifiers are read without going through native code.
-- **Home screen:** the bottom bar is painted once instead of on every layout pass.
-- **Launch:** the theme store's network client, the image loader and a database for an option that is off are no longer created at start. The time did not change beyond the margin of error: median of 675 ms on v6 (17 launches) and 646 ms on v7 (23 launches).
+- **Pause official:** puts the official WhatsApp offline on this phone, so only Inari receives and notifies. A local VPN takes the traffic of that one app and leads nowhere: nothing is read or sent, and no other app passes through it. Turn it on or off in the phone's quick settings, in the Inari menu or in Settings. Android allows one VPN at a time, so it cannot run next to another one.
+- **Reminder:** linked devices are logged out after 14 days without using the official app. While it is paused, a notification asks you to open it every 10 days, or on a day of the week you choose.
+- **Hide Notifications:** one switch for people who prefer to be notified by the official app. An incoming call does not ring in Inari and is not refused either.
+- **Undo** after deleting or clearing chats: nothing is deleted until the time is over.
+- **Select by sliding:** hold a chat, then slide over the others.
 
-**Side effect**
+**On by default**
 
-- **Theme store:** it now identifies itself differently and its server may refuse it.
+The first start turns these on once. Any of them can be turned off afterwards, and the choice stays.
 
-## v6 (2026-12-23)
-
-Faster launch, with no feature removed. 312 edits in 19 files ([full list](build/changes-v6.json)).
-
-- **Launch:** with the app closed, the home screen went from 697 to 662 ms (median, moto g54), about 5% faster. The two versions were timed in sequence, so part of the difference may come from the state of the phone.
-- **Home screen:** elements that never appeared are no longer built.
-- **Icons and texts:** 120 lookups by name became fixed codes.
-- **Chats:** the translation and quick view components are created only when used (not measured).
-
-## v5 (2026-12-23)
-
-Smoother scrolling, less memory and a cache button. 174 edits in 18 files ([full list](build/changes-v5.json)). Gains not measured.
-
-- **Scrolling:** each message that entered the screen started an empty animation, which got in the way of reusing the bubbles. If you chose a chat animation, it still works.
-- **Memory:** an old home screen could stay in memory, and the limit of the image caches was twice the one in the official app.
-- **"Clear Cache" button** in the GB settings: erases the cache and the logs, without touching chats, media, backups or the connection. It was called "Clear GBWhatsApp Logs" and erased only the logs.
-
-## v4 (2026-12-23)
-
-Fixes for v3 and the rest of the mod author's links. 167 edits in 17 files ([full list](build/changes-v4.json)).
-
-**Fixed**
-
-- **Per-contact options:** GB options such as wallpaper and privacy per chat recognize the open chat again. v3 had broken this.
-- **Unhandled error:** an icon and text lookup introduced in v3 now returns "not found" instead of failing.
+- **Frozen last seen:** others do not see you online.
+- **Second tick and blue ticks only after you reply**, in chats, groups and broadcasts. The mod itself warns that hiding the second tick may delay messages.
+- **Typing, recording and "audio played" hidden.**
+- **View once** media that can be opened again, **deleted messages and statuses** that stay visible, and statuses seen without telling the owner.
 
 **Removed**
 
-- **Hijacked update link:** "Update WhatsApp" points to the official site again.
-- **Remaining promotion:** the author's links in "About" and other screens, and the "share" invitation.
-- **Data-erasing trap:** the routine that could erase the app's data was disabled.
-- **Tracking:** Meta analytics events, local collection of performance metrics, unused readers of location, IMEI and system log, and chat identifiers written to the log.
+- **Suggested channels** on the Updates page.
+- **Themes of the mod:** the theme screen and store, the colour pickers and the widget colours. The first start also clears the colours and pictures an old theme had saved.
+- **Meta AI:** its button, its place in search and its menu entries are off. To use it, turn on "Show Meta AI" in the settings.
 
-**Improved**
+**Kept with the old name on purpose**
 
-- **Background work:** no alarm when there is no scheduled message, and no endless animation on media not yet downloaded.
-- **Protection from other apps:** six components now require permissions that this app defines, and the widget is closed to other apps.
+- The package `com.gbwhatsapp`, the folders and the settings files, so that v8 installs over v7 without losing data.
+- The credit to the mod's author and the texts about features that only work with other GB users.
 
-## v3 (2026-12-22)
+**Performance**
 
-First version tested on a phone, focused on slowness. 116 edits in 13 files ([full list](build/changes-v3.json)).
+- **Compiled code:** the compile profile is now also where Android 15 looks for it, so the app should no longer run uncompiled after an installation.
+- **Battery:** no database opened for each message when there are no automatic replies, no alarm every minute when no message is scheduled, and one check per second instead of ten while the home screen is open.
+- **Changing tabs:** the hidden original bar is no longer animated and your own photo is no longer read each time.
 
-- **Compile profile:** rebuilt, so Android can prepare the app's code in advance.
-- **Repeated work:** icons and texts are no longer looked up by name on every use.
-- **Opening chats:** disk writes that blocked the screen were removed.
-- **Boot alarm:** it no longer starts by itself every time the phone is turned on.
-- **Known defect, fixed in v4:** per-contact options might not recognize the open chat.
+The effect of these changes on time and battery was not measured.
 
-## v2 (2026-12-22, not published)
-
-Removal of advertising and statistics. 99 edits in 10 files ([full list](build/changes-v2.json)).
-
-- **Ads in your name:** the button that sent an ad to the open chat and the default text of the "bomb".
-- **Promotion inside the app:** the automatic news window, the Telegram invitations, the download menu and the rows to share, download and update.
-- **Statistics:** uploads of usage statistics and performance metrics to Meta.
-
-## v1 (2026-12-22, not published)
-
-Removal of the harmful parts. 30 edits in 4 files ([full list](build/changes.json)).
-
-- **Hidden web pages** opened by the big text button.
-- **Automatic daily backup** without a password in a shared folder.
-- **Remote channel of the author:** update, notices and forced restart.
-- **Crash reports** sent by the mod.
-- **Unused capabilities** to send SMS and to install apps with root.
-- **Open components:** five that other apps could trigger.
-- **Signature:** the public test key was replaced with a private one.
