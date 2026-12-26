@@ -50,7 +50,7 @@ final class Wall extends Drawable {
         this.picture = picture;
     }
 
-    private static SharedPreferences store(Context context) {  // one copy: see Plan.store
+    static SharedPreferences store(Context context) {  // one copy: see Plan.store
         return context.getApplicationContext().getSharedPreferences("inari_look", Context.MODE_PRIVATE);
     }
 

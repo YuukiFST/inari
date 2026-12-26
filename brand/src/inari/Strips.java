@@ -30,7 +30,8 @@ public final class Strips extends View implements ViewTreeObserver.OnPreDrawList
     private static final int START = 2131442588, CONTENT = 2131442593, SELECTOR = 2131431351, NAME = 2131431753,
             DATE = 2131431755, PHOTO = 0x7f0b0f81, LINE = 0x7f0b0818, TICK = 0x7f0b4283, TICK_STUB = 0x7f0b4284, MESSAGE = 2131443922, COUNTER = 2131431768, CHECK = 2131443182;
     static final int SEARCH = 0x7f0b2cf0;
-    private static final int FILTERS = 0x7f0b115e, ARCHIVE = 0x7f0b10f7, ARCHIVE_ICON = 0x7f0b0495, ARCHIVE_TEXT = 0x7f0b0494;
+    static final int FILTERS = 0x7f0b115e;
+    private static final int ARCHIVE = 0x7f0b10f7, ARCHIVE_ICON = 0x7f0b0495, ARCHIVE_TEXT = 0x7f0b0494;
     private static final Object PLAIN = new Object();  // mark of a row that keeps the app's look
 
     private static Field holderInfo, infoKey;
@@ -50,6 +51,7 @@ public final class Strips extends View implements ViewTreeObserver.OnPreDrawList
 
     private ViewGroup list;
     private View search, filters, archive;
+    private Room room;
     private boolean stale = true;
     private long asked;
     /** Online has no event of its own in the list, so the visible rows are looked at while the list is on the screen. */
@@ -118,6 +120,7 @@ public final class Strips extends View implements ViewTreeObserver.OnPreDrawList
             sweep = new Sweep(list);
             list.setOnTouchListener(sweep);
             slide = new Slide(list);
+            room = new Room(list);
         }
     }
 
@@ -212,7 +215,7 @@ public final class Strips extends View implements ViewTreeObserver.OnPreDrawList
 
     /** What sits over the rows: the search bar goes, since search is in the bottom bar, and the filters become plain words. */
     private void around() {
-        if (stale) {  // looking them up costs a walk over the whole list, too much for every frame
+        if (room.keep() | stale) {  // looking them up costs a walk over the whole list, too much for every frame
             stale = false;
             ViewGroup page = (ViewGroup) getParent();
             search = page.findViewById(SEARCH);

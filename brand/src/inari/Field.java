@@ -20,6 +20,7 @@ final class Field {
 
     private View capsule, row, input, buttons, action, emoji, attach;
     private ViewGroup line;
+    private EditText text;
     private Drawable shape;
 
     void sync(View header, ViewGroup send, boolean look) {
@@ -37,6 +38,9 @@ final class Field {
             capsule.setBackground(shape);
         }
         margins(capsule, 10, 4, 10, 8);
+        if (text.getCurrentHintTextColor() != Look.MUTED) {  // the app gives its hint the colour of typed text
+            text.setHintTextColor(Look.MUTED);
+        }
         clear(input);
         pad(row, 4, 0);
         View quote = input.findViewById(QUOTE);
@@ -83,6 +87,7 @@ final class Field {
             return;
         }
         line = (ViewGroup) inside;
+        text = (EditText) entry;
         capsule = found;
         GradientDrawable round = new GradientDrawable();
         round.setCornerRadius(Look.dp(found, 24));

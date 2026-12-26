@@ -36,7 +36,7 @@ import java.util.Locale;
 
 /** The theme's menu. Its rows are the items of the app's own menu, which also runs what was chosen. */
 final class Popup {
-    private static final int ROW = 44, WIDTH = 216, GHOST = 0x7f0b5be4, SETTINGS = 0x7f0b2a37, NEW_GROUP = 0x7f0b2a03, STARRED = 0x7f0b2a47, READ_ALL = 0x7f0b299d;
+    private static final int ROW = 44, WIDTH = 240, GHOST = 0x7f0b5be4, SETTINGS = 0x7f0b2a37, NEW_GROUP = 0x7f0b2a03, STARRED = 0x7f0b2a47, READ_ALL = 0x7f0b299d;
     /** New group, starred, mark all as read, the two switches and settings: what the home menu is opened for. */
     private static final List<Integer> DAILY = Arrays.asList(NEW_GROUP, STARRED, READ_ALL, -1, SETTINGS);
 
@@ -143,7 +143,8 @@ final class Popup {
             return icon;
         }
         int kind = fox ? Icon.FOX : id == NEW_GROUP ? Icon.NEW_GROUP : id == STARRED ? Icon.STAR : id == READ_ALL ? Icon.TICKS
-                : id == SETTINGS ? Icon.GEAR : -1;
+                : id == SETTINGS ? Icon.GEAR
+                : item.getActionView() != null && item.getActionView().getClass().getSimpleName().equals("GetProfile") ? Icon.PERSON : -1;
         return kind < 0 ? null : new Icon(kind, size, Look.MUTED);
     }
 
@@ -240,7 +241,7 @@ final class Popup {
             count++;
         }
         for (MenuItem item : chosen) {
-            Drawable icon = home && !more ? drawn(button, item, own.contentEquals(titles.get(item))) : null;
+            Drawable icon = home ? drawn(button, item, own.contentEquals(titles.get(item))) : null;
             row(rows, titles.get(item), icon == null ? icon(item, Look.MUTED) : icon, item.isEnabled(), window, () -> {
                 if (item.hasSubMenu()) {
                     show(button, item.getSubMenu(), new HashSet<>(), null, false, action);
