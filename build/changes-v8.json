@@ -2394,6 +2394,14 @@
  },
  {
   "file": "classes2.dex",
+  "target": "LX/1jZ;->onMeasure",
+  "offset": 1043914,
+  "old": "6e10d70905000a007110593b00000a00",
+  "new": "1400858585ff00000000000000000000",
+  "reason": "placeholder looked like typed text"
+ },
+ {
+  "file": "classes2.dex",
   "target": "LX/1s8;->A0c",
   "offset": 1361538,
   "old": "14010e05077f",

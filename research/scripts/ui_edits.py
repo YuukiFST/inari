@@ -10,6 +10,9 @@ EFFECTS = "falling and tap emoji effects: a hidden view redrawn every 50 ms, kep
 NETWORK = "HTTP client and image loader built at every start for the theme store"
 NATIVE_ID = "chat id read through native code; ContactHelper.getJID does the same in Java"
 UI_SITES = {
+    # The field paints its hint itself, and the mod gave that paint the colour of typed text: Look.MUTED instead.
+    ("LX/1jZ;", "onMeasure", "("): [
+        (0x13, "6e10d70905000a007110593b00000a00", "1400858585ff" + "0000" * 5, "placeholder looked like typed text")],
     (CHAT, "initConversationMods", "("): [
         (0x0D, "7110d5470000", "00" * 6, MENU),
         (0x10, "71108d130000", "00" * 6, EFFECTS)],
