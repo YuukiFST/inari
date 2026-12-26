@@ -264,7 +264,7 @@ ART reports that only when the instruction runs, so `verify_registers.py` could 
 
 ### v8: Inari, compiled code and less background work
 
-Built on 2026-12-26, SHA-256 `d0968bfdbc6b5aeca9b13f32e3b49e17a6f230d10569adc14c82f2ead5bb725f`, 1,407 edits in 347 files (`build/changes-v8.json`).
+Built on 2026-12-26, SHA-256 `e0ff0ba53adcafbc95f1b88a8860af25f3faa7ddb8427998c0464589cc730e32`, 1,407 edits in 347 files (`build/changes-v8.json`).
 
 | Cause | v7 | v8 |
 |---|---|---|
@@ -311,7 +311,7 @@ The criterion was to require collection and upload in the same flow.
 
 ## Clean version
 
-Current file: v8 (Inari), SHA-256 `d0968bfdbc6b5aeca9b13f32e3b49e17a6f230d10569adc14c82f2ead5bb725f`.
+Current file: v8 (Inari), SHA-256 `e0ff0ba53adcafbc95f1b88a8860af25f3faa7ddb8427998c0464589cc730e32`.
 It has 1,407 edits in 347 files, besides the new signature, which is the same since v3.
 The exact list, with the content before and after, is in `build/changes-v8.json`; what changed for the user is in `CHANGELOG.md`.
 v1 to v7 are no longer published; their lists of changes are in the git history.

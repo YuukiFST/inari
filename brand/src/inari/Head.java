@@ -23,6 +23,7 @@ public final class Head extends View implements ViewTreeObserver.OnPreDrawListen
     private static final int HEIGHT = 48, TILE = 32;
     private static final ColorFilter DARK = new PorterDuffColorFilter(Look.INK, PorterDuff.Mode.SRC_IN);
 
+    private final Steady steady = new Steady();
     private boolean off;
     private View bar, menu;
     private ViewGroup send;
@@ -62,7 +63,7 @@ public final class Head extends View implements ViewTreeObserver.OnPreDrawListen
                 Log.w("Inari", "header", error);
             }
         }
-        return true;
+        return off || bar == null || steady.draw(bar);
     }
 
     private void update() throws Exception {

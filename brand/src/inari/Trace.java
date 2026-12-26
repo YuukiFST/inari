@@ -4,7 +4,7 @@ import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.graphics.Path;
 
-/** The icons of the settings, written as short outlines on the 24 x 24 grid of Icon. */
+/** The icons of the settings and the menu, written as short outlines on the 24 x 24 grid of Icon. */
 final class Trace {
     /** M, L, C and Z as in SVG, with a space after each letter; O is a circle and R a rounded box with its radius. */
     private static final String[] OUTLINES = {
@@ -20,7 +20,19 @@ final class Trace {
         "R 4 4.5 20 19.5 3.5 M 5 16 L 9.5 11.5 L 13.5 15.5 L 15.5 13.5 L 19 17",  // picture
         "M 12 4 L 12 14 M 8 10.5 L 12 14.5 L 16 10.5 M 5 19.5 L 19 19.5",  // save
         "M 5 7 L 19 7 M 9 7 L 9 4.5 L 15 4.5 L 15 7 M 7 7 L 8 19.5 L 16 19.5 L 17 7",  // bin
-        "M 12 4 L 12 20 M 8 8 L 12 4 L 16 8 M 8 16 L 12 20 L 16 16"};  // move
+        "M 12 4 L 12 20 M 8 8 L 12 4 L 16 8 M 8 16 L 12 20 L 16 16",  // move
+        "O 12 7 3.3 O 6.3 16.5 3.3 M 17.7 13.2 L 17.7 19.8 M 14.4 16.5 L 21 16.5",  // new group
+        "M 12 4 L 14.3 9.4 L 20.2 9.9 L 15.7 13.8 L 17.1 19.6 L 12 16.5 L 6.9 19.6 L 8.3 13.8 L 3.8 9.9 L 9.7 9.4 Z",  // starred
+        "M 12 3 C 13.1 3 13.8 4.2 13.8 5.6 L 13.8 9.2 L 20.5 13.2 L 20.5 15.2 L 13.8 13.3 L 13.8 17.2 L 16.2 19 L 16.2 "
+                + "20.7 L 12 19.6 L 7.8 20.7 L 7.8 19 L 10.2 17.2 L 10.2 13.3 L 3.5 15.2 L 3.5 13.2 L 10.2 9.2 L 10.2 5.6 C 10.2 "
+                + "4.2 10.9 3 12 3 Z",  // airplane
+        "M 5 20 L 5 11 C 5 1.8 19 1.8 19 11 L 19 20 L 16.7 18 L 14.3 20 L 12 18 L 9.7 20 L 7.3 18 Z M 9.3 10.8 L 9.3 11.4 "
+                + "M 14.7 10.8 L 14.7 11.4",  // ghost
+        "M 10.2 5.3 L 10.5 3 L 13.5 3 L 13.8 5.3 L 15.4 6 L 17.3 4.6 L 19.4 6.7 L 18 8.6 L 18.7 10.2 L 21 10.5 L 21 13.5 "
+                + "L 18.7 13.8 L 18 15.4 L 19.4 17.3 L 17.3 19.4 L 15.4 18 L 13.8 18.7 L 13.5 21 L 10.5 21 L 10.2 18.7 L 8.6 18 L "
+                + "6.7 19.4 L 4.6 17.3 L 6 15.4 L 5.3 13.8 L 3 13.5 L 3 10.5 L 5.3 10.2 L 6 8.6 L 4.6 6.7 L 6.7 4.6 L 8.6 6 Z O 12 "
+                + "12 2.8",  // settings
+        "M 4.5 3.8 L 9 7.3 L 15 7.3 L 19.5 3.8 L 20 12.6 L 12 20.4 L 4 12.6 Z M 8.4 12 L 10 13.1 M 15.6 12 L 14 13.1"};  // Inari
 
     private Trace() {}
 

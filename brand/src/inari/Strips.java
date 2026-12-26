@@ -79,6 +79,7 @@ public final class Strips extends View implements ViewTreeObserver.OnPreDrawList
 
     private static final ArrayList<Strips> LISTS = new ArrayList<>();
     private final Rect part = new Rect();
+    private final Steady steady = new Steady();
     private Sweep sweep;
     private Slide slide;
     private Pick pick;
@@ -188,6 +189,9 @@ public final class Strips extends View implements ViewTreeObserver.OnPreDrawList
                     prepare(child);
                 }
                 refresh(child);
+            }
+            if (!steady.draw(list)) {
+                return false;
             }
             slide.look();
         }
@@ -330,18 +334,16 @@ public final class Strips extends View implements ViewTreeObserver.OnPreDrawList
         boolean chosen = pick == null ? row.check != null && row.check.getVisibility() == VISIBLE
                 : key != null && pick.on() && pick.chats().contains(key);
         boolean leaves = key != null && Later.leaves(key);  // out at once, though the app deletes it later
-        ViewGroup.LayoutParams size = row.view.getLayoutParams();
-        if (leaves != (size.height == 0)) {
-            size.height = leaves ? 0 : ViewGroup.LayoutParams.WRAP_CONTENT;
-            row.view.setLayoutParams(size);
-        }
+        int height = Look.dp(this, Look.TILE + 16);
+        // The same for every row: an emoji or the bold name of an unread chat is a little taller and would push the rows below.
+        Look.height(row.view, leaves ? 0 : height);
         float alpha = key != null && Later.holds(key) ? 0.3f : 1;
         if (row.band.getAlpha() != alpha) {
             row.band.setAlpha(alpha);
             row.content.setAlpha(alpha);
         }
 
-        int height = Look.dp(this, Look.TILE + 16), end = Look.dp(this, Look.SIDE), edge = Look.dp(this, 8);
+        int end = Look.dp(this, Look.SIDE), edge = Look.dp(this, 6);
         int side = Look.dp(this, Look.SIDE + Look.TILE + Look.GAP);
         if (row.view.getMinimumHeight() != height) {
             row.view.setMinimumHeight(height);
@@ -371,8 +373,8 @@ public final class Strips extends View implements ViewTreeObserver.OnPreDrawList
         Look.text(row.date, 12, unread ? Look.SOFT : Look.MUTED, Look.regular(getContext()));
         boolean live = row.message.getCurrentTextColor() == Look.LIVE;  // typing or recording, painted by the app
         Look.text(row.message, 14, live ? Look.LIVE : unread ? Look.SOFT : Look.MUTED, Look.regular(getContext()));
-        if (row.message.getMaxLines() != (unread ? 2 : 1)) {
-            row.message.setMaxLines(unread ? 2 : 1);
+        if (row.message.getMaxLines() != 1) {  // every row is as tall as the others, so a new message moves nothing
+            row.message.setMaxLines(1);
         }
         if (chosen != row.chosen) {
             row.chosen = chosen;

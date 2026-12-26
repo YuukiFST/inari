@@ -36,9 +36,9 @@ import java.util.Locale;
 
 /** The theme's menu. Its rows are the items of the app's own menu, which also runs what was chosen. */
 final class Popup {
-    private static final int ROW = 44, WIDTH = 216, GHOST = 0x7f0b5be4, SETTINGS = 0x7f0b2a37;
+    private static final int ROW = 44, WIDTH = 216, GHOST = 0x7f0b5be4, SETTINGS = 0x7f0b2a37, NEW_GROUP = 0x7f0b2a03, STARRED = 0x7f0b2a47, READ_ALL = 0x7f0b299d;
     /** New group, starred, mark all as read, the two switches and settings: what the home menu is opened for. */
-    private static final List<Integer> DAILY = Arrays.asList(0x7f0b2a03, 0x7f0b2a47, 0x7f0b299d, -1, SETTINGS);
+    private static final List<Integer> DAILY = Arrays.asList(NEW_GROUP, STARRED, READ_ALL, -1, SETTINGS);
 
     private Popup() {}
 
@@ -128,7 +128,32 @@ final class Popup {
         }
         Drawable copy = own.getConstantState().newDrawable().mutate();
         copy.setColorFilter(new PorterDuffColorFilter(color, PorterDuff.Mode.SRC_IN));
-        return copy;
+        return new Whole(copy);
+    }
+
+    /** The theme's drawing for a row of the home menu, or null. A switch that is on is filled and white, like the open tab. */
+    private static Icon drawn(View on, MenuItem item, boolean fox) {
+        int id = item.getItemId(), size = Look.dp(on, 20);
+        if (TextUtils.isEmpty(item.getTitle())) {
+            boolean ghost = id == GHOST;
+            Icon icon = new Icon(ghost ? Icon.GHOST : Icon.PLANE, size, Look.MUTED);
+            if (active(ghost ? "fmGhostMode" : "getAirplaneMode")) {
+                icon.state(Look.WHITE, true);
+            }
+            return icon;
+        }
+        int kind = fox ? Icon.FOX : id == NEW_GROUP ? Icon.NEW_GROUP : id == STARRED ? Icon.STAR : id == READ_ALL ? Icon.TICKS
+                : id == SETTINGS ? Icon.GEAR : -1;
+        return kind < 0 ? null : new Icon(kind, size, Look.MUTED);
+    }
+
+    private static boolean active(String mode) {
+        try {
+            return (Boolean) Class.forName("com.whatsapp.yo.yo").getMethod(mode).invoke(null);
+        } catch (Exception error) {
+            Log.w("Inari", "mode", error);
+            return false;
+        }
     }
 
     /** The mod's two switches in the home bar are icons with no name. */
@@ -215,7 +240,8 @@ final class Popup {
             count++;
         }
         for (MenuItem item : chosen) {
-            row(rows, titles.get(item), icon(item, Look.MUTED), item.isEnabled(), window, () -> {
+            Drawable icon = home && !more ? drawn(button, item, own.contentEquals(titles.get(item))) : null;
+            row(rows, titles.get(item), icon == null ? icon(item, Look.MUTED) : icon, item.isEnabled(), window, () -> {
                 if (item.hasSubMenu()) {
                     show(button, item.getSubMenu(), new HashSet<>(), null, false, action);
                 } else {

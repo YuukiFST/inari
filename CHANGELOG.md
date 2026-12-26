@@ -2,16 +2,16 @@
 
 Inari starts from GBWhatsApp Pro v27.21 with its ads, hidden pages, automatic backup and remote control removed. The [report](research/report/REPORT.md) lists each finding.
 
-## v8 (2026-12-26)
+## v8 (not released yet)
 
-The app is now called **Inari**, with its own icon, its own black theme and its own home, settings and contact screens. First version under this name. 1,407 edits in 347 files ([full list](build/changes-v8.json)). SHA-256 of the APK: `d0968bfdbc6b5aeca9b13f32e3b49e17a6f230d10569adc14c82f2ead5bb725f`.
+The app is now called **Inari**, with its own icon, its own black theme and its own home, settings and contact screens. First version under this name. 1,407 edits in 347 files ([full list](build/changes-v8.json)).
 
 **Changed**
 
 - **Name and icon:** "Inari" and a white fox mask replace "GBWhatsApp" and its icon, in every language. The "from Meta" line on the start screen is gone, because this app is not from Meta.
 - **Theme:** black, dark only, with the Geist font ([licence](brand/OFL-Geist.txt)). Scripts Geist lacks, such as Arabic, use the phone's font.
-- **Chat list:** compact rows with a square photo, the last message, the ticks beside the time, a green dot for who is online, and typing or recording as it happens. Rows move together in one short motion when one leaves.
-- **Home bar:** tabs, search and menu in one thin line at the bottom. All pages start at the same height.
+- **Chat list:** compact rows with a square photo, the last message, the ticks beside the time, a green dot for who is online, and typing or recording as it happens. Every row has the same height, so a new message only takes its chat to the top and moves nothing else.
+- **Home bar:** tabs, search and menu in one thin line at the bottom. All pages start at the same height. The menu has its own icons, and a mode that is on shows a filled one.
 - **Chats:** new bubbles and quotes, a Sakura or plain black wallpaper, and a compact top bar and message field. A wallpaper you chose yourself stays.
 - **Settings:** one first screen with live blocks, search over every setting, and one switch where the mod had three (contacts, groups and broadcasts).
 - **Contact page:** a new layout with the same functions.

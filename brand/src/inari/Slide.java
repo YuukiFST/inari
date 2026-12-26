@@ -7,8 +7,8 @@ import android.view.animation.DecelerateInterpolator;
 import java.lang.reflect.Method;
 
 /**
- * Moves the rows of a list to their new places together, in one short motion, when one leaves, arrives or goes to the top. The
- * list's own animation did it in turns: the row faded, then the others waited and moved.
+ * Closes the gap in one short motion when a chat leaves the list. The list's own animation did it in turns: the row faded, then
+ * the others waited and moved. A new message takes its chat to the top at once: rows that slide at every message are a nuisance.
  */
 final class Slide implements View.OnLayoutChangeListener {
     private static final long MS = 200;
@@ -64,7 +64,7 @@ final class Slide implements View.OnLayoutChangeListener {
             keys = new Object[2 * rows];
             tops = new float[2 * rows];
         }
-        boolean moved = false, animate = laid && still && height == list.getHeight();
+        boolean moved = false, animate = laid && still && height == list.getHeight() && closing(before);
         float last = 0;
         for (int i = 0; i < rows; i++) {
             View view = list.getChildAt(i);
@@ -94,6 +94,22 @@ final class Slide implements View.OnLayoutChangeListener {
         still = !moved || animate || running();
         laid = false;
         height = list.getHeight();
+    }
+
+    /** Whether the rows only go up, as they do when one above them left. */
+    private boolean closing(int before) {
+        boolean up = false;
+        for (int i = 0; i < list.getChildCount(); i++) {
+            View view = list.getChildAt(i);
+            Strips.Row row = Strips.row(view);
+            int was = row == null || row.key == null ? -1 : find(row.key, before);
+            float away = was < 0 ? 0 : oldTops[was] - view.getTop() - view.getTranslationY();
+            if (away < 0) {
+                return false;
+            }
+            up |= away > 0;
+        }
+        return up;
     }
 
     private boolean running() {

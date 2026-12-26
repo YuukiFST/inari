@@ -38,6 +38,7 @@ public final class Home extends View implements ViewTreeObserver.OnPreDrawListen
     private static final long COUNT_MS = 1000, HOLD_MS = 400;
 
     private final Rest rest = new Rest(this);
+    private final Steady steady = new Steady();
 
     private boolean off;
     private int turn;
@@ -85,7 +86,7 @@ public final class Home extends View implements ViewTreeObserver.OnPreDrawListen
                 }
             }
         }
-        return true;
+        return off || steady.draw(getRootView());
     }
 
     private void update() throws Exception {
