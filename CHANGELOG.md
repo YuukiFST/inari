@@ -2,6 +2,22 @@
 
 Inari starts from GBWhatsApp Pro v27.21 with its ads, hidden pages, automatic backup and remote control removed. The [report](research/report/REPORT.md) lists each finding.
 
+## v9 (2026-12-27)
+
+**Installing over v8 does not work:** v9 is signed with a new key, because the old one was lost, and Android refuses an update signed with another key. Follow [Coming from v8](README.md#coming-from-v8) to keep your chats.
+
+**Added**
+
+- **Banners and frames for a chat:** 15 drawings, eight of them romantic (red thread, hearts, roses, swans, constellation, rings, cherry blossom, camellia). A banner goes behind the row in the chat list and a frame goes around the photo; use one, both or neither. Hold a chat and tap the brush, or open the contact page and tap **Customize**.
+- **Circles:** put chats in Love, Family, Friends, Work or a circle you name. The chat list gets one section per circle, which opens and closes with a tap, and an icon per circle beside the filters shows only that one. A switch on the same page turns the sections off.
+- **Edit the contact's name:** a pencil beside the name on the contact page. It opens that person in the phone's contacts, because a linked device takes its names from the official WhatsApp, which reads them there.
+
+**Fixed**
+
+- **Contact page scrolling:** the page laid itself out again without end and dropped frames while it scrolled. It now settles once and scrolls smoothly.
+- **Sending several messages:** the chat goes to its end after a message of yours, also when it had fallen behind. A message from someone else does not move what you are reading.
+- **Ticks in the chat list:** the ticks of a read message are blue, as they are inside the chat. They were grey, and could also stay behind until the list was touched.
+
 ## v8 (2026-12-26)
 
 The app is now called **Inari**, with its own icon, its own black theme and its own home, settings and contact screens. First version under this name. 1,408 edits in 347 files ([full list](build/changes-v8.json)).

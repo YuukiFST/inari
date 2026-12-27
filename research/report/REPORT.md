@@ -280,6 +280,23 @@ These are counts made in the code. The alarm of the scheduled messages, which ri
 The first item explains an old difference: Android 15 reads `assets/art-profile/baseline.prof` in format 015, and the APK only had `assets/dexopt/baseline.prof` in format 010.
 An installation by adb therefore left the app without compiled code until it had been used.
 
+### v9: circles, banners and a new signature
+
+Built on 2026-12-27, SHA-256 `0476cf40786ecb05aa9abe5729ed3168cc76e46a30f284616ba3e7ac49025f6a`, from the v8 file with `scripts/repack.py`.
+Against v8 only these files differ, besides the signature: `classes18.dex` (the code of `brand/src`), `resources.arsc` (the version text and the colour of the read tick) and the three compile profiles.
+The signing key of v3 to v8 was lost, so v9 has a new certificate (SHA-256 `7f51c4403d752db85b211221e453867594f36ea2af7c1e52cb15a187d3222342`).
+
+Measured on the moto g54 with `dumpsys gfxinfo`:
+
+| Screen | Frames | Late |
+|---|---|---|
+| Contact page, scrolling | 446 | 2 (0.45%) |
+| Contact page, at rest for 5 s | 0 | 0 |
+| Chat list, scrolling | 1,442 | 9 (0.62%) |
+
+v8 was not measured this way on the phone.
+A backup made in v8 was restored in v9 with the login and the chats kept.
+
 ## Checked and not found
 
 - Domains, paths and commands of CanesSpy and Triada published by Kaspersky.
@@ -311,9 +328,9 @@ The criterion was to require collection and upload in the same flow.
 
 ## Clean version
 
-Current file: v8 (Inari), SHA-256 `0146e3240d9dd0cea1b469b4802fd75ce5bad57ae62da886012ca3b6e8f1567e`.
-It has 1,408 edits in 347 files, besides the new signature, which is the same since v3.
-The exact list, with the content before and after, is in `build/changes-v8.json`; what changed for the user is in `CHANGELOG.md`.
+Current file: v9 (Inari), SHA-256 `0476cf40786ecb05aa9abe5729ed3168cc76e46a30f284616ba3e7ac49025f6a`.
+It has the 1,408 edits in 347 files of v8 and the changes of v9 above, besides the new signature.
+The exact list of v8, with the content before and after, is in `build/changes-v8.json`; what changed for the user is in `CHANGELOG.md`.
 v1 to v7 are no longer published; their lists of changes are in the git history.
 
 Neutralized in v1: hidden pages, automatic backup, remote updates and notices, the mod's crash reports, unused functions for SMS and root install, and five components open to other apps.
@@ -410,6 +427,7 @@ The name and the theme of Inari are in `scripts/brand_edits.py`, its own screens
 The default privacy options, the notification switch, the removals and the v8 battery edits are in `scripts/feature_edits.py`; the settings are in `scripts/settings_edits.py` and the pause of the official app in `scripts/pause_edits.py`.
 
 Any change in a DEX file invalidates the profile. To build a version: run `clean_apk.py` without a profile, create the profile of that APK with `profgen bin evidence/perf/rules.txt`, once as `baseline.prof` and once with `--profile-format v0_1_5_s` as `baseline15.prof`, and run `clean_apk.py` again with the profile folder.
+A version that changes only `brand/src` can start from the previous release instead: `repack.py` takes the place of `clean_apk.py` in the same steps.
 
 ## References
 
