@@ -1,6 +1,8 @@
 package inari;
 
+import android.app.SearchManager;
 import android.content.Context;
+import android.content.Intent;
 import android.content.res.ColorStateList;
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
@@ -10,30 +12,41 @@ import android.graphics.Shader;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
 import android.graphics.drawable.RippleDrawable;
+import android.net.Uri;
+import android.provider.ContactsContract;
 import android.text.SpannableStringBuilder;
 import android.text.TextUtils;
 import android.text.style.ForegroundColorSpan;
+import android.util.Log;
 import android.view.Gravity;
+import android.view.Menu;
+import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
+import android.widget.Toast;
 
 /** The top of a contact's page: the photo from edge to edge, the name over it and one row of actions. */
 final class Cover extends LinearLayout {
-    private static final int BUTTON = 44, SMALL = 56, VOICE = 0x7f0b0135, ICON = 0x7f0b0177, LABEL = 0x7f0b017a;
+    private static final int BUTTON = 44, SMALL = 56, PEN = 48, VOICE = 0x7f0b0135, ICON = 0x7f0b0177, LABEL = 0x7f0b017a;
+
+    /** Items of the app's menu: edit a contact, edit the name of a company's or a bot's chat, save a new contact. */
+    private static final int SAVE = 3;
+    private static final int[] EDIT = {6, 33, 32, 30, SAVE};
 
     private final Paint photo = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
     private final Paint shade = new Paint(), letter = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final View space;
-    private final LinearLayout actions;
+    private final LinearLayout actions, who;
+    private final ImageView pen;
     final TextView name, line;
     private Bitmap shown;
     private int height, shaded, drift;
     private boolean here;
     private CharSequence phone = "";
-    private String offered = "";
+    private String offered = "", book = "";
 
     Cover(Context context) {
         super(context);
@@ -49,7 +62,18 @@ final class Cover extends LinearLayout {
         name.setMaxLines(2);
         name.setEllipsize(TextUtils.TruncateAt.END);
         name.setPadding(side, 0, side, 0);
-        addView(name, new LayoutParams(-2, -2));
+        who = new LinearLayout(context);
+        who.setGravity(Gravity.CENTER_VERTICAL);
+        who.setBaselineAligned(false);
+        who.addView(name, new LayoutParams(-2, -2));
+        pen = new ImageView(context);
+        pen.setScaleType(ImageView.ScaleType.CENTER);
+        pen.setVisibility(GONE);
+        Look.press(pen);
+        LayoutParams beside = new LayoutParams(Look.dp(this, PEN), Look.dp(this, PEN));
+        beside.setMargins(-side, -Look.dp(this, 8), 0, -Look.dp(this, 8));  // the finger gets more room than the row is tall
+        who.addView(pen, beside);
+        addView(who, new LayoutParams(-1, -2));
         line = new TextView(context);
         Look.text(line, 14, Look.READ, Look.regular(context));
         line.setPadding(side, Look.dp(this, 4), side, 0);
@@ -75,12 +99,13 @@ final class Cover extends LinearLayout {
     void tile(View face, int side) {
         LayoutParams place = new LayoutParams(side, side);
         place.setMargins(Look.dp(this, Look.SIDE), 0, 0, Look.dp(this, 10));
-        addView(face, indexOfChild(name), place);
+        addView(face, indexOfChild(who), place);
     }
 
     /** The texts end where the photo ends, and the actions follow under it. */
     @Override
     protected void onMeasure(int width, int unused) {
+        name.setMaxWidth(MeasureSpec.getSize(width) - Look.dp(this, PEN));
         int used = 0, last = indexOfChild(actions);
         for (int i = 1; i < last; i++) {
             View child = getChildAt(i);
@@ -130,6 +155,54 @@ final class Cover extends LinearLayout {
                 text.append("   ");
             }
             line.setText(text.append(phone));
+        }
+    }
+
+    /**
+     * The pen beside the name does what the app hides under its three dots: edits the contact, or saves a number that is not one yet.
+     * On a linked device the app offers neither, because the names come from the official one, which reads the phone's contacts.
+     */
+    void pen(View bar, TextView number) throws Exception {
+        Menu menu = bar == null ? null : Popup.menu(bar);
+        MenuItem found = null;
+        for (int i = 0; menu != null && found == null && i < EDIT.length; i++) {
+            found = menu.findItem(EDIT[i]);
+        }
+        String tel = found != null || number == null ? "" : number.getText().toString().replaceAll("[^+0-9]", "");
+        Look.show(pen, found != null || tel.startsWith("+"));
+        if (found == null && !tel.equals(book)) {
+            book = tel;
+            pen.setContentDescription(Look.say("Editar o nome", "Edit the name"));
+            pen.setImageDrawable(new Icon(Icon.PEN, Look.dp(this, 20), Look.READ));
+            pen.setOnClickListener(view -> contacts(tel));
+        }
+        if (found == null || TextUtils.equals(found.getTitle(), pen.getContentDescription())) {
+            return;
+        }
+        int id = found.getItemId();
+        pen.setContentDescription(found.getTitle());
+        pen.setImageDrawable(new Icon(id == SAVE ? Icon.ADD : Icon.PEN, Look.dp(this, 20), Look.READ));
+        pen.setOnClickListener(view -> Popup.run(menu, menu.findItem(id)));
+    }
+
+    /**
+     * Finds this person in the phone's contacts by the name, or offers to save a number without one. Not by the number: Brazilian ones
+     * are saved with or without the ninth digit, and Android does not match one with the other.
+     */
+    private void contacts(String tel) {
+        String who = name.getText().toString();
+        boolean saved = !who.startsWith("+") && !who.startsWith("~");
+        Intent ask = saved ? new Intent(Intent.ACTION_SEARCH).putExtra(SearchManager.QUERY, who)
+                : new Intent(ContactsContract.Intents.SHOW_OR_CREATE_CONTACT, Uri.fromParts("tel", tel, null));
+        if (saved) {  // to the contacts app of the phone, whichever it is
+            ask.setSelector(new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_APP_CONTACTS));
+        }
+        try {
+            getContext().startActivity(ask);
+            Toast.makeText(getContext(), Look.say("O nome novo chega aqui pelo WhatsApp oficial", "The new name arrives through the official WhatsApp"),
+                    Toast.LENGTH_LONG).show();
+        } catch (RuntimeException error) {  // no contacts app
+            Log.w("Inari", "contacts", error);
         }
     }
 

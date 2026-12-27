@@ -1,8 +1,10 @@
 package inari;
 
+import android.annotation.SuppressLint;
 import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Paint;
+import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.ViewTreeObserver;
@@ -20,6 +22,7 @@ final class Words extends View implements ViewTreeObserver.OnPreDrawListener {
     private final HashMap<String, String> names = new HashMap<>();  // finding one walks every field of the chip
     private final WeakHashMap<View, String> said = new WeakHashMap<>();
     private int state;
+    Fold fold;  // when a circle is alone in the list, the first word is not what the list shows
 
     Words(Context context, ViewGroup chips) {
         super(context);
@@ -50,9 +53,36 @@ final class Words extends View implements ViewTreeObserver.OnPreDrawListener {
             }
             now = 31 * now + chip.getLeft() + 7 * chip.getWidth() + (chip.isSelected() ? 1 : 0) + said.get(chip).hashCode();
         }
+        now = 31 * now + (alone() ? 1 : 0);
         if (now != state) {
             state = now;
             invalidate();
+        }
+        return true;
+    }
+
+    private boolean alone() {
+        return fold != null && !fold.circle().isEmpty();
+    }
+
+    /** "All", which is on the screen only while the words are at their start. */
+    private boolean first(View chip) {
+        return chip == chips.getChildAt(0) && !chips.canScrollHorizontally(-1);
+    }
+
+    /** A tap on "All" also brings back the chats that a circle left out. Every other tap goes through to the chips. */
+    @Override
+    @SuppressLint("ClickableViewAccessibility")
+    public boolean onTouchEvent(MotionEvent event) {
+        View all = chips.getChildAt(0);
+        if (!alone() || all == null || !first(all) || event.getX() > all.getRight()) {
+            return false;
+        }
+        if (event.getActionMasked() == MotionEvent.ACTION_UP) {
+            fold.choose(fold.circle());
+            if (!all.isSelected()) {
+                all.performClick();
+            }
         }
         return true;
     }
@@ -75,7 +105,7 @@ final class Words extends View implements ViewTreeObserver.OnPreDrawListener {
                 names.put(parts[0], text);
             }
             String count = parts.length > 1 ? parts[1].trim() : "";
-            boolean on = chip.isSelected();
+            boolean on = chip.isSelected() && !(alone() && first(chip));
             if (text != null) {
                 paint.setTypeface(on ? Look.strong(getContext()) : Look.regular(getContext()));
                 paint.setColor(on ? Look.WHITE : Look.MUTED);

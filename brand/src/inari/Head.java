@@ -35,6 +35,7 @@ public final class Head extends View implements ViewTreeObserver.OnPreDrawListen
     private Band tile;
     private final Wall.Hook wall = new Wall.Hook();
     private final Field field = new Field();
+    private final Follow follow = new Follow();
 
     public Head(Context context, AttributeSet attrs) {
         super(context, attrs);
@@ -130,6 +131,7 @@ public final class Head extends View implements ViewTreeObserver.OnPreDrawListen
         }
         light(look);
         field.sync(this, send, look);
+        follow.look(this, look);
     }
 
     /** Whose photo this is, once the name is there: the photo may leave its view for a moment, and the same chat keeps it. */

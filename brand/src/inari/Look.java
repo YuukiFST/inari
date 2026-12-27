@@ -9,6 +9,7 @@ import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
+import java.util.Locale;
 import java.util.Map;
 
 /** Sizes, colours and fonts shared by every screen of the theme. */
@@ -22,6 +23,10 @@ final class Look {
     private static boolean shared;
 
     private Look() {}
+
+    static String say(String pt, String en) {
+        return Locale.getDefault().getLanguage().equals("pt") ? pt : en;
+    }
 
     static int dp(View view, float value) {
         return Math.round(value * view.getResources().getDisplayMetrics().density);

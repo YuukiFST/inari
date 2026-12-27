@@ -7,7 +7,7 @@ import os
 import re
 import struct
 
-NAME, VERSION = "Inari", "Inari v8 (GB V27.21)"
+NAME, VERSION = "Inari", "Inari v9 (GB V27.21)"
 RES = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "brand")
 FILES = {os.path.relpath(p, RES).replace(os.sep, "/"): p for top in ("res", "assets")
          for p in glob.glob(os.path.join(RES, top, "**", "*.*"), recursive=True) if os.sep + "inari" + os.sep not in p}
@@ -50,6 +50,7 @@ NAMED = {  # value in every configuration
 NAMED_NIGHT = {"bubble_color_outgoing": 0x2B2B2B, "bubble_color_incoming": 0x141414, "composing_v2": LIVE,
                "conversation_row_date": 0xA8A8A8,  # the time has to be read on the sent bubble too: 5.6 to 1
                "list_item_sub_title_v2": MUTED}
+READ_STYLE, READ_TICK = 0x7F15059F, 0x7F060913  # the app's plain accent repaints the read tick of the chat list; the colour it has inside a chat
 DOODLE = 0x7F060908  # tint of the drawing over the chat background
 WALLPAPERS = ("sakura",)  # drawn by brand/wallpapers/*.html
 ASSETS = tuple(f"assets/inari/{name}.webp" for name in WALLPAPERS)
@@ -394,6 +395,8 @@ def brand_resources(original, changes, retext):
             return 0x1C, 0xFF000000 | NAMED_NIGHT[name]
         if night and res in ROLES:
             return 0x1C, 0xFF000000 | ROLES[res]
+        if res == READ_STYLE:
+            return 1, READ_TICK
         if night and res == DOODLE:
             return 0x1C, 0
         if kind == 1 and res == BUTTON_STYLE and data == INPUT_CIRCLE:
@@ -420,7 +423,7 @@ def brand_resources(original, changes, retext):
             painted.add(names.get(res, res) if names.get(res) in {**NAMED, **NAMED_NIGHT} else res)
             changes.append({"file": "resources.arsc", "target": f"{res:#x}", "offset": at + 4, "old": f"{kind:#x}:{data:08x}",
                             "new": f"{new[0]:#x}:{new[1]:08x}", "reason": WHY_DARK})
-    missing = {*NAMED, *NAMED_NIGHT, *ROLES, DOODLE, BUTTON_STYLE, *SIZES} - painted
+    missing = {*NAMED, *NAMED_NIGHT, *ROLES, READ_STYLE, DOODLE, BUTTON_STYLE, *SIZES} - painted
     assert launcher and not missing, f"not painted: {missing}"
     size_at, style_at = pool + 4, pool + 24
     end = pool + (u32(d, style_at) if styles else u32(d, size_at))  # end of the text area

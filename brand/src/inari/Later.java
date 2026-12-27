@@ -192,6 +192,7 @@ final class Later implements Runnable, Application.ActivityLifecycleCallbacks {
         return verb + " " + chats.size() + " " + (pt() ? one ? "conversa" : "conversas" : one ? "chat" : "chats");
     }
 
+    @SuppressWarnings("deprecation")  // deprecated only from the Android 16 SDK on
     private void show() {
         FrameLayout card = new FrameLayout(home.getContext());
         GradientDrawable sheet = new GradientDrawable();

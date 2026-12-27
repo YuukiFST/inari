@@ -25,12 +25,15 @@ import java.util.ArrayList;
  * Any surprise in a row leaves that row as the app made it.
  */
 public final class Strips extends View implements ViewTreeObserver.OnPreDrawListener, ViewGroup.OnHierarchyChangeListener {
-    private static final int LIST = android.R.id.list, MARK = 0x7f0b106c;
+    private static final int LIST = android.R.id.list;
+    static final int MARK = 0x7f0b106c;
     // Ids written as numbers in the app's own row code (X.1rT, WDSListItem).
     private static final int START = 2131442588, CONTENT = 2131442593, SELECTOR = 2131431351, NAME = 2131431753,
             DATE = 2131431755, PHOTO = 0x7f0b0f81, LINE = 0x7f0b0818, TICK = 0x7f0b4283, TICK_STUB = 0x7f0b4284, MESSAGE = 2131443922, COUNTER = 2131431768, CHECK = 2131443182;
     static final int SEARCH = 0x7f0b2cf0;
     static final int FILTERS = 0x7f0b115e;
+    /** Margin of a banner in its row, in dp, and the colour of the small texts over it. */
+    static final int CARD = 8, OVER = 0xFFE4E4E4;
     private static final int ARCHIVE = 0x7f0b10f7, ARCHIVE_ICON = 0x7f0b0495, ARCHIVE_TEXT = 0x7f0b0494;
     private static final Object PLAIN = new Object();  // mark of a row that keeps the app's look
 
@@ -44,6 +47,8 @@ public final class Strips extends View implements ViewTreeObserver.OnPreDrawList
         Object ticked;
         Band band;
         Object key;
+        Motif banner;
+        int styled = -1;
         boolean chosen, asked;
     }
 
@@ -85,11 +90,32 @@ public final class Strips extends View implements ViewTreeObserver.OnPreDrawList
     private Sweep sweep;
     private Slide slide;
     private Pick pick;
+    private Fold fold;
     private boolean asking;
 
     static Row row(View child) {
         Object mark = child.getTag(MARK);
         return mark instanceof Row ? (Row) mark : null;
+    }
+
+    /** Something about the chats changed outside the lists. */
+    static void again() {
+        for (Strips strips : LISTS) {
+            strips.list.invalidate();
+        }
+    }
+
+    /** The name of a chat as its row shows it. */
+    static CharSequence name(Object chat) {
+        for (Strips strips : LISTS) {
+            for (int i = 0; i < strips.list.getChildCount(); i++) {
+                Row row = row(strips.list.getChildAt(i));
+                if (row != null && chat.equals(row.key)) {
+                    return row.name.getText().toString();
+                }
+            }
+        }
+        return "";
     }
 
     /** The selection that is on in this window, if any. */
@@ -106,6 +132,7 @@ public final class Strips extends View implements ViewTreeObserver.OnPreDrawList
         super(context, attrs);
         setWillNotDraw(true);
         Look.share(context);
+        Kin.open(context);
     }
 
     @Override
@@ -181,6 +208,10 @@ public final class Strips extends View implements ViewTreeObserver.OnPreDrawList
                 if (!asking) {
                     asking = true;  // asked once: other pages have the same list and no selection
                     pick = sweep.pick = Pick.of(this);
+                    fold = pick == null ? null : pick.fold();
+                }
+                if (fold != null && fold.look(filters)) {
+                    slide.forget();  // another list, not chats that left this one
                 }
                 sweep.look();
             } catch (Throwable error) {
@@ -203,7 +234,9 @@ public final class Strips extends View implements ViewTreeObserver.OnPreDrawList
 
     private void refresh(View child) {
         Object mark = child.getTag(MARK);
-        if (mark instanceof Row) {
+        if (mark instanceof Title) {
+            ((Title) mark).look();
+        } else if (mark instanceof Row) {
             try {
                 update((Row) mark);
             } catch (Throwable error) {
@@ -234,8 +267,10 @@ public final class Strips extends View implements ViewTreeObserver.OnPreDrawList
             if (filters.getAlpha() != 0) {
                 filters.setAlpha(0);
             }
-            if (!(frame.getChildAt(frame.getChildCount() - 1) instanceof Words)) {
-                frame.addView(new Words(getContext(), (ViewGroup) filters), new FrameLayout.LayoutParams(-1, -1));
+            if (filters.getTag(MARK) == null) {
+                Words words = new Words(getContext(), (ViewGroup) filters);
+                filters.setTag(MARK, words);
+                frame.addView(words, new FrameLayout.LayoutParams(-1, -1));
             }
         }
         if (archive != null) {
@@ -255,7 +290,11 @@ public final class Strips extends View implements ViewTreeObserver.OnPreDrawList
         if (child.getTag(MARK) != null) {
             return;
         }
-        child.setTag(MARK, PLAIN);
+        Title title = Title.of(child);
+        child.setTag(MARK, title == null ? PLAIN : title);
+        if (title != null) {
+            return;
+        }
         try {
             View start = child.findViewById(START), content = child.findViewById(CONTENT);
             View selector = child.findViewById(SELECTOR), message = child.findViewById(MESSAGE), name = child.findViewById(NAME);
@@ -372,10 +411,12 @@ public final class Strips extends View implements ViewTreeObserver.OnPreDrawList
                 || row.content.getPaddingBottom() != edge) {
             row.content.setPaddingRelative(side, edge, end, edge);
         }
-        Look.text(row.name, 15, unread ? Look.WHITE : Look.READ, unread ? Look.strong(getContext()) : Look.regular(getContext()));
-        Look.text(row.date, 12, unread ? Look.SOFT : Look.MUTED, Look.regular(getContext()));
+        Look.text(row.name, 15, unread || row.banner != null ? Look.WHITE : Look.READ, unread ? Look.strong(getContext()) : Look.regular(getContext()));
+        Art.dress(row, key);
+        int quiet = row.banner != null ? OVER : unread ? Look.SOFT : Look.MUTED;
+        Look.text(row.date, 12, quiet, Look.regular(getContext()));
         boolean live = row.message.getCurrentTextColor() == Look.LIVE;  // typing or recording, painted by the app
-        Look.text(row.message, 14, live ? Look.LIVE : unread ? Look.SOFT : Look.MUTED, Look.regular(getContext()));
+        Look.text(row.message, 14, live ? Look.LIVE : quiet, Look.regular(getContext()));
         if (row.message.getMaxLines() != 1) {  // every row is as tall as the others, so a new message moves nothing
             row.message.setMaxLines(1);
         }
@@ -416,10 +457,11 @@ public final class Strips extends View implements ViewTreeObserver.OnPreDrawList
             row.date.setCompoundDrawablePadding(copy == null ? 0 : Look.dp(this, 3));
         }
         ViewGroup.MarginLayoutParams params = (ViewGroup.MarginLayoutParams) row.tick.getLayoutParams();
-        if (params.width != 0 || params.rightMargin != 0 || params.getMarginEnd() != 0) {
-            params.width = params.rightMargin = 0;
-            params.setMarginEnd(0);
+        if (params.width != 1 || params.getMarginEnd() != -1) {  // one pixel: a view without a size asks for no frame when its picture changes
+            params.width = 1;
+            params.setMarginEnd(-1);
             row.tick.setLayoutParams(params);
+            row.tick.setAlpha(0f);
         }
     }
 

@@ -13,7 +13,8 @@ final class Icon extends Drawable {
     static final int CHATS = 0, GROUPS = 1, UPDATES = 2, CALLS = 3, SEARCH = 4, MENU = 5, COMMUNITY = 6, ADD = 7, MORE = 8, CLOSE = 9, PHONE = 10, VIDEO = 11, PIX = 12;
     /** Drawn by Trace, in its order. */
     static final int BACK = 20, SILENT = 21, BELL = 22, EYE = 23, TICKS = 24, LOCK = 25, CHAT = 26, LETTERS = 27, MESSAGE = 28, PICTURE = 29,
-            SAVE = 30, BIN = 31, MOVE = 32, NEW_GROUP = 33, STAR = 34, PLANE = 35, GHOST = 36, GEAR = 37, FOX = 38, PERSON = 39;
+            SAVE = 30, BIN = 31, MOVE = 32, NEW_GROUP = 33, STAR = 34, PLANE = 35, GHOST = 36, GEAR = 37, FOX = 38, PERSON = 39,
+            HEART = 40, HOUSE = 41, FRIENDS = 42, CASE = 43, TAG = 44, BRUSH = 45, DOWN = 46, PEN = 47;
 
     private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Path path = new Path();

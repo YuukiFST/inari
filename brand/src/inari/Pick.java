@@ -40,6 +40,11 @@ final class Pick {
         return null;
     }
 
+    /** The same list, parted by circle; null on a page that is not parted. */
+    Fold fold() throws Exception {
+        return Fold.of(fragment);
+    }
+
     boolean on() throws Exception {
         return mode.get(fragment) != null;
     }

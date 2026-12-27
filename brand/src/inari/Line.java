@@ -14,6 +14,8 @@ import android.widget.TextView;
 /** One line of a contact's page: what it is on the left, how it is set on the right. The app's rows are laid out again, not replaced. */
 final class Line {
     private static final int HEIGHT = 44;
+    /** With its START: a LinearLayout adds it to a gravity without one, takes the next call for a change and asks for a layout again. */
+    private static final int ROW = Gravity.START | Gravity.CENTER_VERTICAL;
     private static final int INNER = 0x7f0b25b3, TEXTS = 0x7f0b25af, TITLE = 0x7f0b25b0, ICON = 0x7f0b25ac;
     /** Rows whose second text only explains the first one. The screen that they open says it again. */
     private static final int LOCK = 0x7f0b0cbf, ENCRYPTION = 0x7f0b1636;
@@ -41,7 +43,7 @@ final class Line {
     private static void row(ViewGroup row, LinearLayout inner) {
         flat(row, 0);
         flat(inner, Look.SIDE);
-        inner.setGravity(Gravity.CENTER_VERTICAL);
+        inner.setGravity(ROW);
         Look.show(inner.findViewById(ICON), false);
         TextView title = inner.findViewById(TITLE);
         if (!(inner.findViewById(TEXTS) instanceof LinearLayout) || title == null) {
@@ -53,7 +55,7 @@ final class Line {
         if (box.getOrientation() != LinearLayout.HORIZONTAL) {
             box.setOrientation(LinearLayout.HORIZONTAL);
         }
-        box.setGravity(Gravity.CENTER_VERTICAL);
+        box.setGravity(ROW);
         int color = title.getCurrentTextColor();
         Look.text(title, 15, red(color) ? color : Look.WHITE, Look.regular(row.getContext()));
         margins(title, 0, 0);
@@ -104,7 +106,7 @@ final class Line {
                 continue;
             }
             flat(row, Look.SIDE);
-            row.setGravity(Gravity.CENTER_VERTICAL);
+            row.setGravity(ROW);
             Look.show(row.getChildAt(0), false);
             if (row.getChildAt(1) instanceof LinearLayout) {
                 LinearLayout texts = (LinearLayout) row.getChildAt(1);
@@ -150,7 +152,7 @@ final class Line {
     /** A line of our own. Its second child is the value. */
     static LinearLayout make(Context context, String title) {
         LinearLayout row = new LinearLayout(context);
-        row.setGravity(Gravity.CENTER_VERTICAL);
+        row.setGravity(ROW);
         flat(row, Look.SIDE);
         TextView name = new TextView(context), value = new TextView(context);
         name.setText(title);

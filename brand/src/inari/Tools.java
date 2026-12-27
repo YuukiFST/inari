@@ -104,9 +104,26 @@ final class Tools {
                 cell.setTooltipText(item.getTitle());  // a long press says the name
             }
         }
+        View dress = Home.cell(bar, new Icon(Icon.BRUSH, Look.dp(home, 22), Look.WHITE), 1, view -> dress());
+        dress.setContentDescription(Look.say("Personalizar", "Customize"));
+        if (Build.VERSION.SDK_INT >= 26) {
+            dress.setTooltipText(dress.getContentDescription());
+        }
         View more = Home.cell(bar, new Icon(Icon.MORE, Look.dp(home, 22), Look.WHITE), 1,
                 view -> Popup.rest(view, menu, ids, item -> run(menu, item)));
         more.setContentDescription("More");
+    }
+
+    /** The page takes the chats that are selected, and the selection ends. */
+    private void dress() {
+        try {
+            List<Object> chats = new ArrayList<>(pick.chats());
+            CharSequence name = chats.size() == 1 ? Strips.name(chats.get(0)) : chats.size() + Look.say(" conversas", " chats");
+            Dress.open(Popup.activity(home.getContext()), chats, name, () -> {});
+            pick.close();
+        } catch (Exception error) {
+            Log.w("Inari", "customize", error);
+        }
     }
 
     private void run(Menu menu, MenuItem item) {

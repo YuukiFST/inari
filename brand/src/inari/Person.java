@@ -24,6 +24,7 @@ import android.widget.LinearLayout;
 import android.widget.ListView;
 import android.widget.TextView;
 import java.io.File;
+import java.util.Collections;
 import java.util.HashSet;
 import java.util.Locale;
 
@@ -50,14 +51,14 @@ public final class Person extends View implements ViewTreeObserver.OnPreDrawList
     private final Runnable poll = this::poll;
     private final boolean pt = Locale.getDefault().getLanguage().equals("pt");
     private boolean off, dirty = true, open, reading, here;
-    private int skipped, inset, rows, switches = -1;
+    private int skipped, inset, rows, drawn, switches = -1;
     private float middle;
     private View page, edge, menu;
     private ViewGroup header, body;
     private ListView list;
     private Cover cover;
     private Band face;
-    private LinearLayout privacy;
+    private LinearLayout privacy, dress;
     private Object contact, jid;
     private Bitmap full;
     private long stamp;
@@ -108,9 +109,11 @@ public final class Person extends View implements ViewTreeObserver.OnPreDrawList
         try {
             boolean moved = dirty && arrange();
             dirty = false;
-            if (moved && skipped++ < 3) {  // the page is only seen once it is in its final place
+            int now = body == null ? 0 : place();
+            if (moved && now == drawn && skipped++ < 3) {  // the page is only seen once it is in its final place, but a scroll loses no frame
                 return false;
             }
+            drawn = now;
             skipped = 0;
             follow();
         } catch (Throwable error) {
@@ -118,6 +121,11 @@ public final class Person extends View implements ViewTreeObserver.OnPreDrawList
             Log.w("Inari", "contact", error);
         }
         return true;
+    }
+
+    /** How far the page is from its start, in pixels. */
+    private int place() {
+        return list.getFirstVisiblePosition() > 0 ? cover.photoHeight() : -body.getTop();
     }
 
     /** Puts everything in place. True when that asked for another layout. */
@@ -143,6 +151,7 @@ public final class Person extends View implements ViewTreeObserver.OnPreDrawList
                 header.setBackground(fill);
             }
             edge();
+            Still.keep(page, list);
             Bitmap picture = picture();
             cover.size(picture == null ? inset + Look.dp(this, 200)
                     : Math.min(Math.round(page.getWidth() * 0.86f), page.getHeight() / 2));
@@ -150,6 +159,7 @@ public final class Person extends View implements ViewTreeObserver.OnPreDrawList
             cover.photo(picture);
             cover.actions((ViewGroup) body.findViewById(ACTIONS));
             names();
+            cover.pen(header.findViewById(BAR), body.findViewById(PHONE));
         }
         about();
         media();
@@ -356,11 +366,23 @@ public final class Person extends View implements ViewTreeObserver.OnPreDrawList
                 body.addView(card, body.indexOfChild(after) + 1);
             }
             body.addView(privacy, body.indexOfChild(card), new LinearLayout.LayoutParams(-1, -2));
+            Kin.open(getContext());
+            dress = Line.make(getContext(), Look.say("Personalizar", "Customize"));
+            dress.setOnClickListener(view -> {
+                Band.keep(jid, bitmap(header.findViewById(ROUND)));
+                Dress.open(Popup.activity(getContext()), Collections.singletonList(jid), cover.name.getText(), this::dressed);
+            });
+            body.addView(dress, body.indexOfChild(privacy), new LinearLayout.LayoutParams(-1, -2));
+            dressed();
         }
         Look.show(privacy, card.getVisibility() == VISIBLE && options.getVisibility() == VISIBLE);
         fold(card, !open);
         Line.mod((ViewGroup) options, MOD_HINT);
         count(options);
+    }
+
+    private void dressed() {
+        ((TextView) dress.getChildAt(1)).setText(Dress.summary(jid));
     }
 
     private void count(View options) {
@@ -424,7 +446,7 @@ public final class Person extends View implements ViewTreeObserver.OnPreDrawList
                 }
             }
         }
-        int gone = list.getFirstVisiblePosition() > 0 ? cover.photoHeight() : -body.getTop();
+        int gone = place();
         int start = cover.photoHeight() - inset - Look.dp(this, 48 + 60);
         int alpha = Math.max(0, Math.min(255, (gone - start) * 255 / Look.dp(this, 40)));
         cover.scrolled(gone);

@@ -33,6 +33,7 @@ final class Band extends View {
     private final float size;
     private Object shown, owner;
     ImageView source;  // the app's round photo
+    Motif frame;
     boolean online, chosen;
 
     Band(Context context, TextView name, float size) {
@@ -73,6 +74,13 @@ final class Band extends View {
         invalidate();
     }
 
+    /** A photo of this chat that is already in memory, for the pages where the list is not. */
+    static void keep(Object chat, Bitmap picture) {
+        if (picture != null && SEEN.get(chat) == null) {
+            SEEN.put(chat, picture);
+        }
+    }
+
     @Override
     protected void onDraw(Canvas canvas) {
         float dp = getResources().getDisplayMetrics().density;
@@ -98,6 +106,10 @@ final class Band extends View {
                 canvas.drawText(new String(Character.toChars(Character.toUpperCase(first))), place.centerX(),
                         place.centerY() - (letter.ascent() + letter.descent()) / 2, letter);
             }
+        }
+        Bitmap rim = frame == null ? null : Art.frame(this, frame, Math.round(size * dp * Rim.SIDE / Rim.PHOTO));
+        if (rim != null) {
+            canvas.drawBitmap(rim, (getWidth() - rim.getWidth()) / 2f, (getHeight() - rim.getHeight()) / 2f, null);
         }
         if (chosen) {
             FLAT.setColor(0xB3080808);
