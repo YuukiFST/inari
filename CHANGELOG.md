@@ -2,6 +2,24 @@
 
 Inari starts from GBWhatsApp Pro v27.21 with its ads, hidden pages, automatic backup and remote control removed. The [report](research/report/REPORT.md) lists each finding.
 
+## v12 (2026-12-28)
+
+Installs over v11 and keeps your chats.
+
+**Added**
+
+- **Faster way back when disconnected:** **Connect** opens the official app of the same phone right at the question about linking Inari. It still asks for your fingerprint and has to scan the QR code on another screen. `python research/scripts/connect.py` makes the PC that screen, with the phone on USB.
+- **Sign-in screens in the theme:** disconnected, terms, connecting and "bringing your chats" now look like the rest of Inari. The app's own screens stay underneath and do the work.
+- **Silence Inari in the home menu:** one switch for notifications, calls, the tone inside an open chat and the mod's own alerts (online, typing, profile and status views, hidden chats). Turning it off brings back what was on. The **Silent** block of the settings does the same, and holding it opens Android's own notification settings.
+
+## v11
+
+Installs over v10 and keeps your chats.
+
+**Added**
+
+- **Rename a contact without leaving Inari:** the pencil on the contact page asks for the new name and writes it in the phone's contacts. Without permission to write them, it opens the contacts app as before.
+
 ## v10 (2026-12-27)
 
 Installs over v9 and keeps your chats, banners and frames.

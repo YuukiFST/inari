@@ -33,9 +33,9 @@ Evidence: [technical report](research/report/REPORT.md). Other mods were not ana
 ## Install
 
 1. Install the APK from [Releases](https://github.com/YuukiFST/inari/releases). If you have GBWhatsApp, back up your chats and uninstall it first.
-2. Open Inari and accept the terms. **Do not type your number.**
-3. Tap the three dots > **Link as companion device**.
-4. In the official WhatsApp: **Linked devices** > **Link a device**, and scan the code.
+2. Unlock the phone, plug it into the PC with USB debugging on and run `python research/scripts/connect.py`. It opens both apps and shows the QR code on the PC.
+3. Put your finger on the reader and point the camera at the PC.
+4. No USB? Tap **Connect**, then **Show the QR code**, and get that screen onto another device: the official app has to scan it within about 20 seconds.
 
 Keep the official app installed and open it at least every 14 days, or Inari is logged out.
 
@@ -46,7 +46,7 @@ v9 and later have a new signature, so v8 has to be uninstalled first. To keep yo
 1. In Inari: three dots > **Inari Settings** > **Backup** > **Backup Inari data**. Wait until it ends.
 2. Copy `GBWhatsApp/GBBackups` and `Android/media/com.gbwhatsapp` from the phone's storage to a computer.
 3. Uninstall v8, install the new version and give it access to all files. Copy `com.gbwhatsapp` back to `Android/media`.
-4. Open it and tap **Restore backup** on the first screen. The app closes; open it again.
+4. Open it and tap **Other options**, then **Restore backup**. The app closes; open it again.
 
 The backup has no password and holds your whole account: delete it from the phone and the computer afterwards.
 
