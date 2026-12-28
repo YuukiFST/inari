@@ -1600,9 +1600,9 @@ HSPLX/0Bl;->A02(Ljava/lang/String;Ljava/lang/String;)V
 HSPLX/0Bm;-><clinit>()V
 HSPLX/0Bn;-><clinit>()V
 HSPLX/0Bo;-><init>()V
-HSPLX/0Bp;->A00(Ljava/io/File;Ljava/lang/String;)Lcom/gbwhatsapp/Me;
+HSPLX/0Bp;->A00(Ljava/io/File;Ljava/lang/String;)Lcom/inari/chat/Me;
 HSPLX/0Bp;->A01(Ljava/lang/String;)LX/0Cd;
-HSPLX/0Bp;->A02(Lcom/gbwhatsapp/Me;Lkotlin/jvm/functions/Function0;)LX/0Cj;
+HSPLX/0Bp;->A02(Lcom/inari/chat/Me;Lkotlin/jvm/functions/Function0;)LX/0Cj;
 HSPLX/0Bq;-><init>()V
 HSPLX/0Bq;->AOv(Ljava/lang/String;Ljava/lang/String;)V
 HSPLX/0Bq;->AOw(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)V
@@ -32714,7 +32714,7 @@ Lcom/facebook/superpack/AssetDecompressionException;
 Lcom/facebook/superpack/AssetDecompressor;
 Lcom/facebook/systrace/Systrace;
 Lcom/facebook/xplat/fbglog/FbGlog;
-Lcom/gbwhatsapp/Me;
+Lcom/inari/chat/Me;
 Lcom/google/android/exoplayer2/ext/opus/OpusDecoder;
 Lcom/google/android/gms/common/GooglePlayServicesUtil;
 Lcom/google/android/gms/tasks/OnSuccessListener;

@@ -1,6 +1,6 @@
 """Name, icon and look of the Inari builds: resources, layouts, four colour constants, the default font and our views.
 
-Folder names, preference files and the package name keep the old name on purpose: data and updates depend on them.
+Folder names, preference files and the package name keep the old name here; rename_app.py changes them from v13 on.
 """
 import glob
 import os

@@ -124,18 +124,18 @@
         },
         "compile.precompiled_methods": {
           "better": "higher",
-          "date": "2026-12-28T02:37:16.636Z",
+          "date": "2026-12-28T19:18:07.729Z",
           "first": {
             "date": "2026-12-22T23:32:11.779Z",
             "median": 0,
             "noise": 0,
             "ref": "no-git"
           },
-          "median": 24489,
+          "median": 24604,
           "noise": 0,
-          "ref": "b66b5be-dirty",
+          "ref": "9312cf7-dirty",
           "samples": [
-            24489
+            24604
           ],
           "unit": "methods"
         },

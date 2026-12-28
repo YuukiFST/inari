@@ -15,7 +15,7 @@ import webbrowser
 from pathlib import Path
 
 ADB = os.environ.get("ADB", "adb")
-INARI, OFFICIAL = "com.gbwhatsapp", "com.whatsapp"
+INARI, OFFICIAL = "com.inari.chat", "com.whatsapp"
 QR_SCREEN, CAMERA = "RegisterAsCompanionActivity", "QrScanner"
 PAGE = """<!doctype html><meta charset=utf-8><title>Inari</title>
 <style>body{margin:0;height:100vh;background:#080808;display:grid;place-content:center}

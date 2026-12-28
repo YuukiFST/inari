@@ -1,6 +1,7 @@
 """Count performance facts of an APK without running it. Prints one JSON line.
 
-Usage: python -I .perf/measure/apk.py   (GB_APK selects the file; default is the newest clean build)
+Usage: python -I .perf/measure/apk.py   (INARI_APK selects the file; default is the newest clean build;
+AAPT2 is the path of aapt2 when it is not on the PATH)
 """
 import glob
 import json
@@ -16,7 +17,7 @@ sys.path.insert(0, os.path.join(root, "research", "scripts"))
 from profile_check import read, valid15  # noqa: E402
 from profile_rules import Dex, parse  # noqa: E402
 
-path = os.environ.get("GB_APK") or max(glob.glob(os.path.join(root, "build", "*-v*.apk")), key=lambda name: int(re.search(r"-v(\d+)", name)[1]))
+path = os.environ.get("INARI_APK") or max(glob.glob(os.path.join(root, "build", "*-v*.apk")), key=lambda name: int(re.search(r"-v(\d+)", name)[1]))
 out = {}
 with zipfile.ZipFile(path) as apk:
     _, body, dexes, o = read(apk)
@@ -116,7 +117,7 @@ out["text_copies_per_key"] = calls(("Lrc/whatsapp/conversation/translateWatcher;
 # 1 when start-up opens the "blue ticks after reply" database without asking whether the option is on.
 START = code[(YO, "yo", "(Landroid/content/Context;)V")][0]
 out["unused_database_opens"] = int(START[0xB6 * 2] == 0x71 and struct.unpack_from("<H", START, 0xB7 * 2)[0] in index("Lcom/whatsapp/yo/a;", "d"))
-tree = subprocess.run([os.path.join(root, "research/tools/bt/android-16/aapt2.exe"), "dump", "xmltree", "--file",
+tree = subprocess.run([os.environ.get("AAPT2", "aapt2"), "dump", "xmltree", "--file",
                        "AndroidManifest.xml", path], capture_output=True, text=True, encoding="utf-8", check=True).stdout
 # largeHeap doubles Runtime.maxMemory() on common phones, and WhatsApp sizes each image cache as 1/8 of it.
 out["large_heap_requests"] = int("largeHeap" in tree and next(
