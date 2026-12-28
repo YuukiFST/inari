@@ -2,6 +2,21 @@
 
 Inari starts from GBWhatsApp Pro v27.21 with its ads, hidden pages, automatic backup and remote control removed. The [report](research/report/REPORT.md) lists each finding.
 
+## v10 (2026-12-27)
+
+Installs over v9 and keeps your chats, banners and frames.
+
+**Added**
+
+- **A theme for the whole chat:** the drawings now dress the open chat too: a scene behind the messages, bubbles, the bar at the top, the message field and the send button. The contact page follows with the drawing over the photo and its buttons in the same colour. **Customize** has four tabs: **Set** puts one drawing everywhere at once, and **List**, **Frame** and **Chat** change one place.
+- **Rain when a chat opens:** petals, hearts, leaves or sparks of the chosen drawing fall for a few seconds when you choose it, and then at most once every six hours for each chat. It can be turned off for each chat, and it stays off when the phone's animations are off.
+- **Special date:** the contact page tells how long you have been together, or known each other. When a month or a year is complete, it says so and the rain comes back more often.
+
+**Fixed**
+
+- **Grey ticks on a message that was already answered:** a person who turned read receipts off never sends the "read" notice, so the two ticks stayed grey even after the answer. Now a delivered message turns blue inside the chat once the person writes after it. Groups are left out, and the message's own info page still shows only what WhatsApp confirmed.
+- **Sending several messages:** v9 said the chat goes to its end after a message of yours, but that part never ran, because the chat list of the mod has another name than the one it looked for. It works now.
+
 ## v9 (2026-12-27)
 
 **Installing over v8 does not work:** v9 is signed with a new key, because the old one was lost, and Android refuses an update signed with another key. Follow [Coming from v8](README.md#coming-from-v8) to keep your chats.
@@ -15,7 +30,7 @@ Inari starts from GBWhatsApp Pro v27.21 with its ads, hidden pages, automatic ba
 **Fixed**
 
 - **Contact page scrolling:** the page laid itself out again without end and dropped frames while it scrolled. It now settles once and scrolls smoothly.
-- **Sending several messages:** the chat goes to its end after a message of yours, also when it had fallen behind. A message from someone else does not move what you are reading.
+- **Sending several messages:** the chat goes to its end after a message of yours, also when it had fallen behind. A message from someone else does not move what you are reading. (This one had no effect in v9 and works from v10.)
 - **Ticks in the chat list:** the ticks of a read message are blue, as they are inside the chat. They were grey, and could also stay behind until the list was touched.
 
 ## v8 (2026-12-26)

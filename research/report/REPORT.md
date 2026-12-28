@@ -297,6 +297,22 @@ Measured on the moto g54 with `dumpsys gfxinfo`:
 v8 was not measured this way on the phone.
 A backup made in v8 was restored in v9 with the login and the chats kept.
 
+### v10: themes for the whole chat
+
+Built on 2026-12-27, SHA-256 `a21c21109210e3541191b41ebce5e726f07ab80e6ebaa2218471c05b028653bf`, from the v9 file with `scripts/repack.py` and the same certificate.
+It changes the code of `brand/src`, the version text and the compile profiles.
+
+Checked on the moto g54, installed over v9 with the login, chats and banners kept:
+
+- Answered messages show blue ticks and the last unanswered one stays grey, in a chat whose contact never sends the "read" notice.
+- After a message sent from further up, and after several in a row, the chat is at its end. The fix of v9 for this never ran: it looked for the list by the name of its class, and the mod uses a subclass.
+- A theme chosen, changed and removed from inside the chat, with the background, bubbles, bar, field and button following each time.
+- The rain, in a screen recording: 338 frames in 6.8 s, and no gap over 40 ms while it falls.
+
+The static gate has 27 of 28 metrics equal or better, with 24,489 precompiled methods against 24,101.
+The APK grew from 162,277 to 162,546 KB (0.17%), over the limit of 0.1%, so its baselines were not moved.
+Scrolling a long chat with a theme on was not measured.
+
 ## Checked and not found
 
 - Domains, paths and commands of CanesSpy and Triada published by Kaspersky.
@@ -328,8 +344,8 @@ The criterion was to require collection and upload in the same flow.
 
 ## Clean version
 
-Current file: v9 (Inari), SHA-256 `0476cf40786ecb05aa9abe5729ed3168cc76e46a30f284616ba3e7ac49025f6a`.
-It has the 1,408 edits in 347 files of v8 and the changes of v9 above, besides the new signature.
+Current file: v10 (Inari), SHA-256 `a21c21109210e3541191b41ebce5e726f07ab80e6ebaa2218471c05b028653bf`.
+It has the 1,408 edits in 347 files of v8 and the changes of v9 and v10 above, besides the new signature.
 The exact list of v8, with the content before and after, is in `build/changes-v8.json`; what changed for the user is in `CHANGELOG.md`.
 v1 to v7 are no longer published; their lists of changes are in the git history.
 

@@ -26,7 +26,7 @@ Evidence: [technical report](research/report/REPORT.md). Other mods were not ana
 
 - Keeps deleted messages and view-once media
 - Hides last seen, typing and read receipts
-- Separates chats into love, family, friends and work, with a banner and a frame for each person
+- Separates chats into love, family, friends and work, with a theme for each person: chat background, bubbles, banner and frame
 - Pauses the official WhatsApp, so you are not notified twice
 - Removes suggested channels and Meta AI
 
@@ -41,12 +41,12 @@ Keep the official app installed and open it at least every 14 days, or Inari is 
 
 ### Coming from v8
 
-v9 has a new signature, so v8 has to be uninstalled first. To keep your chats:
+v9 and later have a new signature, so v8 has to be uninstalled first. To keep your chats:
 
 1. In Inari: three dots > **Inari Settings** > **Backup** > **Backup Inari data**. Wait until it ends.
 2. Copy `GBWhatsApp/GBBackups` and `Android/media/com.gbwhatsapp` from the phone's storage to a computer.
-3. Uninstall v8, install v9 and give it access to all files. Copy `com.gbwhatsapp` back to `Android/media`.
-4. Open v9 and tap **Restore backup** on the first screen. The app closes; open it again.
+3. Uninstall v8, install the new version and give it access to all files. Copy `com.gbwhatsapp` back to `Android/media`.
+4. Open it and tap **Restore backup** on the first screen. The app closes; open it again.
 
 The backup has no password and holds your whole account: delete it from the phone and the computer afterwards.
 
