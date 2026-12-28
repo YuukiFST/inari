@@ -5,18 +5,18 @@
       "metrics": {
         "apk.size_kb": {
           "better": "lower",
-          "date": "2026-12-22T23:32:14.772Z",
+          "date": "2026-12-28T02:37:16.636Z",
           "first": {
             "date": "2026-12-22T23:32:11.779Z",
             "median": 162637,
             "noise": 0,
             "ref": "no-git"
           },
-          "median": 162277,
+          "median": 162546,
           "noise": 0,
-          "ref": "no-git",
+          "ref": "b66b5be",
           "samples": [
-            162277
+            162546
           ],
           "unit": "KB"
         },
@@ -124,18 +124,18 @@
         },
         "compile.precompiled_methods": {
           "better": "higher",
-          "date": "2026-12-26T22:15:19.658Z",
+          "date": "2026-12-28T02:37:16.636Z",
           "first": {
             "date": "2026-12-22T23:32:11.779Z",
             "median": 0,
             "noise": 0,
             "ref": "no-git"
           },
-          "median": 24101,
+          "median": 24489,
           "noise": 0,
-          "ref": "faae780-dirty",
+          "ref": "b66b5be-dirty",
           "samples": [
-            24101
+            24489
           ],
           "unit": "methods"
         },

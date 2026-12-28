@@ -310,7 +310,7 @@ Checked on the moto g54, installed over v9 with the login, chats and banners kep
 - The rain, in a screen recording: 338 frames in 6.8 s, and no gap over 40 ms while it falls.
 
 The static gate has 27 of 28 metrics equal or better, with 24,489 precompiled methods against 24,101.
-The APK grew from 162,277 to 162,546 KB (0.17%), over the limit of 0.1%, so its baselines were not moved.
+The APK grew from 162,277 to 162,546 KB (0.17%), over the limit of 0.1%; the owner accepted the new size as the baseline.
 Scrolling a long chat with a theme on was not measured.
 
 ## Checked and not found
