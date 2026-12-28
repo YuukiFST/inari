@@ -7,7 +7,7 @@ import os
 import re
 import struct
 
-NAME, VERSION = "Inari", "Inari v10 (GB 27.21)"
+NAME, VERSION = "Inari", "Inari v12 (GB 27.21)"
 RES = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "brand")
 FILES = {os.path.relpath(p, RES).replace(os.sep, "/"): p for top in ("res", "assets")
          for p in glob.glob(os.path.join(RES, top, "**", "*.*"), recursive=True) if os.sep + "inari" + os.sep not in p}
@@ -55,7 +55,15 @@ DOODLE = 0x7F060908  # tint of the drawing over the chat background
 WALLPAPERS = ("sakura",)  # drawn by brand/wallpapers/*.html
 ASSETS = tuple(f"assets/inari/{name}.webp" for name in WALLPAPERS)
 DEX = "classes18.dex"  # brand/src, compiled by brand/build_dex.sh
-VIEWS = {  # layout -> (class of ours, id of the element that receives it as its last child)
+JOIN = {  # the screens that link this app to the official one, each covered by a page of the theme
+    "res/layout/layout04a4.xml": ("inari.Join", 0x7F0B3530),  # disconnected
+    **dict.fromkeys((f"res/{folder}/{name}.xml" for folder in ("layout", "layout-land") for name in ("layout08ba", "layout08b6")),
+                    ("inari.Join", 0x7F0B16F8)),  # terms
+    "res/layout/layout147d.xml": ("inari.Join", 0x7F0B392B),  # number of a new account
+    **dict.fromkeys(("res/layout/layout146e.xml", "res/layout/layout1478.xml"), ("inari.Join", 0x7F0B3742)),  # QR code
+    "res/layout/layout04a0.xml": ("inari.Join", 2)}  # linked, chats on their way: no id there, so the second element
+VIEWS = {  # layout -> (class of ours, id or place of the element that receives it as its last child)
+    **JOIN,
     "res/layout-v1/home_stock.xml": ("inari.Home", 0x7F0B30CF),  # above the pages of the home screen
     "res/layout/layout0759.xml": ("inari.Strips", 0x7F0B106C),  # beside the chat list
     "res/layout/layout057a.xml": ("inari.Head", 0x7F0B3C9E),  # beside the toolbar of a chat
@@ -311,7 +319,7 @@ def brand_layout(name, original, changes):
 def add_view(name, original, changes):
     """Add one empty view of our own to a layout. The inflater creates it from its class name."""
     view, parent = VIEWS[name]
-    d, pool, chunks, o, depth, inside, line = original, 8, [], 8, 0, None, 0
+    d, pool, chunks, o, depth, inside, line, place = original, 8, [], 8, 0, None, 0, 0
     size, count, styles, flags, start = (u32(d, pool + at) for at in (4, 8, 12, 16, 20))
     assert flags & 0x100 and not styles, f"{name}: unexpected string pool"
     text = view.encode()
@@ -324,14 +332,15 @@ def add_view(name, original, changes):
     while o < len(d):
         kind, header, size = struct.unpack_from("<HHI", d, o)
         depth += kind == 0x0102
+        place += kind == 0x0102
         if kind == 0x0180:
             resources = [u32(d, p) for p in range(o + header, o + size, 4)]
         elif kind == 0x0102 and inside is None:
             ext, line = o + header, u32(d, o + 8)
             rows = {resources[u32(d, a + 4)]: a for a in range(ext + 20, ext + 20 + 20 * u16(d, ext + 12), 20)
                     if u32(d, a + 4) < len(resources)}
-            if 0x010100D0 in rows and u32(d, rows[0x010100D0] + 16) == parent:
-                inside, space = depth, u32(d, rows[0x010100D0])
+            if place == parent or 0x010100D0 in rows and u32(d, rows[0x010100D0] + 16) == parent:
+                inside, space = depth, u32(d, rows[0x010100F4])
         elif kind == 0x0103 and depth == inside:  # before the end tag of the parent
             tag = struct.pack("<II", 0xFFFFFFFF, count)
             sides = b"".join(struct.pack("<IIIHBBI", space, resources.index(key), 0xFFFFFFFF, 8, 0, 5, 1)  # 0dp

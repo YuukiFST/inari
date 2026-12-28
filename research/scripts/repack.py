@@ -1,4 +1,5 @@
-"""Build an unsigned APK from the previous release: new brand/classes18.dex, version text, read tick and compile profile.
+"""Build an unsigned APK from the previous release: new brand/classes18.dex, version text, read tick, sign-in pages
+and compile profile.
 
 Usage: python -I repack.py <release.apk> <unsigned-out.apk> <old-version> <new-version> [profile-dir]
 Only for a release that changes nothing else. An edit to the app itself needs clean_apk.py and the original APK.
@@ -11,7 +12,7 @@ import sys
 import zipfile
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from brand_edits import DEX, READ_STYLE, READ_TICK, RES, values  # noqa: E402
+from brand_edits import DEX, JOIN, READ_STYLE, READ_TICK, RES, add_view, values  # noqa: E402
 
 PROFILE = {"assets/dexopt/baseline.prof": "baseline.prof", "assets/dexopt/baseline.profm": "baseline.profm",
            "assets/art-profile/baseline.prof": "baseline15.prof"}
@@ -39,6 +40,10 @@ with zipfile.ZipFile(source) as zin, zipfile.ZipFile(target, "w") as zout:
             struct.pack_into("<I", body, ticks[0] + 4, READ_TICK)
             body = bytes(body)
             replaced.add(name)
+        elif name in JOIN:
+            if JOIN[name][0].encode() not in body:
+                body = add_view(name, body, [])
+            replaced.add(name)
         elif name == DEX:
             body = open(os.path.join(RES, DEX), "rb").read()
             replaced.add(name)
@@ -48,6 +53,6 @@ with zipfile.ZipFile(source) as zin, zipfile.ZipFile(target, "w") as zout:
         entry = zipfile.ZipInfo(name, (1980, 1, 1, 0, 0, 0))
         entry.compress_type, entry.external_attr = info.compress_type, info.external_attr
         zout.writestr(entry, body, compresslevel=9)
-expected = {"resources.arsc", DEX} | (set(PROFILE) if profile_dir else set())
+expected = {"resources.arsc", DEX, *JOIN} | (set(PROFILE) if profile_dir else set())
 assert replaced == expected, f"files not found: {expected - replaced}"
 print("replaced", *sorted(replaced))

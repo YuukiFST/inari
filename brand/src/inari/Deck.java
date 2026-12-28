@@ -56,7 +56,15 @@ final class Deck extends LinearLayout {
         title.setText("Settings");
         title.setPadding(side, Look.dp(this, 26), side, Look.dp(this, 14));
         addView(title);
-        silent = new Tile(activity, Icon.SILENT, "Silent", () -> flip(Options.SILENT));
+        silent = new Tile(activity, Icon.SILENT, "Silent", () -> {
+            Silence.set(activity, !Silence.on());
+            refresh();
+        });
+        silent.setOnLongClickListener(view -> {
+            Silence.system(activity);
+            return true;
+        });
+        Silence.complete(activity);
         seen = new Tile(activity, Icon.EYE, "Last seen", () -> {
             Options.restart();  // the app reads this one only when it starts
             flip(Options.SEEN);
@@ -181,9 +189,9 @@ final class Deck extends LinearLayout {
 
     /** Reads the settings again: at the start, after a tap and on the way back from another screen. */
     void refresh() {
-        boolean quiet = Options.on(Options.SILENT, true, false), frozen = Options.on(Options.SEEN, true, false);
+        boolean quiet = Silence.on(), frozen = Options.on(Options.SEEN, true, false);
         boolean hidden = Every.on(Every.READ), locked = Options.locked();
-        silent.show(quiet, quiet ? "No calls, no alerts" : "Calls and alerts ring");
+        silent.show(quiet, quiet ? "No calls, alerts or sounds" : "Calls and alerts ring");
         seen.show(frozen, frozen ? "Frozen" : "Everyone sees it live");
         ticks.show(hidden, !hidden ? "Blue when I read" : Options.on(Options.REPLY, true, false) ? "Blue after I reply" : "Never blue");
         lock.show(locked, locked ? "On" : "Off");

@@ -229,9 +229,14 @@ final class Popup {
             chosen.addAll(rest);
             rest.clear();
         }
-        if (home && !more && Official.installed(context)) {
-            official(rows, window);
+        if (home && !more) {
+            Silence.complete(context);
+            flip(rows, window, Look.say("Silenciar Inari", "Silence Inari"), Icon.SILENT, Silence::on, () -> Silence.set(context, !Silence.on()));
             count++;
+            if (Official.installed(context)) {
+                official(rows, window);
+                count++;
+            }
         }
         if (more) {
             chosen = rest;
@@ -281,28 +286,39 @@ final class Popup {
         scroll.animate().alpha(1).scaleX(1).scaleY(1).setDuration(110).setInterpolator(new DecelerateInterpolator(2)).start();
     }
 
-    /** The switch that keeps the official app offline: it turns under the finger, then the menu closes. */
+    /** The switch that keeps the official app offline. */
     private static void official(LinearLayout rows, PopupWindow window) {
         Context context = rows.getContext();
-        boolean pt = Locale.getDefault().getLanguage().equals("pt");
-        row(rows, pt ? "Pausar oficial" : Quick.NAME, new Icon(Icon.MESSAGE, Look.dp(rows, 20), Look.MUTED), true, window, () -> { });
+        flip(rows, window, Look.say("Pausar oficial", Quick.NAME), Icon.MESSAGE, () -> Plan.paused(context), () -> {
+            if (!Official.flip(context)) {
+                window.dismiss();
+                context.startActivity(Official.question(context));
+            }
+        });
+    }
+
+    /** Whether a switch of the menu is on. */
+    private interface State {
+        boolean on();
+    }
+
+    /** A row with a switch: it turns under the finger, then the menu closes. */
+    private static void flip(LinearLayout rows, PopupWindow window, String title, int kind, State state, Runnable tap) {
+        Context context = rows.getContext();
+        row(rows, title, new Icon(kind, Look.dp(rows, 20), Look.MUTED), true, window, () -> { });
         View text = rows.getChildAt(rows.getChildCount() - 1);
         rows.removeView(text);
         FrameLayout line = new FrameLayout(context);
         line.addView(text, new FrameLayout.LayoutParams(-1, -1));
         Toggle toggle = new Toggle(context);
-        toggle.setChecked(Plan.paused(context));
+        toggle.setChecked(state.on());
         FrameLayout.LayoutParams end = new FrameLayout.LayoutParams(-2, -2, Gravity.CENTER_VERTICAL | Gravity.END);
         end.setMarginEnd(Look.dp(rows, 12));
         line.addView(toggle, end);
         text.setOnClickListener(view -> {
-            if (Official.flip(context)) {
-                toggle.setChecked(Plan.paused(context));
-                rows.postDelayed(window::dismiss, 280);
-            } else {
-                window.dismiss();
-                context.startActivity(Official.question(context));
-            }
+            tap.run();
+            toggle.setChecked(state.on());
+            rows.postDelayed(window::dismiss, 280);
         });
         rows.addView(line, new LinearLayout.LayoutParams(-1, Look.dp(rows, ROW)));
     }

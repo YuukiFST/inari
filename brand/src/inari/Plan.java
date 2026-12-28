@@ -63,10 +63,10 @@ final class Plan {
         }
         SharedPreferences.Editor edit = store.edit().putBoolean(PAUSED, pause).putLong(UNTIL, 0);
         if (pause) {
-            edit.putLong(LAST, System.currentTimeMillis()).putBoolean(QUIET, Options.on(Options.SILENT, true, false));
-            Options.set(Options.SILENT, false);
+            edit.putLong(LAST, System.currentTimeMillis()).putBoolean(QUIET, Silence.on());
+            Silence.set(context, false);
         } else if (store.getBoolean(QUIET, false)) {
-            Options.set(Options.SILENT, true);
+            Silence.set(context, true);
         }
         edit.commit();  // the service reads it next, maybe in a new process
         plan(context);

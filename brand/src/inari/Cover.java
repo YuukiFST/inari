@@ -200,6 +200,7 @@ final class Cover extends LinearLayout {
     /**
      * The pen beside the name does what the app hides under its three dots: edits the contact, or saves a number that is not one yet.
      * On a linked device the app offers neither, because the names come from the official one, which reads the phone's contacts.
+     * So the pen writes there.
      */
     void pen(View bar, TextView number) throws Exception {
         Menu menu = bar == null ? null : Popup.menu(bar);
@@ -213,7 +214,7 @@ final class Cover extends LinearLayout {
             book = tel;
             pen.setContentDescription(Look.say("Editar o nome", "Edit the name"));
             pen.setImageDrawable(new Icon(Icon.PEN, Look.dp(this, 20), Look.READ));
-            pen.setOnClickListener(view -> contacts(tel));
+            pen.setOnClickListener(view -> Rename.ask(Popup.activity(getContext()), tel, name.getText().toString(), () -> contacts(tel)));
         }
         if (found == null || TextUtils.equals(found.getTitle(), pen.getContentDescription())) {
             return;
@@ -225,7 +226,7 @@ final class Cover extends LinearLayout {
     }
 
     /**
-     * Finds this person in the phone's contacts by the name, or offers to save a number without one. Not by the number: Brazilian ones
+     * For when this app may not write the phone's contacts: finds this person in them by the name, or offers to save a number without one. Not by the number: Brazilian ones
      * are saved with or without the ninth digit, and Android does not match one with the other.
      */
     private void contacts(String tel) {
