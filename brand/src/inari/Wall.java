@@ -77,18 +77,37 @@ final class Wall extends Drawable {
         private ImageView place;
         private Drawable seen;
         private boolean loading;
+        private Drawable before;  // what a motif took the place of
 
-        void sync(View header) throws Exception {
+        /** @param motif what this chat wears, or null for the background of all chats */
+        void sync(View header, Motif motif) throws Exception {
             if (place == null || !place.isAttachedToWindow()) {
                 View found = header.getRootView().findViewById(PLACE);
                 place = found instanceof ImageView ? (ImageView) found : null;
                 seen = null;
                 loading = false;
+                before = null;
             }
             Drawable now = place == null ? null : inner(place.getDrawable());
+            if (now == null) {
+                return;
+            }
+            if (motif != null) {
+                if (!(now instanceof Backdrop) || ((Backdrop) now).motif != motif) {
+                    before = now instanceof Backdrop ? before : now;
+                    hang(new Backdrop(place, motif));
+                }
+                return;
+            }
+            if (now instanceof Backdrop && before != null) {
+                hang(before);
+                before = null;
+                seen = null;
+                return;
+            }
             Art art = chosen(header.getContext());
             boolean ours = now instanceof Wall;
-            if (now == null || loading || ours && ((Wall) now).art == art || !ours && now == seen) {
+            if (loading || ours && ((Wall) now).art == art || !ours && now == seen) {
                 return;
             }
             seen = now;
@@ -109,8 +128,12 @@ final class Wall extends Drawable {
         }
 
         private void hang(Art art, Bitmap picture) {
+            hang(new Wall(art, picture));
+        }
+
+        private void hang(Drawable picture) {
             try {
-                seen = new Wall(art, picture);
+                seen = picture;
                 place.getClass().getMethod("setDrawable", Drawable.class).invoke(place, seen);
             } catch (Exception error) {
                 Log.w("Inari", "wallpaper", error);

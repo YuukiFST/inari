@@ -12,7 +12,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-/** What the owner of this phone chose for each chat: its circle, its banner and its frame. It stays on this phone and nobody else sees it. */
+/** What the owner of this phone chose for each chat: its circle, its motifs and its day. It stays on this phone and nobody else sees it. */
 final class Kin {
     /** A group of chats that belong together. */
     static final class Circle {
@@ -29,24 +29,63 @@ final class Kin {
 
     static final class Style {
         final String circle;
-        final Motif banner, frame;
+        final Motif banner, frame, chat;
+        /** The day that matters to the two, as 20250214, or 0. */
+        final int since;
+        /** Whether nothing falls over the chat when it opens. */
+        final boolean calm;
 
-        Style(String circle, Motif banner, Motif frame) {
+        Style(String circle, Motif banner, Motif frame, Motif chat, int since, boolean calm) {
             this.circle = circle;
             this.banner = banner;
             this.frame = frame;
+            this.chat = chat;
+            this.since = since;
+            this.calm = calm;
+        }
+
+        Motif at(Part part) {
+            return part == Part.BANNER ? banner : part == Part.FRAME ? frame : chat;
         }
 
         Style with(String circle) {
-            return new Style(circle, banner, frame);
+            return new Style(circle, banner, frame, chat, since, calm);
         }
 
-        Style with(Motif motif, boolean around) {
-            return around ? new Style(circle, banner, motif) : new Style(circle, motif, frame);
+        Style with(Part part, Motif motif) {
+            return new Style(circle, part == Part.BANNER ? motif : banner, part == Part.FRAME ? motif : frame,
+                    part == Part.CHAT ? motif : chat, since, calm);
+        }
+
+        Style with(int since) {
+            return new Style(circle, banner, frame, chat, since, calm);
+        }
+
+        Style with(boolean calm) {
+            return new Style(circle, banner, frame, chat, since, calm);
+        }
+
+        private boolean plain() {
+            return circle.isEmpty() && banner == null && frame == null && chat == null && since == 0 && !calm;
+        }
+
+        /** As it is saved. Version 9 wrote the first three only. */
+        private String text() {
+            return circle + "|" + name(banner) + "|" + name(frame) + "|" + name(chat) + "|" + since + "|" + (calm ? 1 : 0);
+        }
+
+        private static Style read(String text) {
+            String[] parts = text.split("\\|", -1);
+            if (parts.length < 3) {
+                return null;
+            }
+            boolean more = parts.length >= 6 && parts[4].matches("[0-9]{1,8}");
+            return new Style(parts[0], Motif.named(parts[1]), Motif.named(parts[2]), more ? Motif.named(parts[3]) : null,
+                    more ? Integer.parseInt(parts[4]) : 0, more && parts[5].equals("1"));
         }
     }
 
-    static final Style PLAIN = new Style("", null, null);
+    static final Style PLAIN = new Style("", null, null, null, 0, false);
     private static final String CHAT = "chat:", SPLIT = "split", CLOSED = "closed";
     private static final char OWN = '+';  // starts the id of a circle that the owner named
     private static final int[] COLORS = {0xFFC79BD0, 0xFF8FBF8A, 0xFFD98E6A, 0xFF7FA6E0};
@@ -69,15 +108,15 @@ final class Kin {
         split = store.getBoolean(SPLIT, true);
         SHUT.addAll(store.getStringSet(CLOSED, new HashSet<>()));
         for (Map.Entry<String, ?> saved : store.getAll().entrySet()) {
-            String[] parts = String.valueOf(saved.getValue()).split("\\|", -1);
-            if (saved.getKey().startsWith(CHAT) && parts.length == 3) {
-                STYLES.put(saved.getKey().substring(CHAT.length()), new Style(parts[0], Motif.named(parts[1]), Motif.named(parts[2])));
+            Style style = saved.getKey().startsWith(CHAT) ? Style.read(String.valueOf(saved.getValue())) : null;
+            if (style != null) {
+                STYLES.put(saved.getKey().substring(CHAT.length()), style);
             }
         }
     }
 
     /** The address of a chat as text, the same in every version of the app. */
-    private static String address(Object chat) {
+    static String address(Object chat) {
         try {
             if (raw == null) {
                 raw = Class.forName("com.whatsapp.infra.core.jid.Jid").getMethod("getRawString");
@@ -90,8 +129,19 @@ final class Kin {
     }
 
     static Style of(Object chat) {
-        Style style = chat == null || STYLES.isEmpty() ? null : STYLES.get(address(chat));
+        return chat == null || STYLES.isEmpty() ? PLAIN : at(address(chat));
+    }
+
+    /** The style of the chat with this address. */
+    static Style at(String address) {
+        Style style = STYLES.get(address);
         return style == null ? PLAIN : style;
+    }
+
+    /** Whether a chat is with one person, not a group, a channel or a broadcast. */
+    static boolean person(Object chat) {
+        String address = chat == null ? "" : address(chat);
+        return address.endsWith("@s.whatsapp.net") || address.endsWith("@lid");
     }
 
     static void circle(Collection<?> chats, String circle) {
@@ -101,9 +151,28 @@ final class Kin {
         changed();
     }
 
-    static void motif(Collection<?> chats, Motif motif, boolean around) {
+    /** Puts a motif in these places, or takes it from them when there is none. */
+    static void motif(Collection<?> chats, Motif motif, Part... parts) {
         for (Object chat : chats) {
-            keep(chat, of(chat).with(motif, around));
+            Style style = of(chat);
+            for (Part part : parts) {
+                style = style.with(part, motif);
+            }
+            keep(chat, style);
+            Rain.again(address(chat));
+        }
+        changed();
+    }
+
+    static void since(Object chat, int day) {
+        keep(chat, of(chat).with(day));
+        changed();
+    }
+
+    static void calm(Collection<?> chats, boolean calm) {
+        for (Object chat : chats) {
+            keep(chat, of(chat).with(calm));
+            Rain.again(address(chat));
         }
         changed();
     }
@@ -113,13 +182,13 @@ final class Kin {
         if (address.isEmpty()) {
             return;
         }
-        if (style.circle.isEmpty() && style.banner == null && style.frame == null) {
+        if (style.plain()) {
             STYLES.remove(address);
             store.edit().remove(CHAT + address).apply();
             return;
         }
         STYLES.put(address, style);
-        store.edit().putString(CHAT + address, style.circle + "|" + name(style.banner) + "|" + name(style.frame)).apply();
+        store.edit().putString(CHAT + address, style.text()).apply();
     }
 
     private static String name(Motif motif) {
@@ -129,6 +198,11 @@ final class Kin {
     private static void changed() {
         version++;
         Strips.again();
+    }
+
+    /** Whether this chat is with the partner: its circle says so, or its motif when it has no circle. */
+    static boolean love(Style style) {
+        return style.circle.equals("love") || style.circle.isEmpty() && style.chat != null && style.chat.romantic();
     }
 
     /** Whether the chat list is parted by circle. */

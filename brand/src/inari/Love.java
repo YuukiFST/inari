@@ -113,18 +113,9 @@ final class Love {
             float part = i / (float) turns, size = r * (0.8f - 0.68f * part), away = r * 0.17f * (1 - part);
             double way = Math.toRadians(i * 137.5);
             float px = x + (float) Math.cos(way) * away, py = y + (float) Math.sin(way) * away;
-            canvas.drawCircle(px, py, size, Shapes.fill(mix(dark, light, part)));
+            canvas.drawCircle(px, py, size, Shapes.fill(Shapes.mix(dark, light, part)));
             canvas.drawCircle(px, py, size, Shapes.line(line, r * 0.04f));
         }
-    }
-
-    private static int mix(int from, int to, float part) {
-        int color = 0xFF;
-        for (int shift = 16; shift >= 0; shift -= 8) {
-            int a = from >> shift & 255, b = to >> shift & 255;
-            color = color << 8 | Math.round(a + (b - a) * part);
-        }
-        return color;
     }
 
     private static void roses(Canvas canvas, float w, float h) {

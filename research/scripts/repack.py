@@ -19,7 +19,8 @@ SIGNATURE = re.compile(r"META-INF/(MANIFEST\.MF|[^/]+\.(SF|RSA|DSA|EC))")
 
 source, target, old, new = sys.argv[1:5]
 profile_dir = sys.argv[5] if len(sys.argv) > 5 else None
-old_text, new_text = (f"Inari {v} (GB".encode() for v in (old, new))
+# The text is changed in place. From v10 on the number has two digits, so the V of the GB version gives its place.
+old_text, new_text = (f"Inari {v} (GB {'V' if len(v) == 2 else ''}27.21)".encode() for v in (old, new))
 assert len(old_text) == len(new_text), "the version text must keep its length"
 
 replaced = set()

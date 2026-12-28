@@ -7,7 +7,7 @@ import os
 import re
 import struct
 
-NAME, VERSION = "Inari", "Inari v9 (GB V27.21)"
+NAME, VERSION = "Inari", "Inari v10 (GB 27.21)"
 RES = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "brand")
 FILES = {os.path.relpath(p, RES).replace(os.sep, "/"): p for top in ("res", "assets")
          for p in glob.glob(os.path.join(RES, top, "**", "*.*"), recursive=True) if os.sep + "inari" + os.sep not in p}

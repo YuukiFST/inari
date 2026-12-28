@@ -1,5 +1,8 @@
 package inari;
 
+import android.graphics.ColorFilter;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
 import android.graphics.drawable.InsetDrawable;
@@ -20,9 +23,12 @@ final class Field {
 
     private View capsule, row, input, buttons, action, emoji, attach;
     private ViewGroup line;
-    private Drawable shape;
+    private GradientDrawable shape, cursor;
+    private Drawable dyed;
+    private ColorFilter own;
+    private Motif worn, dye;
 
-    void sync(View header, ViewGroup send, boolean look) {
+    void sync(View header, ViewGroup send, boolean look, Motif motif) {
         if (look && (capsule == null || !capsule.isAttachedToWindow())) {
             find(header.getRootView().findViewById(CAPSULE));
         }
@@ -36,6 +42,14 @@ final class Field {
         if (capsule.getBackground() != shape) {
             capsule.setBackground(shape);
         }
+        if (motif != worn) {
+            worn = motif;
+            shape.setColor(motif == null ? FILL : Shapes.mix(FILL, motif.to, 0.6f));
+            shape.setStroke(Math.max(1, Look.dp(capsule, 0.6f)), motif == null ? EDGE : Shapes.alpha(motif.accent, 0.4f));
+            if (cursor != null) {
+                cursor.setColor(motif == null ? CURSOR : motif.accent);
+            }
+        }
         margins(capsule, 10, 4, 10, 8);
         clear(input);
         pad(row, 4, 0);
@@ -48,6 +62,7 @@ final class Field {
             if (circle != null && !(circle instanceof InsetDrawable)) {
                 send.setBackground(new InsetDrawable(circle, Look.dp(send, INSET)));
             }
+            dye(send, motif);
             if (send.getElevation() != 0) {
                 send.setElevation(0);
             }
@@ -55,6 +70,26 @@ final class Field {
         if (attach instanceof ImageView && !(((ImageView) attach).getDrawable() instanceof Icon)) {
             ((ImageView) attach).setImageDrawable(new Icon(Icon.ADD, Look.dp(attach, 24), SOFT));
         }
+    }
+
+    /** Colours the button, which gets a new background from the app now and then. */
+    private void dye(View send, Motif motif) {
+        Drawable button = send.getBackground();
+        if (button == null || button == dyed && motif == dye) {
+            return;
+        }
+        if (button != dyed) {
+            Drawable circle = button instanceof InsetDrawable ? ((InsetDrawable) button).getDrawable() : button;
+            own = circle == null ? null : circle.getColorFilter();  // the app makes it white this way
+        }
+        if (motif != null) {
+            button.setColorFilter(new PorterDuffColorFilter(motif.accent, PorterDuff.Mode.SRC_IN));
+        } else if (button == dyed) {
+            button.setColorFilter(own);
+        }
+        send.invalidate();  // the circle inside the inset lost its way to the view when it was wrapped
+        dyed = button;
+        dye = motif;
     }
 
     /** The mod has other layouts for this field; only the default one, with all of these parts, is redrawn. */
@@ -89,6 +124,7 @@ final class Field {
         round.setColor(FILL);
         round.setStroke(Math.max(1, Look.dp(found, 0.6f)), EDGE);
         shape = round;
+        worn = null;
         if (line.indexOfChild(attach) > line.indexOfChild(entry)) {  // add first, then the text, then the emojis
             line.removeView(attach);
             line.addView(attach, 0);
@@ -98,7 +134,7 @@ final class Field {
             line.addView(emoji, line.indexOfChild(entry) + 1);
         }
         if (Build.VERSION.SDK_INT >= 29) {
-            GradientDrawable cursor = new GradientDrawable();
+            cursor = new GradientDrawable();
             cursor.setSize(Look.dp(found, 2), 0);
             cursor.setCornerRadius(Look.dp(found, 1));
             cursor.setColor(CURSOR);

@@ -36,10 +36,14 @@ public final class Head extends View implements ViewTreeObserver.OnPreDrawListen
     private final Wall.Hook wall = new Wall.Hook();
     private final Field field = new Field();
     private final Follow follow = new Follow();
+    private final Seen seen = new Seen();
+    private final Aura aura = new Aura();
+    private boolean plain;
 
     public Head(Context context, AttributeSet attrs) {
         super(context, attrs);
         setWillNotDraw(true);
+        Kin.open(context);
     }
 
     @Override
@@ -51,6 +55,7 @@ public final class Head extends View implements ViewTreeObserver.OnPreDrawListen
     @Override
     protected void onDetachedFromWindow() {
         getViewTreeObserver().removeOnPreDrawListener(this);
+        Bubble.motif = null;
         super.onDetachedFromWindow();
     }
 
@@ -68,7 +73,7 @@ public final class Head extends View implements ViewTreeObserver.OnPreDrawListen
     }
 
     private void update() throws Exception {
-        wall.sync(this);
+        wall.sync(this, aura.motif());
         if (bar == null || !bar.isAttachedToWindow()) {
             bar = ((View) getParent()).findViewById(BAR);
             name = null;
@@ -130,8 +135,17 @@ public final class Head extends View implements ViewTreeObserver.OnPreDrawListen
             }
         }
         light(look);
-        field.sync(this, send, look);
+        field.sync(this, send, look, aura.motif());
         follow.look(this, look);
+        seen.look(follow.list(), follow.rows());
+        if (!plain) {
+            try {
+                aura.look(this, bar, tile, follow);
+            } catch (Exception error) {  // the chat stays as the theme draws it
+                plain = true;
+                Log.w("Inari", "aura", error);
+            }
+        }
     }
 
     /** Whose photo this is, once the name is there: the photo may leave its view for a moment, and the same chat keeps it. */

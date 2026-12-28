@@ -22,21 +22,26 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 
-/** The page where a chat gets its circle, its banner and its frame. The row at the top shows it as the list will, and every tap counts at once. */
+/** The page where a chat gets its circle, its motifs and its day. The row at the top shows it as the list will, and every tap counts at once. */
 final class Dress {
-    private static final int GAP = 10, FRAMES = 4, BANNERS = 2;
+    private static final int GAP = 10, CHATS = 3, FRAMES = 4, BANNERS = 2;
+
+    private interface Change {
+        void to(boolean on);
+    }
 
     private final Activity activity;
     private final Collection<Object> chats;
     private final Dialog dialog;
-    private final LinearLayout page, grid;
+    private final LinearLayout page, grid, extras;
     private final Flow circles;
     private final FrameLayout sample;
     private final Art.Banner cloth;
     private final Band face;
-    private final TextView banner, frame, off, note;
+    private final TextView off, note;
+    private final TextView[] tabs = new TextView[1 + Part.values().length];
     private final List<Card> cards = new ArrayList<>();
-    private boolean framing;
+    private Part part;  // the one chosen now, or null for all of them at once
 
     @SuppressWarnings("deprecation")  // the replacement for the resize flag needs Android 11
     private Dress(Activity activity, Collection<Object> chats, CharSequence name, Runnable done) {
@@ -71,19 +76,23 @@ final class Dress {
         body.addView(circles);
         body.addView(split());
 
-        LinearLayout tabs = new LinearLayout(activity);
-        tabs.setPadding(dp(4), 0, dp(4), 0);
-        banner = tab("Banner", false);
-        frame = tab(Look.say("Moldura", "Frame"), true);
+        LinearLayout places = new LinearLayout(activity);
+        places.setPadding(dp(7), 0, dp(4), 0);
+        String[] names = {Look.say("Conjunto", "Set"), Look.say("Lista", "List"), Look.say("Moldura", "Frame"), Look.say("Conversa", "Chat")};
+        for (int i = 0; i < tabs.length; i++) {
+            tabs[i] = tab(names[i], i == 0 ? null : Part.values()[i - 1]);
+            places.addView(tabs[i], new LinearLayout.LayoutParams(-2, -1));
+        }
         off = text(Look.say("Tirar", "Remove"), 14, Look.MUTED, false);
         off.setGravity(Gravity.CENTER);
         off.setPadding(dp(12), 0, dp(12), 0);
         off.setOnClickListener(view -> wear(null));
-        tabs.addView(banner, new LinearLayout.LayoutParams(-2, -1));
-        tabs.addView(frame, new LinearLayout.LayoutParams(-2, -1));
-        tabs.addView(new View(activity), new LinearLayout.LayoutParams(0, 0, 1));
-        tabs.addView(off, new LinearLayout.LayoutParams(-2, -1));
-        body.addView(tabs, new LinearLayout.LayoutParams(-1, dp(48)));
+        places.addView(new View(activity), new LinearLayout.LayoutParams(0, 0, 1));
+        places.addView(off, new LinearLayout.LayoutParams(-2, -1));
+        body.addView(places, new LinearLayout.LayoutParams(-1, dp(48)));
+        extras = new LinearLayout(activity);
+        extras.setOrientation(LinearLayout.VERTICAL);
+        body.addView(extras);
         grid = new LinearLayout(activity);
         grid.setOrientation(LinearLayout.VERTICAL);
         grid.setPadding(dp(Look.SIDE), 0, dp(Look.SIDE), dp(32));
@@ -100,7 +109,7 @@ final class Dress {
         window.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE);
         dialog.setOnDismissListener(gone -> done.run());
         circles();
-        turn(false);
+        turn(null);
         dialog.show();
     }
 
@@ -140,16 +149,34 @@ final class Dress {
     }
 
     private View split() {
+        return option(Look.say("Separar a lista por círculo", "Part the list by circle"), Kin.split(), Kin::split);
+    }
+
+    private View option(String name, boolean on, Change change) {
         LinearLayout row = Deck.row(activity, null);
-        ((TextView) row.getChildAt(0)).setText(Look.say("Separar a lista por círculo", "Part the list by circle"));
+        ((TextView) row.getChildAt(0)).setText(name);
         Toggle toggle = new Toggle(activity);
-        toggle.setChecked(Kin.split());
+        toggle.setChecked(on);
         toggle.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
         row.addView(toggle);
         row.setOnClickListener(view -> {
-            Kin.split(!Kin.split());
-            toggle.setChecked(Kin.split());
+            toggle.setChecked(!toggle.isChecked());
+            change.to(toggle.isChecked());
         });
+        return row;
+    }
+
+    /** The day of the two. */
+    private View day() {
+        Object chat = chats.iterator().next();
+        int since = Kin.of(chat).since;
+        LinearLayout row = Deck.row(activity, null);
+        ((TextView) row.getChildAt(0)).setText(Look.say("Data especial", "Special date"));
+        ((TextView) row.getChildAt(1)).setText(since == 0 ? Look.say("Escolher", "Choose") : Since.date(since));
+        row.setOnClickListener(view -> Wheels.day(activity, Look.say("Data especial", "Special date"), since, day -> {
+            Kin.since(chat, day);
+            turn(part);
+        }));
         return row;
     }
 
@@ -166,12 +193,12 @@ final class Dress {
         return same == null ? "" : same;
     }
 
-    private Motif motif(boolean around) {
+    private Motif motif(Part part) {
         Motif same = null;
         boolean first = true;
         for (Object chat : chats) {
             Kin.Style style = Kin.of(chat);
-            Motif one = around ? style.frame : style.banner;
+            Motif one = style.at(part);
             if (!first && one != same) {
                 return null;
             }
@@ -262,22 +289,34 @@ final class Dress {
         }
     }
 
-    private TextView tab(String name, boolean frames) {
-        TextView tab = text(name, 17, Look.MUTED, false);
+    private TextView tab(String name, Part to) {
+        TextView tab = text(name, 15, Look.MUTED, false);
         tab.setGravity(Gravity.CENTER);
-        tab.setPadding(dp(12), 0, dp(12), 0);
-        tab.setOnClickListener(view -> turn(frames));
+        tab.setPadding(dp(9), 0, dp(9), 0);
+        tab.setOnClickListener(view -> turn(to));
         return tab;
     }
 
-    private void turn(boolean frames) {
-        framing = frames;
-        Look.text(banner, 17, frames ? Look.MUTED : Look.WHITE, frames ? Look.regular(activity) : Look.strong(activity));
-        Look.text(frame, 17, frames ? Look.WHITE : Look.MUTED, frames ? Look.strong(activity) : Look.regular(activity));
-        banner.setSelected(!frames);
-        frame.setSelected(frames);
+    private void turn(Part to) {
+        part = to;
+        for (int i = 0; i < tabs.length; i++) {
+            boolean on = i == (to == null ? 0 : to.ordinal() + 1);
+            Look.text(tabs[i], 15, on ? Look.WHITE : Look.MUTED, on ? Look.strong(activity) : Look.regular(activity));
+            tabs[i].setSelected(on);
+        }
         grid.removeAllViews();
+        extras.removeAllViews();
         cards.clear();
+        if (to == null || to == Part.CHAT) {
+            boolean calm = true;
+            for (Object chat : chats) {
+                calm &= Kin.of(chat).calm;
+            }
+            extras.addView(option(Look.say("Chuva ao abrir a conversa", "Rain when the chat opens"), !calm, on -> Kin.calm(chats, !on)));
+            if (chats.size() == 1) {
+                extras.addView(day());
+            }
+        }
         List<Motif> love = new ArrayList<>(), more = new ArrayList<>();
         for (Motif motif : Motif.values()) {
             (motif.romantic() ? love : more).add(motif);
@@ -293,7 +332,7 @@ final class Dress {
         LinearLayout.LayoutParams under = new LinearLayout.LayoutParams(-1, dp(32));
         under.topMargin = grid.getChildCount() == 0 ? 0 : dp(12);
         grid.addView(head, under);
-        int columns = framing ? FRAMES : BANNERS;
+        int columns = part == Part.FRAME ? FRAMES : part == Part.BANNER ? BANNERS : CHATS;
         LinearLayout row = null;
         for (int i = 0; i < motifs.size() || i % columns != 0; i++) {
             if (i % columns == 0) {
@@ -310,17 +349,19 @@ final class Dress {
     }
 
     private void wear(Motif motif) {
-        Kin.motif(chats, motif, framing);
+        Kin.motif(chats, motif, part == null ? Part.values() : new Part[] {part});
         show();
     }
 
     private void show() {
-        Motif now = motif(framing);
-        cloth.show(motif(false));
-        note.setTextColor(motif(false) == null ? Look.MUTED : Strips.OVER);
-        face.frame = motif(true);
+        Motif list = motif(Part.BANNER), around = motif(Part.FRAME), chat = motif(Part.CHAT);
+        Motif now = part != null ? motif(part) : list == around && list == chat ? list : null;
+        boolean any = part != null ? now != null : list != null || around != null || chat != null;
+        cloth.show(list);
+        note.setTextColor(list == null ? Look.MUTED : Strips.OVER);
+        face.frame = around;
         face.invalidate();
-        off.setVisibility(now == null ? View.INVISIBLE : View.VISIBLE);
+        off.setVisibility(any ? View.VISIBLE : View.INVISIBLE);
         for (Card card : cards) {
             card.mark(card.motif == now);
         }
@@ -336,8 +377,8 @@ final class Dress {
             super(activity);
             this.motif = motif;
             setOrientation(VERTICAL);
-            label = text(motif.title(), framing ? 12 : 13, Look.READ, false);
-            if (framing) {
+            label = text(motif.title(), part == Part.BANNER ? 13 : 12, Look.READ, false);
+            if (part == Part.FRAME) {
                 Band band = new Band(activity, new TextView(activity), Look.TILE);
                 band.frame = motif;
                 if (chats.size() == 1) {
@@ -345,13 +386,15 @@ final class Dress {
                 }
                 art = band;
                 art.setBackground(slab(18, false));
+            } else if (part != Part.BANNER) {
+                art = new Peek(activity, motif);
             } else {
                 art = new View(activity);
                 Art.Banner cloth = new Art.Banner(art, 0, 0);
                 cloth.show(motif);
                 art.setBackground(cloth);
             }
-            addView(art, new LayoutParams(-1, dp(framing ? 76 : 60)));
+            addView(art, new LayoutParams(-1, dp(part == Part.FRAME ? 76 : part == Part.BANNER ? 60 : 148)));
             label.setGravity(Gravity.CENTER);
             addView(label, new LayoutParams(-1, dp(26)));
             setContentDescription(motif.title());
@@ -365,9 +408,9 @@ final class Dress {
 
         void mark(boolean on) {
             setSelected(on);
-            Look.text(label, framing ? 12 : 13, on ? Look.WHITE : Look.READ, on ? Look.strong(activity) : Look.regular(activity));
+            Look.text(label, part == Part.BANNER ? 13 : 12, on ? Look.WHITE : Look.READ, on ? Look.strong(activity) : Look.regular(activity));
             GradientDrawable ring = new GradientDrawable();
-            ring.setCornerRadius(dp(framing ? 18 : Sash.ROUND));
+            ring.setCornerRadius(dp(part == Part.FRAME ? 18 : Sash.ROUND));
             ring.setStroke(dp(2), Look.WHITE);
             art.setForeground(on ? ring : null);
         }
@@ -381,11 +424,11 @@ final class Dress {
         if (circle != null) {
             parts.add(circle.name);
         }
-        if (style.banner != null) {
-            parts.add(style.banner.title());
-        }
-        if (style.frame != null && style.frame != style.banner) {
-            parts.add(style.frame.title());
+        for (Part part : Part.values()) {
+            Motif motif = style.at(part);
+            if (motif != null && !parts.contains(motif.title())) {
+                parts.add(motif.title());
+            }
         }
         return TextUtils.join(", ", parts);
     }

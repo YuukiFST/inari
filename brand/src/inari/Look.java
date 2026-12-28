@@ -15,7 +15,7 @@ import java.util.Map;
 /** Sizes, colours and fonts shared by every screen of the theme. */
 final class Look {
     static final int INK = 0xFF080808, SHEET = 0xFF1A1A1A, EDGE = 0xFF2A2A2A, LINE = 0xFF191919, BLANK = 0xFF1F1F1F;
-    static final int WHITE = 0xFFF4F4F4, SOFT = 0xFFD4D4D4, READ = 0xFFC9C9C9, MUTED = 0xFF858585, LIVE = 0xFF5AD19A;
+    static final int WHITE = 0xFFF4F4F4, SOFT = 0xFFD4D4D4, READ = 0xFFC9C9C9, MUTED = 0xFF858585, LIVE = 0xFF5AD19A, SEEN = 0xFF6CC4F5;
     /** Side margin of the lists and size of a photo, in dp. */
     static final int SIDE = 16, TILE = 44, GAP = 12;
 

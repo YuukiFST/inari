@@ -16,33 +16,50 @@ import java.util.List;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
-/** The painted banners and frames. Each is painted once, away from the screen's thread, and the views that need it wait. */
+/** The painted banners, frames and scenes. Each is painted once, away from the screen's thread, and the views that need it wait. */
 final class Art {
+    /** A banner as a card, the same from edge to edge for a bar, its drawing alone, a frame, and the back of a whole chat. */
+    enum Kind { CARD, STRIP, VEIL, FRAME, SCENE, SMALL }
+
     private static final int FADE_MS = 160;
+    /** A scene is painted smaller than the screen: it is soft, and as large as the screen it would take 10 MB. */
+    private static final float SOFT = 0.75f;
     private static final LruCache<String, Bitmap> READY = new LruCache<String, Bitmap>(12 << 20) {
         @Override
         protected int sizeOf(String name, Bitmap picture) {
             return picture.getByteCount();
         }
     };
+    private static String sceneName;  // only the last one is kept, apart from the small pictures
+    private static Bitmap scene;
     private static final HashMap<String, List<View>> WAITING = new HashMap<>();
     private static final ExecutorService PAINTER = Executors.newSingleThreadExecutor(work -> new Thread(work, "inari-art"));
 
     private Art() {}
 
-    static Bitmap banner(View view, Motif motif, int width, int height) {
-        return get(view, motif, false, width, height);
+    static Bitmap banner(View view, Motif motif, Kind kind, int width, int height) {
+        return get(view, motif, kind, width, height);
+    }
+
+    /** The back of a chat of so many dp, one pixel for each, for the page where the motif is chosen. */
+    static Bitmap small(View view, Motif motif, int width, int height) {
+        return get(view, motif, Kind.SMALL, width, height);
+    }
+
+    /** The back of a chat of this size. */
+    static Bitmap scene(View view, Motif motif, int width, int height) {
+        return get(view, motif, Kind.SCENE, width, height);
     }
 
     /** A square picture with the photo in its middle, in the measures of Rim. */
     static Bitmap frame(View view, Motif motif, int side) {
-        return get(view, motif, true, side, side);
+        return get(view, motif, Kind.FRAME, side, side);
     }
 
     /** The picture, or null: the view is drawn again once it is ready. Only from the screen's thread. */
-    private static Bitmap get(View view, Motif motif, boolean frame, int width, int height) {
-        String name = motif + (frame ? "/frame/" : "/banner/") + width + "/" + height;
-        Bitmap ready = READY.get(name);
+    private static Bitmap get(View view, Motif motif, Kind kind, int width, int height) {
+        String name = motif + "/" + kind + "/" + width + "/" + height;
+        Bitmap ready = kind != Kind.SCENE ? READY.get(name) : name.equals(sceneName) ? scene : null;
         if (ready != null || width <= 0 || height <= 0) {
             return ready;
         }
@@ -56,9 +73,12 @@ final class Art {
         WAITING.put(name, waiting);
         float dp = view.getResources().getDisplayMetrics().density;
         PAINTER.execute(() -> {
-            Bitmap made = paint(motif, frame, width, height, dp);
+            Bitmap made = paint(motif, kind, width, height, dp);
             new android.os.Handler(android.os.Looper.getMainLooper()).post(() -> {
-                if (made != null) {
+                if (made != null && kind == Kind.SCENE) {
+                    sceneName = name;
+                    scene = made;
+                } else if (made != null) {
                     READY.put(name, made);
                 }
                 for (View one : WAITING.remove(name)) {
@@ -71,14 +91,24 @@ final class Art {
         return null;
     }
 
-    private static Bitmap paint(Motif motif, boolean frame, int width, int height, float dp) {
+    private static Bitmap paint(Motif motif, Kind kind, int width, int height, float dp) {
         try {
-            Bitmap picture = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888);
+            float part = kind == Kind.SCENE ? SOFT : 1;
+            Bitmap picture = Bitmap.createBitmap(Math.round(width * part), Math.round(height * part), Bitmap.Config.ARGB_8888);
             Canvas canvas = new Canvas(picture);
-            if (frame) {
+            if (kind == Kind.SCENE) {
+                canvas.scale(dp * part, dp * part);
+                Scene.paint(canvas, motif, width / dp, height / dp);
+            } else if (kind == Kind.SMALL) {
+                Scene.paint(canvas, motif, width, height);
+            } else if (kind == Kind.FRAME) {
                 canvas.translate(width / 2f, height / 2f);
                 canvas.scale(width / Rim.SIDE, height / Rim.SIDE);
                 Rim.paint(canvas, motif);
+            } else if (kind == Kind.STRIP) {
+                Sash.strip(canvas, motif, width, height, dp);
+            } else if (kind == Kind.VEIL) {
+                Sash.veil(canvas, motif, width, height);
             } else {
                 Sash.card(canvas, motif, width, height, dp);
             }
@@ -120,12 +150,18 @@ final class Art {
         private final Paint paint = new Paint(Paint.FILTER_BITMAP_FLAG), light = new Paint(Paint.ANTI_ALIAS_FLAG);
         private final View host;
         private final int side, top;
+        private final Kind kind;
         private Motif motif;
         private long asked;
         private boolean pressed;
 
         /** Margins in pixels. */
         Banner(View host, int side, int top) {
+            this(host, side, top, Kind.CARD);
+        }
+
+        Banner(View host, int side, int top, Kind kind) {
+            this.kind = kind;
             this.host = host;
             this.side = side;
             this.top = top;
@@ -143,7 +179,7 @@ final class Art {
         @Override
         public void draw(Canvas canvas) {
             int width = getBounds().width() - 2 * side, height = getBounds().height() - 2 * top;
-            Bitmap picture = motif == null ? null : banner(host, motif, width, height);
+            Bitmap picture = motif == null ? null : banner(host, motif, kind, width, height);
             if (picture == null) {
                 asked = -1;  // it was not ready, so it comes in softly
                 return;

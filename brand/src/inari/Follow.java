@@ -17,9 +17,10 @@ final class Follow {
     private static final int NEAR = 24, IDLE = 0, FINGER = 1, TRIES = 4;
 
     private static Method messages, state, ended, jump;
-    private static Field key, mine, sent;
+    private static Field key, mine, sent, chat;
 
     private ListView list;
+    private Adapter rows;
     private Object last;
     private int count = -1;
     private boolean waiting, off;
@@ -40,8 +41,10 @@ final class Follow {
     private void watch(View header, boolean search) throws Exception {
         if (search && (list == null || !list.isAttachedToWindow())) {
             View found = header.getRootView().findViewById(android.R.id.list);
-            list = found != null && found.getClass().getName().endsWith("ConversationListViewImpl") ? (ListView) found : null;
+            Class<?> type = Class.forName("com.whatsapp.conversation.listview.ConversationListViewImpl");
+            list = type.isInstance(found) ? (ListView) found : null;  // the mod's own list comes from it, under another name
             count = -1;
+            rows = null;
         }
         if (list == null || list.getAdapter() == null) {
             return;
@@ -52,7 +55,7 @@ final class Follow {
         if (waiting && (int) state.invoke(list) == FINGER) {
             waiting = false;  // the user went up to read
         }
-        Adapter rows = (Adapter) messages.invoke(list);
+        rows = (Adapter) messages.invoke(list);
         int now = rows.getCount();
         if (now == count) {
             return;
@@ -66,6 +69,20 @@ final class Follow {
             waiting = true;
             list.postDelayed(() -> settle(TRIES), MOTION_MS);
         }
+    }
+
+    ListView list() {
+        return list;
+    }
+
+    /** The messages of the chat, or null before the list is there. */
+    Adapter rows() {
+        return rows;
+    }
+
+    /** Whose chat this is, by its last message, or null while there is none. */
+    Object chat() throws Exception {
+        return last == null ? null : chat.get(last);
     }
 
     /** Once the app's motion is over: still away from the end, and no finger moved it since. */
@@ -93,6 +110,7 @@ final class Follow {
             sent = type.getField("A0F");
             key = type.getField("A0j");
             mine = key.getType().getField("A02");
+            chat = key.getType().getField("A00");
         }
         return key.get(message);
     }

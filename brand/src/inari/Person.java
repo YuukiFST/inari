@@ -159,6 +159,7 @@ public final class Person extends View implements ViewTreeObserver.OnPreDrawList
             cover.photo(picture);
             cover.actions((ViewGroup) body.findViewById(ACTIONS));
             names();
+            cover.wear(Kin.of(jid), face);
             cover.pen(header.findViewById(BAR), body.findViewById(PHONE));
         }
         about();
@@ -383,6 +384,7 @@ public final class Person extends View implements ViewTreeObserver.OnPreDrawList
 
     private void dressed() {
         ((TextView) dress.getChildAt(1)).setText(Dress.summary(jid));
+        cover.wear(Kin.of(jid), face);
     }
 
     private void count(View options) {

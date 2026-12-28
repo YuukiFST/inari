@@ -27,6 +27,15 @@ final class Shapes {
         return color & 0xFFFFFF | Math.round((color >>> 24) * part) << 24;
     }
 
+    static int mix(int from, int to, float part) {
+        int color = 0xFF;
+        for (int shift = 16; shift >= 0; shift -= 8) {
+            int a = from >> shift & 255, b = to >> shift & 255;
+            color = color << 8 | Math.round(a + (b - a) * part);
+        }
+        return color;
+    }
+
     /** One cherry petal of this length, with the notch at its tip, from 0,0 upwards. */
     private static Path petal(float r) {
         Path path = new Path();

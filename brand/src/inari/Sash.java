@@ -38,6 +38,26 @@ final class Sash {
         canvas.drawRoundRect(place, (ROUND - 0.5f) * dp, (ROUND - 0.5f) * dp, edge);
     }
 
+    /** The banner for a bar: from edge to edge, with its line of light only below. */
+    static void strip(Canvas canvas, Motif motif, float width, float height, float dp) {
+        Paint ground = new Paint();
+        ground.setShader(new LinearGradient(0, 0, width, 0, motif.from, motif.to, Shader.TileMode.CLAMP));
+        canvas.drawRect(0, 0, width, height, ground);
+        drawing(canvas, motif, width, height, dp);
+        canvas.drawRect(0, height - dp, width, height, Shapes.fill(Shapes.alpha(motif.accent, 0.2f)));
+    }
+
+    /** The drawing alone, larger, for the page of the contact. */
+    static void veil(Canvas canvas, Motif motif, float width, float height) {
+        int layer = canvas.saveLayer(0, 0, width, height, null);
+        drawing(canvas, motif, width, height, height / 56);
+        Paint mask = new Paint();  // it lies over a photo, where its upper edge would show as a cut
+        mask.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_IN));
+        mask.setShader(new LinearGradient(0, 0, 0, height * 0.3f, 0, 0xFF000000, Shader.TileMode.CLAMP));
+        canvas.drawRect(0, 0, width, height, mask);
+        canvas.restoreToCount(layer);
+    }
+
     private static void drawing(Canvas canvas, Motif motif, float width, float height, float dp) {
         int layer = canvas.saveLayer(0, 0, width, height, null);
         canvas.save();
@@ -55,7 +75,7 @@ final class Sash {
     }
 
     /** In dp, on a surface of w by h. */
-    private static void paint(Canvas canvas, Motif motif, float w, float h) {
+    static void paint(Canvas canvas, Motif motif, float w, float h) {
         switch (motif) {
             case THREAD:
                 thread(canvas, w, h);

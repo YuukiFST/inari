@@ -22,24 +22,82 @@ public final class Bubble {
 
     private Bubble() {}
 
+    /** The motif of the chat on the screen. The app makes each bubble once for all chats, so the colour is chosen while it is drawn. */
+    static Motif motif;
+
     /** @param next whether the same person wrote the message above */
     public static Drawable of(boolean mine, boolean next, boolean pressed) {
-        Resources resources = Resources.getSystem();
-        float dp = resources.getDisplayMetrics().density;
-        Rect room = new Rect((int) ((mine ? OUT_LEFT : IN_LEFT) * dp), (int) (TOP * dp),
+        Rect room = room(mine);
+        Bitmap picture = picture(mine, next, mine ? pressed ? OUT_PRESSED : OUT : pressed ? IN_PRESSED : IN, EDGE);
+        return new Dyed(picture, room, mine, next, pressed);
+    }
+
+    private static Rect room(boolean mine) {
+        float dp = Resources.getSystem().getDisplayMetrics().density;
+        return new Rect((int) ((mine ? OUT_LEFT : IN_LEFT) * dp), (int) (TOP * dp),
                 (int) ((mine ? OUT_RIGHT : IN_RIGHT) * dp), (int) (BOTTOM * dp));
-        int round = Math.round(ROUND * dp), side = 2 * round + 2;
+    }
+
+    /** The colour of a bubble in a chat with this motif: dark, so the text keeps its contrast, and nearer to the accent on the user's side. */
+    static int color(Motif motif, boolean mine, boolean pressed) {
+        int color = Shapes.mix(motif.to, mine ? motif.accent : 0xFFFFFFFF, mine ? 0.24f : 0.07f);
+        return pressed ? Shapes.mix(color, 0xFFFFFFFF, 0.08f) : color;
+    }
+
+    private static Bitmap picture(boolean mine, boolean next, int color, int edge) {
+        float dp = Resources.getSystem().getDisplayMetrics().density;
+        Rect room = room(mine);
+        int side = 2 * Math.round(ROUND * dp) + 2;
         Bitmap picture = Bitmap.createBitmap(room.left + side + room.right, room.top + side + room.bottom, Bitmap.Config.ARGB_8888);
         Canvas canvas = new Canvas(picture);
         Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
-        paint.setColor(mine ? pressed ? OUT_PRESSED : OUT : pressed ? IN_PRESSED : IN);
+        paint.setColor(color);
         canvas.drawPath(shape(room, side, 0, dp, mine, next), paint);
         float line = Math.max(1, dp * 0.6f);
         paint.setStyle(Paint.Style.STROKE);
         paint.setStrokeWidth(line);
-        paint.setColor(EDGE);
+        paint.setColor(edge);
         canvas.drawPath(shape(room, side, line / 2, dp, mine, next), paint);
-        return new NinePatchDrawable(resources, picture, stretch(room.left + round, room.top + round), room, null);
+        return picture;
+    }
+
+    private static byte[] stretch(Rect room) {
+        int round = Math.round(ROUND * Resources.getSystem().getDisplayMetrics().density);
+        return stretch(room.left + round, room.top + round);
+    }
+
+    /** The theme's bubble, which takes the colours of the chat's motif when there is one. */
+    private static final class Dyed extends NinePatchDrawable {
+        private final Rect room;
+        private final boolean mine, next, pressed;
+        private Motif worn;
+        private NinePatchDrawable dyed;
+
+        Dyed(Bitmap picture, Rect room, boolean mine, boolean next, boolean pressed) {
+            super(Resources.getSystem(), picture, stretch(room), room, null);
+            this.room = room;
+            this.mine = mine;
+            this.next = next;
+            this.pressed = pressed;
+        }
+
+        @Override
+        public void draw(Canvas canvas) {
+            Motif now = motif;
+            if (now == null) {
+                super.draw(canvas);
+                return;
+            }
+            if (now != worn) {
+                worn = now;
+                Bitmap picture = picture(mine, next, color(now, mine, pressed), Shapes.alpha(now.accent, mine ? 0.3f : 0.2f));
+                dyed = new NinePatchDrawable(Resources.getSystem(), picture, stretch(room), room, null);
+            }
+            dyed.setBounds(getBounds());
+            dyed.setAlpha(getAlpha());
+            dyed.setColorFilter(getColorFilter());
+            dyed.draw(canvas);
+        }
     }
 
     private static Path shape(Rect room, int side, float inset, float dp, boolean mine, boolean next) {

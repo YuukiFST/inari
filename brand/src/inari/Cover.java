@@ -45,6 +45,9 @@ final class Cover extends LinearLayout {
     private Bitmap shown;
     private int height, shaded, drift;
     private boolean here;
+    private Motif motif;
+    private Art.Banner veil;
+    private TextView day;
     private CharSequence phone = "";
     private String offered = "", book = "";
 
@@ -92,6 +95,42 @@ final class Cover extends LinearLayout {
             height = now;
             shown = null;
             requestLayout();
+        }
+    }
+
+    /** Puts on what the owner chose for this contact: the motif of its chat, the frame of its photo and the time since their day. */
+    void wear(Kin.Style style, Band face) {
+        if (face != null && face.frame != style.frame) {
+            face.frame = style.frame;
+            face.invalidate();
+        }
+        if (style.chat != motif) {
+            motif = style.chat;
+            veil = motif == null ? null : new Art.Banner(this, 0, 0, Art.Kind.VEIL);
+            if (veil != null) {
+                veil.show(motif);
+            }
+            offered = "";  // the main button takes the colour
+            invalidate();
+        }
+        String since = Since.text(style.since, Kin.love(style));
+        if (since.isEmpty()) {
+            removeView(day);
+            day = null;
+            return;
+        }
+        if (day == null) {
+            day = new TextView(getContext());
+            day.setGravity(Gravity.CENTER_VERTICAL);
+            day.setPadding(Look.dp(this, Look.SIDE), Look.dp(this, 6), Look.dp(this, Look.SIDE), 0);
+            day.setCompoundDrawablePadding(Look.dp(this, 6));
+            addView(day, indexOfChild(actions), new LayoutParams(-2, -2));
+        }
+        int color = motif == null ? Look.SOFT : Shapes.mix(motif.accent, 0xFFFFFFFF, 0.35f);
+        if (!TextUtils.equals(since, day.getText()) || day.getCurrentTextColor() != color) {
+            Look.text(day, 14, color, Look.strong(getContext()));
+            day.setText(since);
+            day.setCompoundDrawablesRelativeWithIntrinsicBounds(new Icon(Icon.HEART, Look.dp(this, 16), color), null, null, null);
         }
     }
 
@@ -259,7 +298,11 @@ final class Cover extends LinearLayout {
             }
         }
         GradientDrawable shape = new GradientDrawable(), mask = new GradientDrawable();
-        shape.setColor(main ? Look.WHITE : 0xFF1C1C1C);
+        if (motif == null) {
+            shape.setColor(main ? Look.WHITE : 0xFF1C1C1C);
+        } else {
+            shape.setColor(main ? Shapes.mix(motif.accent, 0xFFFFFFFF, 0.3f) : Shapes.mix(0xFF1C1C1C, motif.to, 0.7f));
+        }
         shape.setCornerRadius(Look.dp(this, 14));
         mask.setColor(0xFFFFFFFF);
         mask.setCornerRadius(Look.dp(this, 14));
@@ -290,6 +333,14 @@ final class Cover extends LinearLayout {
         }
     }
 
+    /** The drawing of the motif at the end of the photo, on the side the name rarely reaches. */
+    private void veil(Canvas canvas, int width) {
+        if (veil != null) {
+            veil.setBounds(0, height - Look.dp(this, 118), width, height);
+            veil.draw(canvas);
+        }
+    }
+
     @Override
     protected void onDraw(Canvas canvas) {
         int width = getWidth();
@@ -307,6 +358,9 @@ final class Cover extends LinearLayout {
             canvas.drawRect(0, 0, width, height, photo);
             canvas.restore();
             canvas.drawRect(0, 0, width, height, shade);
+            veil(canvas, width);
+        } else if (motif != null) {
+            veil(canvas, width);
         } else if (name.length() > 0) {  // no photo: the initial, large and barely lighter than the page
             int first = Character.codePointAt(name.getText(), 0);
             if (Character.isLetter(first)) {
