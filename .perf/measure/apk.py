@@ -5,6 +5,7 @@ Usage: python -I .perf/measure/apk.py   (GB_APK selects the file; default is the
 import glob
 import json
 import os
+import re
 import struct
 import subprocess
 import sys
@@ -15,7 +16,7 @@ sys.path.insert(0, os.path.join(root, "research", "scripts"))
 from profile_check import read, valid15  # noqa: E402
 from profile_rules import Dex, parse  # noqa: E402
 
-path = os.environ.get("GB_APK") or sorted(glob.glob(os.path.join(root, "build", "*-v*.apk")))[-1]
+path = os.environ.get("GB_APK") or max(glob.glob(os.path.join(root, "build", "*-v*.apk")), key=lambda name: int(re.search(r"-v(\d+)", name)[1]))
 out = {}
 with zipfile.ZipFile(path) as apk:
     _, body, dexes, o = read(apk)
