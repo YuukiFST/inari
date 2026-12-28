@@ -1,6 +1,19 @@
 # Changelog
 
-Inari starts from GBWhatsApp Pro v27.21 with its ads, hidden pages, automatic backup and remote control removed. The [report](research/report/REPORT.md) lists each finding.
+Inari starts from a WhatsApp mod with its ads, hidden pages, automatic backup and remote control removed. The [report](research/report/REPORT.md) lists each finding.
+
+## v13 (2026-12-28)
+
+Inari is now an app of its own. It **does not update** v12 or older: it installs beside them, and your chats come with the QR code or with a [converted backup](docs/coming-from-v12.md).
+
+**Changed**
+
+- **Package:** `com.inari.chat`, with its own permissions, content providers and icons. Android and apps that look at the package no longer take it for the mod it came from, and the two can be installed together.
+- **Folders:** backups are in `Inari/Backups`, themes in `Download/Themes` and media in `Android/media/com.inari.chat/Inari`.
+- **Texts:** the name of the old mod is gone from every language, the version line and the messages kept in v8. The credit to its author stays, without the name.
+- **Links:** "Update" and the leftover links to the mod's site now point to the releases of Inari.
+
+WhatsApp's servers can still tell that this is not the official app, and the risk of a ban is the same.
 
 ## v12 (2026-12-28)
 
@@ -57,7 +70,7 @@ The app is now called **Inari**, with its own icon, its own black theme and its 
 
 **Changed**
 
-- **Name and icon:** "Inari" and a white fox mask replace "GBWhatsApp" and its icon, in every language. The "from Meta" line on the start screen is gone, because this app is not from Meta.
+- **Name and icon:** "Inari" and a white fox mask replace the name and icon of the mod, in every language. The "from Meta" line on the start screen is gone, because this app is not from Meta.
 - **Theme:** black, dark only, with the Geist font ([licence](brand/OFL-Geist.txt)). Scripts Geist lacks, such as Arabic, use the phone's font.
 - **Chat list:** compact rows with a square photo, the last message, the ticks beside the time, a green dot for who is online, and typing or recording as it happens. Every row has the same height, so a new message only takes its chat to the top and moves nothing else. Opening the app no longer pushes the list down when the filters arrive.
 - **Home bar:** tabs, search and menu in one thin line at the bottom. All pages start at the same height. The menu has its own icons, and a mode that is on shows a filled one.
@@ -90,8 +103,8 @@ The first start turns these on once. Any of them can be turned off afterwards, a
 
 **Kept with the old name on purpose**
 
-- The package `com.gbwhatsapp`, the folders and the settings files, so that v8 installs over v7 without losing data.
-- The credit to the mod's author and the texts about features that only work with other GB users.
+- The package, the folders and the settings files, so that v8 installs over v7 without losing data.
+- The credit to the mod's author and the texts about features that only work with other users of the mod.
 
 **Performance**
 

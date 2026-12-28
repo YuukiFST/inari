@@ -313,6 +313,16 @@ The static gate has 27 of 28 metrics equal or better, with 24,489 precompiled me
 The APK grew from 162,277 to 162,546 KB (0.17%), over the limit of 0.1%; the owner accepted the new size as the baseline.
 Scrolling a long chat with a theme on was not measured.
 
+### v13: a package of its own
+
+Built on 2026-12-28, SHA-256 `8526daa890803372a0ae3317576581d5b653da4648bc33bf757677d056680946`, from the v12 file with `scripts/rename_app.py` and the same certificate.
+The package is `com.inari.chat`. The manifest, 17 DEX files, `libstub.so`, the resources and the two changelogs of the mod changed; no other code did.
+`scripts/verify_rename.py` finds the same 530 thousand methods with the same size in both versions, and no trace of the old name: only `GB` as a unit, as a language code and inside unrelated names is left.
+In 11 methods the count of outgoing registers is lower, because the writer works it out again.
+
+On the moto g54 it installed beside v12 and opened its first screen without crashing.
+Linking the account, receiving messages and restoring a converted backup were not tested on the phone.
+
 ## Checked and not found
 
 - Domains, paths and commands of CanesSpy and Triada published by Kaspersky.
@@ -344,8 +354,8 @@ The criterion was to require collection and upload in the same flow.
 
 ## Clean version
 
-Current file: v10 (Inari), SHA-256 `a21c21109210e3541191b41ebce5e726f07ab80e6ebaa2218471c05b028653bf`.
-It has the 1,408 edits in 347 files of v8 and the changes of v9 and v10 above, besides the new signature.
+Current file: v13 (Inari), SHA-256 `8526daa890803372a0ae3317576581d5b653da4648bc33bf757677d056680946`.
+It has the 1,408 edits in 347 files of v8 and the changes of v9 to v13, besides the new signature.
 The exact list of v8, with the content before and after, is in `build/changes-v8.json`; what changed for the user is in `CHANGELOG.md`.
 v1 to v7 are no longer published; their lists of changes are in the git history.
 
@@ -444,6 +454,7 @@ The default privacy options, the notification switch, the removals and the v8 ba
 
 Any change in a DEX file invalidates the profile. To build a version: run `clean_apk.py` without a profile, create the profile of that APK with `profgen bin evidence/perf/rules.txt`, once as `baseline.prof` and once with `--profile-format v0_1_5_s` as `baseline15.prof`, and run `clean_apk.py` again with the profile folder.
 A version that changes only `brand/src` can start from the previous release instead: `repack.py` takes the place of `clean_apk.py` in the same steps.
+v13 came from v12 with `rename_app.py`, which needs smali-dexlib2 3.0.9 and guava; later versions start from v13 with `repack.py`.
 
 ## References
 
